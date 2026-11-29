@@ -203,7 +203,7 @@ export const finalResults = defineDeck({
     {
       id: "literature",
       layout: "table",
-      title: "Literatürle Karşılaştırma",
+      title: "Çalışmaların Karşılaştırması",
       columns: ["Çalışma", "Veri seti", "Model", "Sonuç"],
       rows: [
         [

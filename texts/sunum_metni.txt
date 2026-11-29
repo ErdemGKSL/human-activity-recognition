@@ -1,6 +1,6 @@
 # Final Results sunumu metni
 # kaynak: slides/packages/decks/src/decks/final-results.ts
-# sha256: d78512bc088c931a60fedb34ee37a2de0d0dd6dfad5536c998396154d06648e2
+# sha256: 60cbf5986f390bc3df37ea6f22b49b962aada5e73f0c4452bff245f840e51416
 # yuva sayısı: 298
 #
 # Kullanım notu:
@@ -755,7 +755,7 @@ SIT_TO_LIE
 0,767
 
 @@ S0248 | Slayt 15 (literature) > title
-Literatürle Karşılaştırma
+Çalışmaların Karşılaştırması
 
 @@ S0249 | Slayt 15 (literature) > sütun 1
 Çalışma
