@@ -63,8 +63,8 @@ def main():
     tmp = z.with_suffix(".tmp")
     with zipfile.ZipFile(z) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
         for info in src.infolist():
-            if info.filename.rsplit("/", 1)[-1].lower() == "readme.txt":
-                continue  # istek üzerine açıklama dosyası çıkarıldı; veri dosyaları aynen kalır
+            if info.filename.rsplit("/", 1)[-1].lower() in ("readme.txt", "features_info.txt"):
+                continue
             dst.writestr(info, src.read(info.filename), compress_type=zipfile.ZIP_DEFLATED)
     tmp.replace(z)
     files = subprocess.run(["git", "ls-files", "experiments", "android"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
