@@ -1,6 +1,6 @@
 # Final Results sunumu metni
 # kaynak: slides/packages/decks/src/decks/final-results.ts
-# sha256: 7df55563fea86eb05ff4fbed4ff8a882e0a8d5ee30c590680f91cb6a874c1f48
+# sha256: 2b13326e4b97ab7afb3cdf7e7499dac2ac24eca2dd10d892ba818f5491346064
 # yuva sayısı: 273
 #
 # Kullanım notu:
@@ -797,13 +797,13 @@ Tahmini izle
 Sonuçlar
 
 @@ S0262 | Slayt 16 (conclusion) > madde 1
-1D CNN ve LSTM test macro F1'de MLP'den daha yüksek (0,921 ve 0,928; MLP 0,864)
+LSTM ve 1D CNN test macrosu F1'de MLPden daha yüksek geldi (0,921 ve 0,928; MLP 0,864)
 
 @@ S0263 | Slayt 16 (conclusion) > madde 2
-GRU: testte daha yüksek, CV'de ayırt edilemeyecek düzeyde küçük fark
+GRU: test içinde daha yüksek aldı, CV'de ayırt edilemeyecek kadar küçük fark
 
 @@ S0264 | Slayt 16 (conclusion) > madde 3
-Augmentasyonsuz düzende MLP'nin avantajı büyük ölçüde hazır feature'lardan
+Augmentasyon olmayan düzende MLP'nin avantajı daha büyük ölçüde hazır feature'lardan geldi
 
 @@ S0265 | Slayt 16 (conclusion) > madde 4
 1D CNN'de en büyük CV kazancı augmentasyondan (+0,016)

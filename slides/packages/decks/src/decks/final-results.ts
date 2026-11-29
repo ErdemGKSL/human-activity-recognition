@@ -223,9 +223,9 @@ export const finalResults = defineDeck({
       layout: "bullets",
       title: "Sonuçlar",
       points: [
-        "1D CNN ve LSTM test macro F1'de MLP'den daha yüksek (0,921 ve 0,928; MLP 0,864)",
-        "GRU: testte daha yüksek, CV'de ayırt edilemeyecek düzeyde küçük fark",
-        "Augmentasyonsuz düzende MLP'nin avantajı büyük ölçüde hazır feature'lardan",
+        "LSTM ve 1D CNN test macrosu F1'de MLPden daha yüksek geldi (0,921 ve 0,928; MLP 0,864)",
+        "GRU: test içinde daha yüksek aldı, CV'de ayırt edilemeyecek kadar küçük fark",
+        "Augmentasyon olmayan düzende MLP'nin avantajı daha büyük ölçüde hazır feature'lardan geldi",
         "1D CNN'de en büyük CV kazancı augmentasyondan (+0,016)",
       ],
     },
