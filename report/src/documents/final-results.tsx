@@ -612,6 +612,24 @@ export const finalResults: ReportDefinition = {
             decision="Bu sonuçlar ve dondurulmuş düzen artık değişmiyor. Final sonuçlardan sonra modellerde ya da eğitim düzeninde değişiklik yapmadım."
           />
         </SubSection>
+
+        <SubSection number="3.10" title="Yapay zekâ desteği">
+          <Paragraph>
+            {
+              "Bu projede bir yapay zekâ asistanından (Claude) birçok aşamada destek aldım. En çok işime yarayan kısım literatür araştırması oldu. İlgili makaleleri bulmak, yöntemlerini ve sonuçlarını özetlemek ve çalışmalar arasındaki protokol farklarını (rastgele bölme, kişi bazlı ayrım gibi) fark etmek çok hızlı oldu. Makalelerin yayın bilgilerini DOI üzerinden kontrol ettik. Tam metnine ulaşılamayan makale için (Reyes-Ortiz vd. [7]) yöntem hakkında bir iddia yazmadım."
+            }
+          </Paragraph>
+          <Paragraph>
+            {
+              "Deney sürecinde de yapay zekâya danıştım. İlk baseline sonuçlarını yorumlamak ve eğitim düzenindeki eksikleri bulmak için ayrıca Fable'dan görüş aldım (Bölüm 3.9.5 ve 3.9.14). Kodun yazılmasında, deneylerin Colab GPU'sunda koşturulmasında ve raporun hazırlanmasında da destek aldım."
+            }
+          </Paragraph>
+          <Paragraph>
+            {
+              "Yapay zekânın önerdiği kararları kendi başına kabul etmedim. Seçimleri kişi bazlı CV ile, iddiaları ise test öncesi yazdığım eşikle verdim. Rapordaki sayılar deney çıktılarından geliyor."
+            }
+          </Paragraph>
+        </SubSection>
       </Section>
 
       <Section number="4" title="Sonuçlar" newPage>
