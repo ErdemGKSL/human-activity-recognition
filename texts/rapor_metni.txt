@@ -1,7 +1,7 @@
 # Final Results raporu metni
 # kaynak: report/src/documents/final-results.tsx
-# sha256: 3060ea35229d3b387f1d89a6eb7e309a63ac91c2fd0a53cd3eb5857848e2b682
-# yuva sayısı: 688
+# sha256: 46eddc7baa4a99829a609944a937322851581f52b7d5ef4e59cc66ab975bcde3
+# yuva sayısı: 770
 #
 # Kullanım notu:
 # - Yalnızca '@@' ile başlayan satırların altındaki metni değiştirin.
@@ -32,2047 +32,2293 @@ Final Sonuçları
 Giriş
 
 @@ R0007 | 1 Giriş > Paragraf
-Bu çalışmamda bele takılan bir akıllı telefonun accelerometer ve gyroscope sinyallerinden 12 sınıflı insan aktivitesi tanımayı ele aldım. Sınıfların altısı temel olan durumlar; oturma, merdiven çıkma, yürüme, merdiven inme, ayakta durma ve uzanma. Diğer altısı ise bu duruşların arasındaki geçişler.
+Veri setinde telefon saniyede 50 kez üç eksende ivme ve üç eksende açısal hız ölçüyor. Elimde 6 kanallı bir time-series var, ama bu sayılar kendiliğinden “yürüyor” ya da “oturuyor” demiyor. Problem, bu sinyalden aktiviteleri sınıflandırmak.
 
 @@ R0008 | 1 Giriş > Paragraf
-Hedefim ise dört yapay sinir ağını aynı kişiler bazında karşılaştırmaktır. MLP veri seti hazırlanmış 561 feature'ını kullanıyor, GRU, 1D CNN ve LSTM ise ham sinyal window'larını. Hazırlanmış feature'ların etkisini mimarinin etkisinden ayırmak içinde, aynı MLP'yi düzleştirilmiş ham girdiyle bir kez daha, kontrol olarak eğittim.
+Yürüme ve merdiven çıkma gibi hareketli aktiviteler sinyalde belirgin ritimler oluşturur. Oturma ve ayakta durma ise neredeyse hareketsizdir; aralarındaki fark çoğunlukla telefonun yerçekimine göre duruşundan gelir. Bu yüzden bu iki sınıfın birbirine karışması bekleniyor. Üstelik herkes farklı yürür: modelin bir kişiyi ezberlemesi değil, yeni kişilere genellenmesi gerekiyor.
 
 @@ R0009 | 1 Giriş > Paragraf
+Hasta ve yaşlı takibi, spor ve egzersiz uygulamaları ve bağlama göre davranan cihazlar, kişinin o an ne yaptığını bilmeye ihtiyaç duyar.
+
+@@ R0010 | 1 Giriş > Paragraf
+Klasik yaklaşımın bedeli: feature'ları bir uzman tasarlamak zorunda. Sinir ağı çalışmaları bu adımı ortadan kaldırmayı hedefliyor.
+
+@@ R0011 | 1 Giriş > Paragraf
+Bu çalışmamda bele takılan bir akıllı telefonun accelerometer ve gyroscope sinyallerinden 12 sınıflı insan aktivitesi tanımayı ele aldım. Sınıfların altısı temel olan durumlar; oturma, merdiven çıkma, yürüme, merdiven inme, ayakta durma ve uzanma. Diğer altısı ise bu duruşların arasındaki geçişler.
+
+@@ R0012 | 1 Giriş > Paragraf
+Hedefim ise dört yapay sinir ağını aynı kişiler bazında karşılaştırmaktır. MLP veri seti hazırlanmış 561 feature'ını kullanıyor, GRU, 1D CNN ve LSTM ise ham sinyal window'larını. Hazırlanmış feature'ların etkisini mimarinin etkisinden ayırmak içinde, aynı MLP'yi düzleştirilmiş ham girdiyle bir kez daha, kontrol olarak eğittim.
+
+@@ R0013 | 1 Giriş > Paragraf
 Raporda ulaştığım sonuçlarsa kısaca şöyle:
 
-@@ R0010 | 1 Giriş > BulletList > madde 1
+@@ R0014 | 1 Giriş > BulletList > madde 1
 Cross validation ile seçip testten hemen önce dondurulan düzende 1D CNN ve LSTM, test macro F1'de MLP'den bile yüksek sonuç verdi. Ensemble; 0,921 ve 0,928, MLP 0,864 (Tablo 7). Bireysel bootstrap farkının %95 güven aralığı sıfırı dışladı (Tablo 8).
 
-@@ R0011 | 1 Giriş > BulletList > madde 2
+@@ R0015 | 1 Giriş > BulletList > madde 2
 Kontrol deneyim olan, aynı MLP'yi ham girdiyle eğittiğim, ham düzende MLP'nin üstünlüğünün büyük ölçüde hazır feature'lardan geldiğini gösterdi. CV'de ham girdiyle 0,803-0,808, feature'larla 0,845 aldı. Augmentasyon ve yoğun window eklenince bu fark 0,005'e indi (Tablo 6).
 
-@@ R0012 | 1 Giriş > BulletList > madde 3
-İlk baseline'dan başlayarak sonuna kadar her adımı, sonucunu ve verdiğim kararı kaydettim (Bölüm 5). İlk baseline'ın test sonuçlarına teşhis için baktığım da orada yazmaktadır (Bölüm 5.5).
+@@ R0016 | 1 Giriş > BulletList > madde 3
+İlk baseline'dan başlayarak sonuna kadar her adımı, sonucunu ve verdiğim kararı kaydettim (Bölüm 3.9). İlk baseline'ın test sonuçlarına teşhis için baktığım da orada yazmaktadır (Bölüm 3.9.5).
 
-@@ R0013 | Bölüm 2 > numara
+@@ R0017 | Bölüm 2 > numara
 2
 
-@@ R0014 | Bölüm 2 > başlık
-Veri Ön İşleme
+@@ R0018 | Bölüm 2 > başlık
+Literatür Taraması ve Teknik Arka Plan
 
-@@ R0015 | Bölüm 2.1 > numara
+@@ R0019 | 2 Literatür Taraması ve Teknik Arka Plan > Paragraf
+Bu bir anlatı taraması. Sistematik review değil; yani alanın tamamını taradığımı iddia etmiyorum. Kaynakları projeye uygunluğuna göre seçtim.
+
+@@ R0020 | Bölüm 2.1 > numara
 2.1
 
-@@ R0016 | Bölüm 2.1 > başlık
-Veri seti
+@@ R0021 | Bölüm 2.1 > başlık
+Telefon sensörleriyle aktivite tanıma ve veri setleri
 
-@@ R0017 | 2.1 Veri seti > Paragraf
-Veri seti yaşları 19 ile 48 arasında olan 30 gönüllüden toplandı. Gönüllüler belde bir Samsung telefon taşıdı. 3 eksenli ivme ve 3 eksenli açısal hız 50 Hz'de kaydedildi. Etiketler video kaydıyla elle verildi. Kişiler resmi olarak %70 eğitim, %30 test diye ayrılı verdi, özetle 21 ve 9 kişi olarak ayrıldı (Tablo 1). Bu sürüm UCI HAR veri setinin ham sinyaller ve geçiş haraketleri eklenmiş geniş hâli.
+@@ R0022 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > Heading3
+Kwapisz vd. (2011) [2]
 
-@@ R0018 | Bölüm 2.2 > numara
+@@ R0023 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 1
+29 gönüllü, Android telefonu ön pantolon cebinde taşıdı.
+
+@@ R0024 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 2
+Altı aktivite: yürüme, koşma, merdiven çıkma, merdiven inme, oturma, ayakta durma.
+
+@@ R0025 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 3
+Yalnızca accelerometer, 50 ms aralıkla (saniyede 20 örnek). Gyroscope kullanılmadı.
+
+@@ R0026 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 4
+Veri 10 saniyelik parçalara ayrıldı (her biri 200 okuma); her örnek için 43 feature hesaplandı, toplam 4526 örnek.
+
+@@ R0027 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 5
+Sınıflandırıcılar WEKA J48, lojistik regresyon ve çok katmanlı algılayıcı (MLP); 10 katlı cross validation.
+
+@@ R0028 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 6
+Makalede en yüksek genel doğruluk MLP ile %91,7 (J48 %85,1, lojistik regresyon %78,1).
+
+@@ R0029 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 7
+Makale telefonun tek başına her koşulda yeterli olduğunu iddia etmiyor; yalnızca bu altı aktivite ve bu koşul için sonuç veriyor.
+
+@@ R0030 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > Heading3
+Anguita vd. (2013) [1]
+
+@@ R0031 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 1
+30 gönüllü, 19-48 yaş arası. Altı temel aktivite: ayakta, oturma, yatma, yürüme, merdiven inme, merdiven çıkma.
+
+@@ R0032 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 2
+Samsung Galaxy S II belde taşındı; accelerometer ve gyroscope 50 Hz ile ölçüldü. Sinyaller median ve 20 Hz düşük geçiren filtreden geçirildi.
+
+@@ R0033 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 3
+Pencereler 2,56 saniye (128 örnek), %50 overlap. Pencere başına 561 feature.
+
+@@ R0034 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 4
+Veri rastgele %70 eğitim, %30 test olarak bölündü; katılımcı bazlı bir bölme değil.
+
+@@ R0035 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 5
+Sınıflandırıcı çok sınıflı SVM (Gaussian kernel, one-vs-all). Test setinde 2947 örnek üzerinde %96 doğruluk; en düşük recall oturma sınıfında (%88), oturma ayakta durmayla karıştı.
+
+@@ R0036 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > Heading3
+Reyes-Ortiz vd. (2016) [7]
+
+@@ R0037 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 1
+Bu makale, UCI veri seti 341'i (UCI HAR + Transitions) tanıtıyor; kullandığım veri seti bu.
+
+@@ R0038 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 2
+30 gönüllü, belde Samsung Galaxy S II; accelerometer ve gyroscope 50 Hz.
+
+@@ R0039 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 3
+Altı temel aktivite ve altı postural transition (ör. otur-kalk, yat-otur), toplam 12 etiket. Etiketler videodan elle çıkarıldı.
+
+@@ R0040 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 4
+Pencereler 2,56 saniye, %50 overlap; 561 feature. Ham sinyaller de yayımlandı.
+
+@@ R0041 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 5
+Makalenin sınıflandırıcı ve geçişleri ele alma yöntemi okunmadı, bu yüzden yöntem hakkında iddia yok.
+
+@@ R0042 | 2.1 Telefon sensörleriyle aktivite tanıma ve veri setleri > BulletList > madde 6
+Makalenin tam metnine ulaşılamadı; yalnızca UCI veri seti sayfası okundu.
+
+@@ R0043 | Bölüm 2.2 > numara
 2.2
 
-@@ R0019 | Bölüm 2.2 > başlık
-İki girdi temsili ve window kuralı
+@@ R0044 | Bölüm 2.2 > başlık
+Derin öğrenme çalışmaları
 
-@@ R0020 | 2.2 İki girdi temsili ve window kuralı > Paragraf
-Resmi dosyalarda her örnek 561 featurelık birer vektörlerdir. Bu vektör 2,56 saniyelik, yani 128 ölçümlük ve %50 overlap'li bir window üzerinden hesaplanıyor. MLP'yi bu vektörlerle eğitmiştim ama resmi dosyalarda hangi satırın hangi ham window'a denk geldiği yoktur. Bu yüzden 1D CNN, GRU ve LSTM için window'ları ham sinyallerden ve etiket segmentlerinden aynı boy ve adımla yeniden ürettim, 128 ölçüm ve adım 64.
+@@ R0045 | 2.2 Derin öğrenme çalışmaları > Heading3
+Ordóñez ve Roggen (2016) [5]
 
-@@ R0021 | 2.2 İki girdi temsili ve window kuralı > Paragraf
-Kural basit: window'un 128 ölçümünün en az %90'ı aynı etiketli segmente düşüyorsa window alınıyor ve o etiketi taşıyor, düşmüyorsa atılıyor. Bu kuralla totalde 10.776 window çıktı. Resmi dosyalardaki 10.929 örneğe göre fark %1,4'tür ve en çok transition sınıflarında görülüyor, 471, 518 window (Tablo 1). Yani MLP ile ham sinyal modellerinin test kümeleri aynı kişilerden geliyor ama birebir aynı değil, 3.162'e 3.124 örnek.
+@@ R0046 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 1
+DeepConvLSTM: dört convolutional katman (yalnızca zaman ekseninde), ardından iki LSTM katmanı ve softmax çıkışı.
 
-@@ R0022 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > sütun 1
-Küme
+@@ R0047 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 2
+Elle tasarlanmış feature kullanılmıyor; ham sensör verisi minimum ön işlemeyle giriyor.
 
-@@ R0023 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > sütun 2
-MLP'yle Resmi 561 feature
+@@ R0048 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 3
+İki veri seti: OPPORTUNITY (vücuda takılı IMU ve accelerometer, 113 kanal, 30 Hz) ve Skoda (sağ kola takılı 10 accelerometer, 10 hareket).
 
-@@ R0024 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > sütun 3
-Üretilen ham window (ham modeller)
+@@ R0049 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 4
+Pencereler 500 ms, adım 250 ms. Model, vücut sensörleri; telefon verisi kullanılmadı.
 
-@@ R0025 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 1, hücre 1
-Toplam
+@@ R0050 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 5
+Sensör füzyonu: yalnızca accelerometer ile F1 0,69; gyroscope eklenince ortalama %15, manyetometre eklenince %20 iyileşme.
 
-@@ R0026 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 1, hücre 2
-10.929
+@@ R0051 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 6
+OPPORTUNITY üzerinde, derin ama recurrent olmayan bir baseline'a göre ortalama %4 daha iyi (makalenin raporladığı değer).
 
-@@ R0027 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 1, hücre 3
-10.776
+@@ R0052 | 2.2 Derin öğrenme çalışmaları > Heading3
+Hammerla vd. (2016) [4]
 
-@@ R0028 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 2, hücre 1
-Eğitim (21 kişi)
+@@ R0053 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 1
+Karşılaştırılan modeller: DNN (en fazla beş gizli katman), CNN ve üç LSTM varyantı (LSTM-F, LSTM-S, çift yönlü b-LSTM-S).
 
-@@ R0029 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 2, hücre 2
-7.767
+@@ R0054 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 2
+Üç veri seti, hepsi vücuda takılı sensörler: Opportunity (4 denek), PAMAP2 (9 denek, 12 aktivite), Daphnet Gait (10 hasta, iki sınıf).
 
-@@ R0030 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 2, hücre 3
-7.652
+@@ R0055 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 3
+4000'den fazla deney, rastgele seçilmiş hiperparametrelerle; hiperparametrelerin önemi fANOVA ile analiz edildi.
 
-@@ R0031 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 3, hücre 1
-Test (9 kişi)
+@@ R0056 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 4
+Opportunity'de b-LSTM-S en iyi (makro F1 0,745), PAMAP2'de CNN en iyi (0,937), Daphnet Gait'te LSTM-S en iyi (0,760).
 
-@@ R0032 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 3, hücre 2
-3.162
+@@ R0057 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 5
+Sonuç: kısa ve sıralı aktiviteler için recurrent modeller, uzun ve tekrarlı aktiviteler için CNN. Öğrenme oranı en önemli ayar.
 
-@@ R0033 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 3, hücre 3
-3.124
+@@ R0058 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 6
+Çalışmanın veri setleri telefon değil.
 
-@@ R0034 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 4, hücre 1
-Transition sınıfları, toplam
+@@ R0059 | 2.2 Derin öğrenme çalışmaları > Heading3
+Xia vd. (2020) [3]
 
-@@ R0035 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 4, hücre 2
-518
+@@ R0060 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 1
+Katman sırası: önce iki katmanlı LSTM (zamansal feature), sonra convolutional katmanlar (uzamsal feature), global average pooling, batch normalization, tam bağlantılı katman ve softmax.
 
-@@ R0036 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 4, hücre 3
-471
+@@ R0061 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 2
+Global average pooling, tam bağlantılı katmanın yerine geçiyor; UCI-HAR deneyinde parametre sayısı yaklaşık %94 azaldı (502 bin civarından 27 bine).
 
-@@ R0037 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 5, hücre 1
-Transition sınıfları, test
+@@ R0062 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 3
+Veri setleri: UCI-HAR (30 denek), WISDM (36 denek), OPPORTUNITY (challenge alt kümesi).
 
-@@ R0038 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 5, hücre 2
-166
+@@ R0063 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 4
+Özette raporlanan değerler: UCI-HAR %95,78, WISDM %95,85, OPPORTUNITY %92,63. Makale bu değerlere bazen doğruluk, bazen F1 diyor.
 
-@@ R0039 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 5, hücre 3
-157
+@@ R0064 | 2.2 Derin öğrenme çalışmaları > BulletList > madde 5
+Recurrent kısım LSTM olduğu için eğitim, paralelleştirilemediğinden CNN'e göre daha yavaş.
 
-@@ R0040 | 2.2 İki girdi temsili ve window kuralı > Tablo 1 > altyazı
-Tablo 1: Örnek sayıları. Ham window'lar %90 tek etiket kuralı ve adım 64 ile üretildi.
-
-@@ R0041 | Bölüm 2.3 > numara
+@@ R0065 | Bölüm 2.3 > numara
 2.3
 
-@@ R0042 | Bölüm 2.3 > başlık
-Kişi bazlı ayrım
+@@ R0066 | Bölüm 2.3 > başlık
+Window boyutu ve değerlendirme pratiği
 
-@@ R0043 | 2.3 Kişi bazlı ayrım > Paragraf
-Hiçbir eğitim veya model seçimi adımında test kişileri kullanılmadı. Baselineda 21 eğitim kişisinden beşte birini validasyon'a ayırdım, kalan 16 kişiylede eğittim. Ondan sonraki kararları 21 kişi üzerinde 5-fold kişi bazlı CV'yle verdim (Bölüm 5.5). En sonda 21 kişinin hepsiyle eğittim.
+@@ R0067 | 2.3 Window boyutu ve değerlendirme pratiği > Heading3
+Banos vd. (2014) [8]
 
-@@ R0044 | Bölüm 2.4 > numara
+@@ R0068 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 1
+Veri seti: 17 gönüllü, 33 fitness aktivitesi, 9 eylemsizlik sensörü; yalnızca ivmelenme kullanıldı. Vücuda takılı sensörler, telefon değil.
+
+@@ R0069 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 2
+Pencere boyutu 0,25 s ile 7 s arasında, 0,25 s adımlarla; pencereler üst üste binmiyor.
+
+@@ R0070 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 3
+Üç özellik seti, dört sınıflandırıcı: C4.5 karar ağacı, kNN (k=3), naive Bayes ve nearest centroid. Değerlendirme 10 katlı CV, 100 kez tekrarlandı, F1 ile ölçüldü.
+
+@@ R0071 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 4
+Naive Bayes ve nearest centroid, 0,25 s ile 1 s arasında %30'a varan iyileşme gösterdi. kNN en iyisiydi (0,25-0,5 s'de F1 0,95'in üzerinde).
+
+@@ R0072 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 5
+Makalenin sonucu: 1-2 saniye, hız ve doğruluk arasında en iyi dengeyi veriyor; büyük pencereler her zaman daha iyi değil.
+
+@@ R0073 | 2.3 Window boyutu ve değerlendirme pratiği > Heading3
+Dehghani vd. (2019) [6]
+
+@@ R0074 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 1
+Üst üste binen ve binmeyen kayan pencereler karşılaştırıldı; pencere 0,25-7 s arası, üst üste binenlerde kayma 200 ms.
+
+@@ R0075 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 2
+İki değerlendirme türü: subject-dependent (rastgele k katlı) ve subject-independent (katılımcıya göre bölme).
+
+@@ R0076 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 3
+Subject-dependent'te overlap sonucu iyileştiriyor; yazarlar bunu eğitim ve test katlarındaki korelasyona bağlıyor.
+
+@@ R0077 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 4
+Subject-independent'te overlap'in etkisi küçük ya da ihmal edilebilir; binmeyen pencereler aynı performansa ulaşıyor.
+
+@@ R0078 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 5
+Veri setleri: 17 denek, 33 aktivite, 9 Xsens IMU; 94 denek, 74 aktivite, ön kola takılı bileklik (accelerometer ve gyroscope). Telefon değil.
+
+@@ R0079 | 2.3 Window boyutu ve değerlendirme pratiği > BulletList > madde 6
+Üst üste binen pencereler daha fazla enerji, zaman ve bellek gerektiriyor.
+
+@@ R0080 | Bölüm 2.4 > numara
 2.4
 
-@@ R0045 | Bölüm 2.4 > başlık
-Gravity/body ayrımı
+@@ R0081 | Bölüm 2.4 > başlık
+Teknik arka plan
 
-@@ R0046 | 2.4 Gravity/body ayrımı > Paragraf
-Ham ivme yerçekimiyle vücut hareketini birlikte taşımaktadır. Yer çekimini 0,3 Hz kesimli Butterworth low-pass filtersiyle ayırdım. Açıkken input 9 kanal oluyor (body acc, gravity, gyro), kapalıyken 6 kanal.
+@@ R0082 | 2.4 Teknik arka plan > BulletList > madde 1
+HAR: Human Activity Recognition. Sensör sinyallerinden kişinin yaptığı aktiviteyi (yürüme, oturma vb.) belirleme problemi.
 
-@@ R0047 | Bölüm 2.5 > numara
-2.5
+@@ R0083 | 2.4 Teknik arka plan > BulletList > madde 2
+Feature tabanlı yaklaşım: Sinyalden ortalama, standart sapma, enerji gibi feature'ların elle hesaplandığı ve bir sınıflandırıcıya verildiği yaklaşım.
 
-@@ R0048 | Bölüm 2.5 > başlık
-Augmentasyon ve yoğun window
+@@ R0084 | 2.4 Teknik arka plan > BulletList > madde 3
+SVM: Support Vector Machine. Sınıfları ayıran en geniş marjlı sınırı bulan klasik sınıflandırıcı. Anguita ve arkadaşlarının çalışmasında kullanıldı.
 
-@@ R0049 | 2.5 Augmentasyon ve yoğun window > Paragraf
-Augmentasyon sadece ham sinyal modellerinde ve eğitim batch'lerinde var. Window'u rastgele bir eksende en fazla ±12° döndürdüm, genliği de 0,9 ile 1,1 arasında ölçekledim. Yoğun window'da adım 16 kullandım, bu %87,5 overlap demek. Değerlendirmede adım hep 64, yani CV ve test sayıları seçeneklerden etkilenmedi.
+@@ R0085 | 2.4 Teknik arka plan > BulletList > madde 4
+CNN: Convolutional Neural Network. Aynı filtreyi girdi üzerinde kaydırarak yerel pattern'leri öğrenen ağ. HAR'da filtreler zaman ekseni boyunca kayar.
 
-@@ R0050 | Bölüm 2.6 > numara
-2.6
+@@ R0086 | 2.4 Teknik arka plan > BulletList > madde 5
+LSTM: Long Short-Term Memory. Gate'ler ve cell state ile uzun aralıklardaki bilgiyi taşıyan recurrent ağ.
 
-@@ R0051 | Bölüm 2.6 > başlık
-Normalizasyon ve class-weighted loss
+@@ R0087 | 2.4 Teknik arka plan > BulletList > madde 6
+GRU: Gated Recurrent Unit. LSTM'e benzer, iki gate'i vardır ve ayrı cell state tutmaz.
 
-@@ R0052 | 2.6 Normalizasyon ve class-weighted loss > Paragraf
-Ortalama ve standart sapmayı sadece eğitim kişilerinden hesapladım, CV'de de her fold'un eğitim kısmından. Resmi 561 feature zaten [-1, 1] aralığında geliyor ve bunun test kişilerini içerip içermediğini bilmiyorum. Sınıf dengesizliği için class-weighted loss kullandım, az örnekli sınıf daha büyük ağırlık alıyor.
+@@ R0088 | 2.4 Teknik arka plan > BulletList > madde 7
+Window / overlap: Sürekli sinyali sabit uzunlukta parçalara bölme ve ardışık parçaların ortak kısmı. UCI HAR'da window 2,56 saniye, overlap %50'dir.
 
-@@ R0053 | Bölüm 3 > numara
+@@ R0089 | 2.4 Teknik arka plan > BulletList > madde 8
+Subject-dependent / subject-independent cross validation: Subject-dependent'te aynı kişinin window'ları hem eğitimde hem testte olabilir. Subject-independent'te test kişileri eğitimde hiç görülmez. Dehghani ve arkadaşları iki türü de incelemiştir.
+
+@@ R0090 | 2.4 Teknik arka plan > BulletList > madde 9
+Postural transition: İki duruş arasındaki kısa geçiş (ör. otur-kalk). UCI HAR + Transitions veri setinde ayrı etiketlerdir.
+
+@@ R0091 | 2.4 Teknik arka plan > BulletList > madde 10
+Macro F1-score: F1-score'un her sınıf için ayrı hesaplanıp ağırlıksız ortalaması. Dengesiz sınıflarda Accuracy'den daha dengeli bir özettir.
+
+@@ R0092 | 2.4 Teknik arka plan > BulletList > madde 11
+Confusion Matrix: Gerçek ve tahmin edilen sınıfları karşılaştıran tablo; hangi aktivitelerin karıştığını gösterir.
+
+@@ R0093 | Bölüm 3 > numara
 3
 
-@@ R0054 | Bölüm 3 > başlık
-Veri Analizi
+@@ R0094 | Bölüm 3 > başlık
+Yöntem
 
-@@ R0055 | 3 Veri Analizi > Paragraf
-Şekil 1'de sınıf başına örnek sayıları var. Eğitimde temel aktiviteler 987 ile 1.423 örnek, transition sınıfları ise 23 ile 90 örnek. En büyük sınıf STANDING, en küçük sınıf SIT_TO_STAND'in yaklaşık 62 katı. Testte transition sınıfları 10 ile 49 örnekten oluşuyor.
+@@ R0095 | Bölüm 3.1 > numara
+3.1
 
-@@ R0056 | 3 Veri Analizi > Paragraf
-Bu yüzden accuracy yanıltıcı, büyük sınıflar transition hatalarını gizliyor. Birincil metrik macro F1 oldu. Transition sınıflarının test F1'i 10 ile 49 örneğe dayandığı için sınıf bazlı farkları kesin yorumlamak mümkün değil (Bölüm 7).
-
-@@ R0057 | 3 Veri Analizi > Şekil 1 > altyazı
-Şekil 1: Resmi eğitim ve test kümelerinde sınıf başına örnek sayısı. Kesikli çizgi temel aktiviteleri transition sınıflarından ayırır.
-
-@@ R0058 | Bölüm 4 > numara
-4
-
-@@ R0059 | Bölüm 4 > başlık
-Model Mimarileri
-
-@@ R0060 | 4 Model Mimarileri > Paragraf
-Her modelin iki sürümü var, ilk baseline ve CV ile seçilip dondurulan final. Katmanlar ve parametre sayıları Tablo 2'de, eğitim düzenleri Tablo 3'te. Hepsinde dropout 0,3 ve çıkışta 12 sınıflı bir linear katman var.
-
-@@ R0061 | Bölüm 4.1 > numara
-4.1
-
-@@ R0062 | Bölüm 4.1 > başlık
-MLP
-
-@@ R0063 | 4.1 MLP > Paragraf
-MLP 561 feature'ı 256 ve 128 nöronlu iki gizli katmandan geçiriyor, 178.316 parametre. Baseline ve final aynı mimari, sadece eğitim düzeni farklı. MLP-raw aynı mimariyi 1.152 boyutlu düzleştirilmiş ham window ile kullanıyor, 329.612 parametre.
-
-@@ R0064 | Bölüm 4.2 > numara
-4.2
-
-@@ R0065 | Bölüm 4.2 > başlık
-1D CNN
-
-@@ R0066 | 4.2 1D CNN > Paragraf
-Her convolutional blok Conv1d, batch normalization, ReLU ve max pooling. Baseline'da 32, 64, 128 kanallı üç blok ve global average pooling var, 54.380 parametre. Final derin CNN'de 32, 64, 128, 128 kanallı dört blok var, son üçünde dilation 2. Zaman ekseninde ortalama ve maksimum birleştirilip 256 boyutlu representation çıkıyor. Final 9 kanal girdiyle 138.700 parametre.
-
-@@ R0067 | Bölüm 4.3 > numara
-4.3
-
-@@ R0068 | Bölüm 4.3 > başlık
-LSTM
-
-@@ R0069 | 4.3 LSTM > Paragraf
-Baseline LSTM iki katmanlı, hidden size 64, son zaman adımını sınıflandırıyor, 52.492 parametre. Final bidirectional ve tüm zaman adımlarının ortalaması ile maksimumunu birleştiriyor, buna mean/max pooling diyorum. Forget gate bias'ı 1 ile başlıyor, girdi 9 kanal, 140.812 parametre.
-
-@@ R0070 | Bölüm 4.4 > numara
-4.4
-
-@@ R0071 | Bölüm 4.4 > başlık
-GRU
-
-@@ R0072 | 4.4 GRU > Paragraf
-Baseline GRU, LSTM ile aynı yapıda, iki katman, hidden size 64, 39.564 parametre. Final bidirectional ve mean/max pooling. Gravity/body ayrımı GRU'da CV'de işe yaramadığı için girdi 6 kanal kaldı (Tablo 6), 105.228 parametre.
-
-@@ R0073 | 4 Model Mimarileri > Tablo 2 > sütun 1
-Model
-
-@@ R0074 | 4 Model Mimarileri > Tablo 2 > sütun 2
-Baseline sürümü
-
-@@ R0075 | 4 Model Mimarileri > Tablo 2 > sütun 3
-Final (dondurulmuş) sürüm
-
-@@ R0076 | 4 Model Mimarileri > Tablo 2 > sütun 4
-Parametre (baseline / final)
-
-@@ R0077 | 4 Model Mimarileri > Tablo 2 > satır 1, hücre 1
-MLP
-
-@@ R0078 | 4 Model Mimarileri > Tablo 2 > satır 1, hücre 2
-561-256-128-12
-
-@@ R0079 | 4 Model Mimarileri > Tablo 2 > satır 1, hücre 3
-aynı
-
-@@ R0080 | 4 Model Mimarileri > Tablo 2 > satır 1, hücre 4
-178.316 / 178.316
-
-@@ R0081 | 4 Model Mimarileri > Tablo 2 > satır 2, hücre 1
-MLP-raw
-
-@@ R0082 | 4 Model Mimarileri > Tablo 2 > satır 2, hücre 2
-yok
-
-@@ R0083 | 4 Model Mimarileri > Tablo 2 > satır 2, hücre 3
-1.152-256-128-12, 9 kanal düzleştirilmiş
-
-@@ R0084 | 4 Model Mimarileri > Tablo 2 > satır 2, hücre 4
-- / 329.612
-
-@@ R0085 | 4 Model Mimarileri > Tablo 2 > satır 3, hücre 1
-1D CNN
-
-@@ R0086 | 4 Model Mimarileri > Tablo 2 > satır 3, hücre 2
-3 blok (32-64-128), GAP
-
-@@ R0087 | 4 Model Mimarileri > Tablo 2 > satır 3, hücre 3
-4 blok (32-64-128-128), dilation 2, mean+max pooling, 9 kanal
-
-@@ R0088 | 4 Model Mimarileri > Tablo 2 > satır 3, hücre 4
-54.380 / 138.700
-
-@@ R0089 | 4 Model Mimarileri > Tablo 2 > satır 4, hücre 1
-LSTM
-
-@@ R0090 | 4 Model Mimarileri > Tablo 2 > satır 4, hücre 2
-2 katman, 64, son adım
-
-@@ R0091 | 4 Model Mimarileri > Tablo 2 > satır 4, hücre 3
-2 katman, 64, bidirectional, mean/max pooling, 9 kanal
-
-@@ R0092 | 4 Model Mimarileri > Tablo 2 > satır 4, hücre 4
-52.492 / 140.812
-
-@@ R0093 | 4 Model Mimarileri > Tablo 2 > satır 5, hücre 1
-GRU
-
-@@ R0094 | 4 Model Mimarileri > Tablo 2 > satır 5, hücre 2
-2 katman, 64, son adım
-
-@@ R0095 | 4 Model Mimarileri > Tablo 2 > satır 5, hücre 3
-2 katman, 64, bidirectional, mean/max pooling, 6 kanal
-
-@@ R0096 | 4 Model Mimarileri > Tablo 2 > satır 5, hücre 4
-39.564 / 105.228
-
-@@ R0097 | 4 Model Mimarileri > Tablo 2 > altyazı
-Tablo 2: Mimariler ve parametre sayıları.
-
-@@ R0098 | 4 Model Mimarileri > Tablo 3 > sütun 1
-Ayar
-
-@@ R0099 | 4 Model Mimarileri > Tablo 3 > sütun 2
-Baseline (tüm modeller)
-
-@@ R0100 | 4 Model Mimarileri > Tablo 3 > sütun 3
-Final: MLP
-
-@@ R0101 | 4 Model Mimarileri > Tablo 3 > sütun 4
-Final: ham modeller ve MLP-raw
-
-@@ R0102 | 4 Model Mimarileri > Tablo 3 > satır 1, hücre 1
-Eğitim kişileri
-
-@@ R0103 | 4 Model Mimarileri > Tablo 3 > satır 1, hücre 2
-16 (5 kişi validation)
-
-@@ R0104 | 4 Model Mimarileri > Tablo 3 > satır 1, hücre 3
-21
-
-@@ R0105 | 4 Model Mimarileri > Tablo 3 > satır 1, hücre 4
-21
-
-@@ R0106 | 4 Model Mimarileri > Tablo 3 > satır 2, hücre 1
-Epoch
-
-@@ R0107 | 4 Model Mimarileri > Tablo 3 > satır 2, hücre 2
-40
-
-@@ R0108 | 4 Model Mimarileri > Tablo 3 > satır 2, hücre 3
-100
-
-@@ R0109 | 4 Model Mimarileri > Tablo 3 > satır 2, hücre 4
-40
-
-@@ R0110 | 4 Model Mimarileri > Tablo 3 > satır 3, hücre 1
-Öğrenme hızı
-
-@@ R0111 | 4 Model Mimarileri > Tablo 3 > satır 3, hücre 2
-2e-3
-
-@@ R0112 | 4 Model Mimarileri > Tablo 3 > satır 3, hücre 3
-1e-3
-
-@@ R0113 | 4 Model Mimarileri > Tablo 3 > satır 3, hücre 4
-2e-3
-
-@@ R0114 | 4 Model Mimarileri > Tablo 3 > satır 4, hücre 1
-Warmup / gradient clipping
-
-@@ R0115 | 4 Model Mimarileri > Tablo 3 > satır 4, hücre 2
-yok / yok
-
-@@ R0116 | 4 Model Mimarileri > Tablo 3 > satır 4, hücre 3
-3 epoch / 1
-
-@@ R0117 | 4 Model Mimarileri > Tablo 3 > satır 4, hücre 4
-2 epoch / 1
-
-@@ R0118 | 4 Model Mimarileri > Tablo 3 > satır 5, hücre 1
-Model seçimi
-
-@@ R0119 | 4 Model Mimarileri > Tablo 3 > satır 5, hücre 2
-en iyi validation macro F1 epoch'u
-
-@@ R0120 | 4 Model Mimarileri > Tablo 3 > satır 5, hücre 3
-son epoch
-
-@@ R0121 | 4 Model Mimarileri > Tablo 3 > satır 5, hücre 4
-son epoch
-
-@@ R0122 | 4 Model Mimarileri > Tablo 3 > satır 6, hücre 1
-Window adımı (eğitim)
-
-@@ R0123 | 4 Model Mimarileri > Tablo 3 > satır 6, hücre 2
-64
-
-@@ R0124 | 4 Model Mimarileri > Tablo 3 > satır 6, hücre 3
--
-
-@@ R0125 | 4 Model Mimarileri > Tablo 3 > satır 6, hücre 4
-16
-
-@@ R0126 | 4 Model Mimarileri > Tablo 3 > satır 7, hücre 1
-Augmentasyon
-
-@@ R0127 | 4 Model Mimarileri > Tablo 3 > satır 7, hücre 2
-yok
-
-@@ R0128 | 4 Model Mimarileri > Tablo 3 > satır 7, hücre 3
-yok
-
-@@ R0129 | 4 Model Mimarileri > Tablo 3 > satır 7, hücre 4
-var (rotation, scaling)
-
-@@ R0130 | 4 Model Mimarileri > Tablo 3 > satır 8, hücre 1
-Gravity/body
-
-@@ R0131 | 4 Model Mimarileri > Tablo 3 > satır 8, hücre 2
-yok
-
-@@ R0132 | 4 Model Mimarileri > Tablo 3 > satır 8, hücre 3
--
-
-@@ R0133 | 4 Model Mimarileri > Tablo 3 > satır 8, hücre 4
-CNN, LSTM, MLP-raw: var; GRU: yok
-
-@@ R0134 | 4 Model Mimarileri > Tablo 3 > satır 9, hücre 1
-Seed sayısı
-
-@@ R0135 | 4 Model Mimarileri > Tablo 3 > satır 9, hücre 2
-5
-
-@@ R0136 | 4 Model Mimarileri > Tablo 3 > satır 9, hücre 3
-10
-
-@@ R0137 | 4 Model Mimarileri > Tablo 3 > satır 9, hücre 4
-10
-
-@@ R0138 | 4 Model Mimarileri > Tablo 3 > altyazı
-Tablo 3: Eğitim düzenleri. Ortak ayarlarda AdamW, batch miktarı 128, cosine schedule, class-weighted loss ve dropout ise 0,3.
-
-@@ R0139 | Bölüm 5 > numara
-5
-
-@@ R0140 | Bölüm 5 > başlık
-Deneyler ve İzlenen Yol
-
-@@ R0141 | 5 Deneyler ve İzlenen Yol > Paragraf
-Burada her adımda ne yaptım, ne çıktı ve ne karar verdim. Sayıların hepsi Bölüm 6'daki tablolarda.
-
-@@ R0142 | Bölüm 5.1 > numara
-5.1
-
-@@ R0143 | Bölüm 5.1 > başlık
-Veri setinin seçimi ve doğrulanması
-
-@@ R0144 | 5.1 Veri setinin seçimi ve doğrulanması > Yapılan
-UCI #341 veri seti indirildi ve resmi dosyalar sayıldı.
-
-@@ R0145 | 5.1 Veri setinin seçimi ve doğrulanması > Sonuç
-10.929 örnek, 30 kişi ve 12 sınıf. Bunların 7.767'si eğitim, 3.162'si test (Tablo 1).
-
-@@ R0146 | 5.1 Veri setinin seçimi ve doğrulanması > Karar
-Resmi kişi bazlı ayrımıda, 21 eğitim ve 9 test kişilerini, olduğu gibi kullanıyorum.
-
-@@ R0147 | Bölüm 5.2 > numara
-5.2
-
-@@ R0148 | Bölüm 5.2 > başlık
-Ham window kuralı
-
-@@ R0149 | 5.2 Ham window kuralı > Yapılan
-Resmi dosyalarda, satırlarla ham window'lar eşlenmediği için ham sinyal modellerinin window'larını yeniden ürettim. Window'un en az %90'ının tek etiketli segmente düşmesi durumunu denedim.
-
-@@ R0150 | 5.2 Ham window kuralı > Sonuç
-10.776 window çıktı, resmi sayıya göre fark %1,4. Transition sınıflarında 471 window var, resmide 518 (Tablo 1).
-
-@@ R0151 | 5.2 Ham window kuralı > Karar
-%90 kuralını kullanıyorum. MLP ile ham modellerin test kümeleri farklı, 3.162 ve 3.124 örnek.
-
-@@ R0152 | Bölüm 5.3 > numara
-5.3
-
-@@ R0153 | Bölüm 5.3 > başlık
-Çalışma ortamı
-
-@@ R0154 | 5.3 Çalışma ortamı > Yapılan
-Eğitimler Google Colab'da GPU ile ve PyTorch ile yapıldı.
-
-@@ R0155 | 5.3 Çalışma ortamı > Sonuç
-Aynı yapılandırmayla iki kez koştuğumda, A1a ve K5 ile, fark 0,002 oldu (Tablo 6).
-
-@@ R0156 | 5.3 Çalışma ortamı > Karar
-Tüm koşular bu ortamda yapılıyor.
-
-@@ R0157 | Bölüm 5.4 > numara
-5.4
-
-@@ R0158 | Bölüm 5.4 > başlık
-İlk baseline
-
-@@ R0159 | 5.4 İlk baseline > Yapılan
-Dört modeli ortak ve ayarsız bir düzenle eğittim. 16 kişiyle 40 epoch eğitim yaptım, 5 kişilik validation sete göre en iyi epoch'u seçtim ve 5 adet seed koştum (Tablo 3). Sonra modelleri test kümesinde ölçtüm.
-
-@@ R0160 | 5.4 İlk baseline > Sonuç
-Macro F1 MLP 0,841, 1D CNN 0,819, GRU 0,786, LSTM 0,666 (Tablo 4). LSTM kararsızdı, std 0,094. En zayıf sınıflar transition sınıflarıydı, SITTING ve STANDING'de de ham modeller MLP'nin gerisindeydi (Tablo 5). Ham modellerin MLP'nin gerisinde kalmasını beklemiyordum.
-
-@@ R0161 | 5.4 İlk baseline > Karar
-Ham modelleri iyileştirmek için derinlemesine düşündüm.
-
-@@ R0162 | Bölüm 5.5 > numara
-5.5
-
-@@ R0163 | Bölüm 5.5 > başlık
-Yöntem düzeltmesi
-
-@@ R0164 | 5.5 Yöntem düzeltmesi > Yapılan
-Kodda bazı noktalara odaklandım. Bunlar ölçüm değil, hep tahmindi. RNN'ler az eğitilmişti, gradient clipping ve warmup yoktu ve son zaman adımı kullanılıyodu. Model seçiminden sonra 21 kişiyle yeniden eğitim yapılmıyodu. Küçük validation set epoch seçimini gürültülü yapıyordu. Birazda yapay zekaya danıştıktan sonra, Gravity/body ayrımı ve augmentasyon yoktu, class weight de çok agresifti.
-
-@@ R0165 | 5.5 Yöntem düzeltmesi > Sonuç
-Bir de yöntemde sorun fark ettim. Baseline teşhisini test kümesinin confusion matrix'ine ve sınıf F1'lerine bakarak koymuştum. Böyle devam etseydim test sonucu olduğundan iyi görünebilirdi, bu doğru değil.
-
-@@ R0166 | 5.5 Yöntem düzeltmesi > Karar
-Bundan sonra her kararı sadece 21 eğitim kişisinde 5-fold kişi bazlı CV ile verdim, ölçüt out-of-fold macro F1. Test en sonda, dondurulmuş düzenle bir kez koşuldu. MLP'ye de aynı arama bütçesini verdim. Baseline kodunu değiştirmedim, yeni deneyleri ayrı yaptım.
-
-@@ R0167 | Bölüm 5.6 > numara
-5.6
-
-@@ R0168 | Bölüm 5.6 > başlık
-Baseline düzeninin CV ile ölçmek (A0)
-
-@@ R0169 | 5.6 Baseline düzeninin CV ile ölçmek (A0) > Yapılan
-Baseline'ın düzenini CV'de yeniden ölçtüm. İki fark var, model seçimi son epoch'la yapıldı ve LSTM'de forget gate bias'ı 1 ile başlatıldı.
-
-@@ R0170 | 5.6 Baseline düzeninin CV ile ölçmek (A0) > Sonuç
-MLP 0,824, 1D CNN 0,807, GRU 0,776, LSTM 0,768 (Tablo 6). Testte gördüğüm LSTM çöküşü, 0,666, CV'de görülmedi.
-
-@@ R0171 | 5.6 Baseline düzeninin CV ile ölçmek (A0) > Karar
-Testteki LSTM sonucunun bir kısmı epoch seçimindeki şansa bağlı görünüyordu, bu yüzden bundan sonra CV değerlerini esas alıyorum.
-
-@@ R0172 | Bölüm 5.7 > numara
-5.7
-
-@@ R0173 | Bölüm 5.7 > başlık
-Optimizasyon (A1)
-
-@@ R0174 | 5.7 Optimizasyon (A1) > Yapılan
-Epoch sayısınıysa 100'e çıkardım, warmup ve gradient clipping ekledim. Öğrenme hızı olarak 1e-3 (A1a) ve 2e-3 (A1b) denedim. MLP'de ayrıca 5e-4, 200 epoch ve sqrt class weight de denendi.
-
-@@ R0175 | 5.7 Optimizasyon (A1) > Sonuç
-MLP 0,824'ten 0,845'e çıktı, diğer MLP denemeleri 0,838 ile 0,845 arasında. Ham modellerde lr 2e-3, 1e-3'ten iyiydi: CNN 0,822, LSTM 0,797, GRU 0,779 (Tablo 6). Yani baseline sadece ham modeller için değil MLP için de eksik ayarlıydı.
-
-@@ R0176 | 5.7 Optimizasyon (A1) > Karar
-Ham modeller için lr 2e-3, warmup ve clipping'e ortak taban oldu. MLP için A1a seçildi, 100 epoch ve lr 1e-3.
-
-@@ R0177 | Bölüm 5.8 > numara
-5.8
-
-@@ R0178 | Bölüm 5.8 > başlık
-RNN yapısı, pooling ve bidirectional
-
-@@ R0179 | 5.8 RNN yapısı, pooling ve bidirectional > Yapılan
-A1a düzeni üzerindeki son zaman adımı yerine mean/max pooling denedim, sonra buna çift yönlü (bi directional) katmanlar ekledim.
-
-@@ R0180 | 5.8 RNN yapısı, pooling ve bidirectional > Sonuç
-Tek başına mean/max pooling işe yaramadı, LSTM 0,763, GRU 0,767. Bidirectional ile LSTM 0,787, GRU 0,789 oldu, A1a'ya göre 0,016 ve 0,022 artış (Tablo 6).
-
-@@ R0181 | 5.8 RNN yapısı, pooling ve bidirectional > Karar
-RNN'lerde bidirectional ve mean/max pooling kullanılıyor.
-
-@@ R0182 | Bölüm 5.9 > numara
-5.9
-
-@@ R0183 | Bölüm 5.9 > başlık
-Gravity/body ayrımı (9 kanal)
-
-@@ R0184 | 5.9 Gravity/body ayrımı (9 kanal) > Yapılan
-A1a düzeni üzerinde ivmeyi gravity ve body bileşenlerine ayırdıktan sonra 9 kanallı input denedim.
-
-@@ R0185 | 5.9 Gravity/body ayrımı (9 kanal) > Sonuç
-CNN 0,809'dan 0,827'ye çıktı, yani +0,018. LSTM +0,010, GRU -0,003 değişti (Tablo 6).
-
-@@ R0186 | 5.9 Gravity/body ayrımı (9 kanal) > Karar
-CNN ve LSTM'de 9 kanal kullanıyorum. GRU'da fayda görmediğim için onu ayrı değerlendiriyorum.
-
-@@ R0187 | Bölüm 5.10 > numara
-5.10
-
-@@ R0188 | Bölüm 5.10 > başlık
-Derin CNN
-
-@@ R0189 | 5.10 Derin CNN > Yapılan
-Dört bloklu, dilation'lı ve mean/max pooling'li bir CNN denedim (Tablo 2).
-
-@@ R0190 | 5.10 Derin CNN > Sonuç
-0,809'dan 0,830'a çıktı, yani +0,021 (Tablo 6).
-
-@@ R0191 | 5.10 Derin CNN > Karar
-Derin CNN'i kullanıyorum. Gravity ile birleştirince ortak taban C1 0,833 oldu.
-
-@@ R0192 | Bölüm 5.11 > numara
-5.11
-
-@@ R0193 | Bölüm 5.11 > başlık
-Feature mı, mimari mi? (MLP-raw)
-
-@@ R0194 | 5.11 Feature mı, mimari mi? (MLP-raw) > Yapılan
-MLP'nin avantajı hazır feature'lardan mı geliyor yoksa mimariden mi, bunu ayırmak için aynı MLP'yi düzleştirilmiş ham window'larla eğittim.
-
-@@ R0195 | 5.11 Feature mı, mimari mi? (MLP-raw) > Sonuç
-MLP-raw 6 kanalla 0,803, 9 kanalla 0,808 aldı. Aynı MLP 561 feature ile 0,845 almıştı (Tablo 6).
-
-@@ R0196 | 5.11 Feature mı, mimari mi? (MLP-raw) > Karar
-Bu düzende MLP'nin üstünlüğü büyük ölçüde mimariden değil, hazır feature'lardan geliyor. Bu kontrol deneyini finale kadar taşıdım (Bölüm 5.13).
-
-@@ R0197 | Bölüm 5.12 > numara
-5.12
-
-@@ R0198 | Bölüm 5.12 > başlık
-Augmentasyon ve yoğun window: 2 × 2 tasarım
-
-@@ R0199 | 5.12 Augmentasyon ve yoğun window: 2 × 2 tasarım > Yapılan
-C1 üzerinde iki etkeni ayrı ayrı ve birlikte denedim. K1'de sadece augmentasyon, adım 64. D1'de sadece yoğun window, adım 16. D2'de ikisi birlikte. D1 ve D2'de epoch 40, çünkü adım 16'da bir epoch, adım 64'e göre yaklaşık dört kat window içeriyor.
-
-@@ R0200 | 5.12 Augmentasyon ve yoğun window: 2 × 2 tasarım > Sonuç
-CNN'de C1 0,833, sadece augmentasyonla 0,849 (+0,016), sadece yoğun window ile 0,823, ikisi birlikte 0,855. LSTM ve GRU'da D1 0,817 ve 0,811, D2 0,857 ve 0,845 (Tablo 6).
-
-@@ R0201 | 5.12 Augmentasyon ve yoğun window: 2 × 2 tasarım > Karar
-CNN'de asıl kazanç augmentasyondan geldi. Yoğun window tek başına karışık etki verdi, augmentasyonla birlikte kattığı 0,006 gürültü bandında. LSTM ve GRU'da adım 64 ile augmentasyon denenmediği için bu iki etkeni ayıramıyorum. Final düzen D2.
-
-@@ R0202 | Bölüm 5.13 > numara
-5.13
-
-@@ R0203 | Bölüm 5.13 > başlık
-Class weight ve MLP'ye eşit arama bütçesi
-
-@@ R0204 | 5.13 Class weight ve MLP'ye eşit arama bütçesi > Yapılan
-CNN'de D2 üzerinde daha yumuşak sınıf ağırlığı (sqrt) denedim (E1s). MLP'ye eşit bütçe için feature'lara Gauss gürültüsü ekledim ve A1a'yı tekrar koştum (K5). MLP-raw'ı da D2 düzeniyle eğittim (K2).
-
-@@ R0205 | 5.13 Class weight ve MLP'ye eşit arama bütçesi > Sonuç
-E1s 0,858 ± 0,003, D2 0,855 ± 0,010. Gürültü MLP'ye yardım etmedi (0,838 ve 0,843), K5 0,843. MLP-raw D2 düzeniyle 0,840 oldu, 561 feature'lı MLP'ye 0,005 yaklaştı (Tablo 6).
-
-@@ R0206 | 5.13 Class weight ve MLP'ye eşit arama bütçesi > Karar
-CNN'de tutarlılık için tam class weight'i korudum, fark zaten gürültü bandında. MLP için A1a donduruldu. Feature bulgusunu sadece augmentasyonsuz karşılaştırma için geçerli sayıyorum.
-
-@@ R0207 | Bölüm 5.14 > numara
-5.14
-
-@@ R0208 | Bölüm 5.14 > başlık
-Ara değerlendirme ve dondurma
-
-@@ R0209 | 5.14 Ara değerlendirme ve dondurma > Yapılan
-Fable tüm CV tablosunu ve kodu okuyup ikinci bir değerlendirme yaptı. Girdi temsilinin etkisi, baseline'ın eksik ayarlı olması ve augmentasyonun CNN'e katkısı gürültünün çok üstündeydi. CNN ile MLP arasındaki CV farkı (0,855 ve 0,845) ise gürültü bandındaydı.
-
-@@ R0210 | 5.14 Ara değerlendirme ve dondurma > Sonuç
-Seed standart sapması kişi belirsizliğini içermiyordu. CV 21, test ise 9 kişiye dayanıyordu.
-
-@@ R0211 | 5.14 Ara değerlendirme ve dondurma > Karar
-Keşfi kapattım. Final yapılandırmalarını (Tablo 3) ve analiz planını test koşusundan önce yazıp kaydettim. Birincil metrik test macro F1. 10 seed'in ortalaması ± std ve 10 seed'in olasılık ortalamasıyla ensemble raporlanacaktı. Belirsizlik için 9 test kişisi üzerinde kişi bazlı bootstrap ile %95 güven aralığı (GA) hesaplanacak, MLP'ye göre fark aynı örneklemeyle ölçülecekti. İddia eşiği şu: bir ham model için 'MLP'yi geçti' diyebilmem için farkın GA'sı sıfırı dışlamalı ve CV'de fark aynı yönde olmalı. Yoksa 'karşılaştırılabilir düzeyde' diyorum.
-
-@@ R0212 | Bölüm 5.15 > numara
-5.15
-
-@@ R0213 | Bölüm 5.15 > başlık
-Final test koşusu
-
-@@ R0214 | 5.15 Final test koşusu > Yapılan
-Dondurulmuş beş yapılandırmayı 21 eğitim kişisiyle 10 seed için eğittim ve test kümesinde bir kez ölçtüm.
-
-@@ R0215 | 5.15 Final test koşusu > Sonuç
-Ensemble macro F1 sonuçları LSTM 0,928, 1D CNN 0,921, GRU 0,921, MLP 0,864 ve MLP-raw 0,862 (Tablo 7). MLP'ye göre farklar Tablo 8'de, sınıf bazlı sonuçlar Tablo 9'da.
-
-@@ R0216 | 5.15 Final test koşusu > Karar
-Bu sonuçlar ve dondurulmuş düzen artık değişmiyor. Final sonuçlardan sonra modellerde ya da eğitim düzeninde değişiklik yapmadım.
-
-@@ R0217 | Bölüm 6 > numara
-6
-
-@@ R0218 | Bölüm 6 > başlık
-Eğitim ve Test Sonuçları
-
-@@ R0219 | Bölüm 6.1 > numara
-6.1
-
-@@ R0220 | Bölüm 6.1 > başlık
-İlk sonuçlar: baseline düzeni, test kümesi
-
-@@ R0221 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Paragraf
-Tablo 4 ve Tablo 5 ilk baseline düzeninin test sonuçları. Bu düzen sonraki tablolarla aynı protokolde değil, 16 kişiyle ve ayarsız eğitildi, epoch validation'a göre seçildi. Bu yüzden final sonuçlarla aynı tabloya koymadım.
-
-@@ R0222 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 1
-Model
-
-@@ R0223 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 2
-Parametre
-
-@@ R0224 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 3
-Accuracy
-
-@@ R0225 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 4
-Precision
-
-@@ R0226 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 5
-Recall
-
-@@ R0227 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 6
-Macro F1
-
-@@ R0228 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 1
-MLP
-
-@@ R0229 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 2
-178.316
-
-@@ R0230 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 3
-0,930 ± 0,004
-
-@@ R0231 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 4
-0,843 ± 0,005
-
-@@ R0232 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 5
-0,847 ± 0,011
-
-@@ R0233 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 6
-0,841 ± 0,006
-
-@@ R0234 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 1
-1D CNN
-
-@@ R0235 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 2
-54.380
-
-@@ R0236 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 3
-0,914 ± 0,007
-
-@@ R0237 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 4
-0,809 ± 0,013
-
-@@ R0238 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 5
-0,845 ± 0,015
-
-@@ R0239 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 6
-0,819 ± 0,014
-
-@@ R0240 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 1
-LSTM
-
-@@ R0241 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 2
-52.492
-
-@@ R0242 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 3
-0,804 ± 0,066
-
-@@ R0243 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 4
-0,654 ± 0,083
-
-@@ R0244 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 5
-0,707 ± 0,087
-
-@@ R0245 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 6
-0,666 ± 0,094
-
-@@ R0246 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 1
-GRU
-
-@@ R0247 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 2
-39.564
-
-@@ R0248 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 3
-0,876 ± 0,012
-
-@@ R0249 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 4
-0,768 ± 0,024
-
-@@ R0250 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 5
-0,820 ± 0,016
-
-@@ R0251 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 6
-0,786 ± 0,016
-
-@@ R0252 | 6.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > altyazı
-Tablo 4: İlk sonuçlar, baseline düzeni, test kümesi. 5 seed ortalaması ± std, precision, recall ve F1 macro ortalama.
-
-@@ R0253 | 6 Eğitim ve Test Sonuçları > Tablo 5 > sütun 1
-Sınıf
-
-@@ R0254 | 6 Eğitim ve Test Sonuçları > Tablo 5 > sütun 2
-MLP
-
-@@ R0255 | 6 Eğitim ve Test Sonuçları > Tablo 5 > sütun 3
-1D CNN
-
-@@ R0256 | 6 Eğitim ve Test Sonuçları > Tablo 5 > sütun 4
-LSTM
-
-@@ R0257 | 6 Eğitim ve Test Sonuçları > Tablo 5 > sütun 5
-GRU
-
-@@ R0258 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 1, hücre 1
-WALKING
-
-@@ R0259 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 1, hücre 2
-0,963
-
-@@ R0260 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 1, hücre 3
-0,977
-
-@@ R0261 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 1, hücre 4
-0,766
-
-@@ R0262 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 1, hücre 5
-0,918
-
-@@ R0263 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 2, hücre 1
-WALKING_UPSTAIRS
-
-@@ R0264 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 2, hücre 2
-0,939
-
-@@ R0265 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 2, hücre 3
-0,955
-
-@@ R0266 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 2, hücre 4
-0,819
-
-@@ R0267 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 2, hücre 5
-0,930
-
-@@ R0268 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 3, hücre 1
-WALKING_DOWNSTAIRS
-
-@@ R0269 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 3, hücre 2
-0,931
-
-@@ R0270 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 3, hücre 3
-0,983
-
-@@ R0271 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 3, hücre 4
-0,837
-
-@@ R0272 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 3, hücre 5
-0,930
-
-@@ R0273 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 4, hücre 1
-SITTING
-
-@@ R0274 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 4, hücre 2
-0,911
-
-@@ R0275 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 4, hücre 3
-0,825
-
-@@ R0276 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 4, hücre 4
-0,766
-
-@@ R0277 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 4, hücre 5
-0,781
-
-@@ R0278 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 5, hücre 1
-STANDING
-
-@@ R0279 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 5, hücre 2
-0,918
-
-@@ R0280 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 5, hücre 3
-0,858
-
-@@ R0281 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 5, hücre 4
-0,786
-
-@@ R0282 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 5, hücre 5
-0,796
-
-@@ R0283 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 6, hücre 1
-LAYING
-
-@@ R0284 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 6, hücre 2
-0,989
-
-@@ R0285 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 6, hücre 3
-0,989
-
-@@ R0286 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 6, hücre 4
-0,952
-
-@@ R0287 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 6, hücre 5
-0,989
-
-@@ R0288 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 7, hücre 1
-STAND_TO_SIT
-
-@@ R0289 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 7, hücre 2
-0,767
-
-@@ R0290 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 7, hücre 3
-0,787
-
-@@ R0291 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 7, hücre 4
-0,620
-
-@@ R0292 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 7, hücre 5
-0,703
-
-@@ R0293 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 8, hücre 1
-SIT_TO_STAND
-
-@@ R0294 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 8, hücre 2
-0,922
-
-@@ R0295 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 8, hücre 3
-0,882
-
-@@ R0296 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 8, hücre 4
-0,567
-
-@@ R0297 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 8, hücre 5
-0,787
-
-@@ R0298 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 9, hücre 1
-SIT_TO_LIE
-
-@@ R0299 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 9, hücre 2
-0,641
-
-@@ R0300 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 9, hücre 3
-0,659
-
-@@ R0301 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 9, hücre 4
-0,485
-
-@@ R0302 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 9, hücre 5
-0,705
-
-@@ R0303 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 10, hücre 1
-LIE_TO_SIT
-
-@@ R0304 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 10, hücre 2
-0,733
-
-@@ R0305 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 10, hücre 3
-0,627
-
-@@ R0306 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 10, hücre 4
-0,509
-
-@@ R0307 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 10, hücre 5
-0,720
-
-@@ R0308 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 11, hücre 1
-STAND_TO_LIE
-
-@@ R0309 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 11, hücre 2
-0,673
-
-@@ R0310 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 11, hücre 3
-0,541
-
-@@ R0311 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 11, hücre 4
-0,454
-
-@@ R0312 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 11, hücre 5
-0,571
-
-@@ R0313 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 12, hücre 1
-LIE_TO_STAND
-
-@@ R0314 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 12, hücre 2
-0,707
-
-@@ R0315 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 12, hücre 3
-0,742
-
-@@ R0316 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 12, hücre 4
-0,425
-
-@@ R0317 | 6 Eğitim ve Test Sonuçları > Tablo 5 > satır 12, hücre 5
-0,602
-
-@@ R0318 | 6 Eğitim ve Test Sonuçları > Tablo 5 > altyazı
-Tablo 5: İlk sonuçlar, sınıf bazlı test F1. Baseline düzeni, 5 seed ortalaması.
-
-@@ R0319 | Bölüm 6.2 > numara
-6.2
-
-@@ R0320 | Bölüm 6.2 > başlık
-CV ablation
-
-@@ R0321 | 6.2 CV ablation > Paragraf
-Tablo 6, Bölüm 5'teki kararların dayandığı CV sonuçları. Her hücre 21 eğitim kişisinde 5-fold kişi bazlı CV ile hesaplanan out-of-fold macro F1'in 3 seed ortalaması ± std'si. Seed std'si 0,002 ile 0,020 arasında, bu yüzden 0,01'in altındaki farkları gürültü saydım.
-
-@@ R0322 | 6 Eğitim ve Test Sonuçları > Tablo 6 > sütun 1
-Basamak (koşu)
-
-@@ R0323 | 6 Eğitim ve Test Sonuçları > Tablo 6 > sütun 2
-MLP
-
-@@ R0324 | 6 Eğitim ve Test Sonuçları > Tablo 6 > sütun 3
-MLP-raw
-
-@@ R0325 | 6 Eğitim ve Test Sonuçları > Tablo 6 > sütun 4
-1D CNN
-
-@@ R0326 | 6 Eğitim ve Test Sonuçları > Tablo 6 > sütun 5
-LSTM
-
-@@ R0327 | 6 Eğitim ve Test Sonuçları > Tablo 6 > sütun 6
-GRU
-
-@@ R0328 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 1, hücre 1
-A0: baseline düzeni (40 ep, lr 2e-3)
-
-@@ R0329 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 1, hücre 2
-0,824 ± 0,004
-
-@@ R0330 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 1, hücre 3
--
-
-@@ R0331 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 1, hücre 4
-0,807 ± 0,006
-
-@@ R0332 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 1, hücre 5
-0,768 ± 0,006
-
-@@ R0333 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 1, hücre 6
-0,776 ± 0,017
-
-@@ R0334 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 2, hücre 1
-A1a: 100 ep, lr 1e-3, warmup, clip
-
-@@ R0335 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 2, hücre 2
-0,845 ± 0,004
-
-@@ R0336 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 2, hücre 3
-0,803 ± 0,004
-
-@@ R0337 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 2, hücre 4
-0,809 ± 0,003
-
-@@ R0338 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 2, hücre 5
-0,771 ± 0,009
-
-@@ R0339 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 2, hücre 6
-0,767 ± 0,020
-
-@@ R0340 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 3, hücre 1
-A1b: A1a, lr 2e-3
-
-@@ R0341 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 3, hücre 2
-0,844 ± 0,003
-
-@@ R0342 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 3, hücre 3
--
-
-@@ R0343 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 3, hücre 4
-0,822 ± 0,007
-
-@@ R0344 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 3, hücre 5
-0,797 ± 0,004
-
-@@ R0345 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 3, hücre 6
-0,779 ± 0,015
-
-@@ R0346 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 4, hücre 1
-A1c: A1a, lr 5e-4
-
-@@ R0347 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 4, hücre 2
-0,838 ± 0,002
-
-@@ R0348 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 4, hücre 3
--
-
-@@ R0349 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 4, hücre 4
--
-
-@@ R0350 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 4, hücre 5
--
-
-@@ R0351 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 4, hücre 6
--
-
-@@ R0352 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 5, hücre 1
-A1d: A1a, 200 ep
-
-@@ R0353 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 5, hücre 2
-0,844 ± 0,005
-
-@@ R0354 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 5, hücre 3
--
-
-@@ R0355 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 5, hücre 4
--
-
-@@ R0356 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 5, hücre 5
--
-
-@@ R0357 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 5, hücre 6
--
-
-@@ R0358 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 6, hücre 1
-A1e: A1a, sqrt class weight
-
-@@ R0359 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 6, hücre 2
-0,845 ± 0,004
-
-@@ R0360 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 6, hücre 3
--
-
-@@ R0361 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 6, hücre 4
--
-
-@@ R0362 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 6, hücre 5
--
-
-@@ R0363 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 6, hücre 6
--
-
-@@ R0364 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 7, hücre 1
-A1a + mean/max pooling
-
-@@ R0365 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 7, hücre 2
--
-
-@@ R0366 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 7, hücre 3
--
-
-@@ R0367 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 7, hücre 4
--
-
-@@ R0368 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 7, hücre 5
-0,763 ± 0,004
-
-@@ R0369 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 7, hücre 6
-0,767 ± 0,011
-
-@@ R0370 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 8, hücre 1
-A1a + bidirectional + mean/max
-
-@@ R0371 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 8, hücre 2
--
-
-@@ R0372 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 8, hücre 3
--
-
-@@ R0373 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 8, hücre 4
--
-
-@@ R0374 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 8, hücre 5
-0,787 ± 0,015
-
-@@ R0375 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 8, hücre 6
-0,789 ± 0,020
-
-@@ R0376 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 9, hücre 1
-A1a + gravity (9 kanal)
-
-@@ R0377 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 9, hücre 2
--
-
-@@ R0378 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 9, hücre 3
-0,808 ± 0,003
-
-@@ R0379 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 9, hücre 4
-0,827 ± 0,013
-
-@@ R0380 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 9, hücre 5
-0,781 ± 0,019
-
-@@ R0381 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 9, hücre 6
-0,764 ± 0,009
-
-@@ R0382 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 10, hücre 1
-A1a + derin CNN
-
-@@ R0383 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 10, hücre 2
--
-
-@@ R0384 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 10, hücre 3
--
-
-@@ R0385 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 10, hücre 4
-0,830 ± 0,017
-
-@@ R0386 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 10, hücre 5
--
-
-@@ R0387 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 10, hücre 6
--
-
-@@ R0388 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 11, hücre 1
-C1: lr 2e-3, 100 ep, model başına en iyi yapı
-
-@@ R0389 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 11, hücre 2
--
-
-@@ R0390 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 11, hücre 3
--
-
-@@ R0391 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 11, hücre 4
-0,833 ± 0,015
-
-@@ R0392 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 11, hücre 5
--
-
-@@ R0393 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 11, hücre 6
-0,786 ± 0,005
-
-@@ R0394 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 12, hücre 1
-K1: C1 + augmentasyon (adım 64)
-
-@@ R0395 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 12, hücre 2
--
-
-@@ R0396 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 12, hücre 3
--
-
-@@ R0397 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 12, hücre 4
-0,849 ± 0,002
-
-@@ R0398 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 12, hücre 5
--
-
-@@ R0399 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 12, hücre 6
--
-
-@@ R0400 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 13, hücre 1
-D1: C1 yapısı, yoğun window (adım 16, 40 ep)
-
-@@ R0401 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 13, hücre 2
--
-
-@@ R0402 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 13, hücre 3
--
-
-@@ R0403 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 13, hücre 4
-0,823 ± 0,009
-
-@@ R0404 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 13, hücre 5
-0,817 ± 0,007
-
-@@ R0405 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 13, hücre 6
-0,811 ± 0,014
-
-@@ R0406 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 14, hücre 1
-D2: D1 + augmentasyon
-
-@@ R0407 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 14, hücre 2
--
-
-@@ R0408 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 14, hücre 3
-0,840 ± 0,004
-
-@@ R0409 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 14, hücre 4
-0,855 ± 0,010
-
-@@ R0410 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 14, hücre 5
-0,857 ± 0,005
-
-@@ R0411 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 14, hücre 6
-0,845 ± 0,007
-
-@@ R0412 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 15, hücre 1
-E1s: D2, sqrt class weight
-
-@@ R0413 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 15, hücre 2
--
-
-@@ R0414 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 15, hücre 3
--
-
-@@ R0415 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 15, hücre 4
-0,858 ± 0,003
-
-@@ R0416 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 15, hücre 5
--
-
-@@ R0417 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 15, hücre 6
--
-
-@@ R0418 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 16, hücre 1
-K3 / K4: A1a + feature gürültüsü 0,1 / 0,3
-
-@@ R0419 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 16, hücre 2
-0,838 / 0,843
-
-@@ R0420 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 16, hücre 3
--
-
-@@ R0421 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 16, hücre 4
--
-
-@@ R0422 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 16, hücre 5
--
-
-@@ R0423 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 16, hücre 6
--
-
-@@ R0424 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 17, hücre 1
-K5: A1a tekrarı
-
-@@ R0425 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 17, hücre 2
-0,843 ± 0,002
-
-@@ R0426 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 17, hücre 3
--
-
-@@ R0427 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 17, hücre 4
--
-
-@@ R0428 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 17, hücre 5
--
-
-@@ R0429 | 6 Eğitim ve Test Sonuçları > Tablo 6 > satır 17, hücre 6
--
-
-@@ R0430 | 6 Eğitim ve Test Sonuçları > Tablo 6 > altyazı
-Tablo 6: CV ablation, OOF macro F1, 3 seed. Final için dondurulan satırlar MLP'de A1a, diğerlerinde D2. LSTM'de D1 ve D2 gravity içeriyor, GRU'da içermiyor. MLP-raw'ın A1a satırı 6 kanal, diğer satırları 9 kanal.
-
-@@ R0431 | Bölüm 6.3 > numara
-6.3
-
-@@ R0432 | Bölüm 6.3 > başlık
-Final test sonuçları (dondurulmuş düzen)
-
-@@ R0433 | 6.3 Final test sonuçları (dondurulmuş düzen) > Paragraf
-Tablo 7 final koşunun sonuçları. Tekil model 10 seed'in ortalaması ± std, ensemble 10 seed'in olasılık ortalaması. GA'yı sadece ensemble için hesapladım, kişi örneklemesinden gelen belirsizliği içeriyor, seed std'si içermiyor. CV sütunu karşılaştırma için var ama protokoller farklı: CV'de fold başına 16 ya da 17 kişi, finalde 21 kişi var.
-
-@@ R0434 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 1
-Model (test n)
-
-@@ R0435 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 2
-Macro F1, 10 seed
-
-@@ R0436 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 3
-Ensemble macro F1
-
-@@ R0437 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 4
-Ensemble %95 GA
-
-@@ R0438 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 5
-Accuracy, 10 seed
-
-@@ R0439 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 6
-Ensemble accuracy
-
-@@ R0440 | 6 Eğitim ve Test Sonuçları > Tablo 7 > sütun 7
-CV macro F1
-
-@@ R0441 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 1
-MLP (3.162)
-
-@@ R0442 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 2
-0,860 ± 0,004
-
-@@ R0443 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 3
-0,864
-
-@@ R0444 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 4
-[0,823; 0,899]
-
-@@ R0445 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 5
-0,940
-
-@@ R0446 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 6
-0,941
-
-@@ R0447 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 1, hücre 7
-0,845 ± 0,004
-
-@@ R0448 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 1
-MLP-raw (3.124)
-
-@@ R0449 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 2
-0,862 ± 0,006
-
-@@ R0450 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 3
-0,862
-
-@@ R0451 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 4
-[0,793; 0,907]
-
-@@ R0452 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 5
-0,914
-
-@@ R0453 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 6
-0,914
-
-@@ R0454 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 2, hücre 7
-0,840 ± 0,004
-
-@@ R0455 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 1
-1D CNN (3.124)
-
-@@ R0456 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 2
-0,894 ± 0,011
-
-@@ R0457 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 3
-0,921
-
-@@ R0458 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 4
-[0,888; 0,947]
-
-@@ R0459 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 5
-0,966
-
-@@ R0460 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 6
-0,972
-
-@@ R0461 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 3, hücre 7
-0,855 ± 0,010
-
-@@ R0462 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 1
-LSTM (3.124)
-
-@@ R0463 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 2
-0,898 ± 0,010
-
-@@ R0464 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 3
-0,928
-
-@@ R0465 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 4
-[0,888; 0,955]
-
-@@ R0466 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 5
-0,964
-
-@@ R0467 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 6
-0,975
-
-@@ R0468 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 4, hücre 7
-0,857 ± 0,005
-
-@@ R0469 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 1
-GRU (3.124)
-
-@@ R0470 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 2
-0,888 ± 0,008
-
-@@ R0471 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 3
-0,921
-
-@@ R0472 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 4
-[0,874; 0,951]
-
-@@ R0473 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 5
-0,958
-
-@@ R0474 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 6
-0,976
-
-@@ R0475 | 6 Eğitim ve Test Sonuçları > Tablo 7 > satır 5, hücre 7
-0,845 ± 0,007
-
-@@ R0476 | 6 Eğitim ve Test Sonuçları > Tablo 7 > altyazı
-Tablo 7: Final test sonuçları. GA 9 test kişisi üzerinde 2.000 tekrarlı kişi bazlı bootstrap ile hesaplandı. CV değeri Tablo 6'daki dondurulmuş satır.
-
-@@ R0477 | 6 Eğitim ve Test Sonuçları > Tablo 8 > sütun 1
-Model
-
-@@ R0478 | 6 Eğitim ve Test Sonuçları > Tablo 8 > sütun 2
-Test farkı (ensemble macro F1)
-
-@@ R0479 | 6 Eğitim ve Test Sonuçları > Tablo 8 > sütun 3
-%95 GA
-
-@@ R0480 | 6 Eğitim ve Test Sonuçları > Tablo 8 > sütun 4
-GA sıfırı dışlıyor mu
-
-@@ R0481 | 6 Eğitim ve Test Sonuçları > Tablo 8 > sütun 5
-CV farkı (model - MLP)
-
-@@ R0482 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 1, hücre 1
-MLP-raw
-
-@@ R0483 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 1, hücre 2
--0,005
-
-@@ R0484 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 1, hücre 3
-[-0,055; +0,043]
-
-@@ R0485 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 1, hücre 4
-hayır
-
-@@ R0486 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 1, hücre 5
--0,005
-
-@@ R0487 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 2, hücre 1
-1D CNN
-
-@@ R0488 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 2, hücre 2
-+0,056
-
-@@ R0489 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 2, hücre 3
-[+0,026; +0,093]
-
-@@ R0490 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 2, hücre 4
-evet
-
-@@ R0491 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 2, hücre 5
-+0,010
-
-@@ R0492 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 3, hücre 1
-LSTM
-
-@@ R0493 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 3, hücre 2
-+0,063
-
-@@ R0494 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 3, hücre 3
-[+0,029; +0,097]
-
-@@ R0495 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 3, hücre 4
-evet
-
-@@ R0496 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 3, hücre 5
-+0,012
-
-@@ R0497 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 4, hücre 1
-GRU
-
-@@ R0498 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 4, hücre 2
-+0,055
-
-@@ R0499 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 4, hücre 3
-[+0,024; +0,086]
-
-@@ R0500 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 4, hücre 4
-evet
-
-@@ R0501 | 6 Eğitim ve Test Sonuçları > Tablo 8 > satır 4, hücre 5
-0,000
-
-@@ R0502 | 6 Eğitim ve Test Sonuçları > Tablo 8 > altyazı
-Tablo 8: MLP'ye göre eşleştirilmiş test farkı ve CV farkı. Test farkı aynı kişi çekilişlerinde model eksi MLP, CV farkı Tablo 6'daki değerlerden.
-
-@@ R0503 | 6 Eğitim ve Test Sonuçları > Şekil 2 > altyazı
-Şekil 2: MLP'ye göre eşleştirilmiş macro F1 farkı ve %95 GA, ensemble, kişi bazlı bootstrap.
-
-@@ R0504 | Bölüm 6.4 > numara
-6.4
-
-@@ R0505 | Bölüm 6.4 > başlık
-Sınıf bazlı sonuçlar ve confusion matrix'ler
-
-@@ R0506 | 6.4 Sınıf bazlı sonuçlar ve confusion matrix'ler > Paragraf
-Tablo 9 ensemble modellerin sınıf bazlı test F1 değerlerini veriyor. Şekil 3-7 aynı modellerin satır normalize confusion matrix'leri.
-
-@@ R0507 | 6 Eğitim ve Test Sonuçları > Tablo 9 > sütun 1
-Sınıf
-
-@@ R0508 | 6 Eğitim ve Test Sonuçları > Tablo 9 > sütun 2
-MLP
-
-@@ R0509 | 6 Eğitim ve Test Sonuçları > Tablo 9 > sütun 3
-MLP-raw
-
-@@ R0510 | 6 Eğitim ve Test Sonuçları > Tablo 9 > sütun 4
-1D CNN
-
-@@ R0511 | 6 Eğitim ve Test Sonuçları > Tablo 9 > sütun 5
-LSTM
-
-@@ R0512 | 6 Eğitim ve Test Sonuçları > Tablo 9 > sütun 6
-GRU
-
-@@ R0513 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 1, hücre 1
-WALKING
-
-@@ R0514 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 1, hücre 2
-0,962
-
-@@ R0515 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 1, hücre 3
-0,967
-
-@@ R0516 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 1, hücre 4
-0,977
-
-@@ R0517 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 1, hücre 5
-0,981
-
-@@ R0518 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 1, hücre 6
-0,988
-
-@@ R0519 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 2, hücre 1
-WALKING_UPSTAIRS
-
-@@ R0520 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 2, hücre 2
-0,945
-
-@@ R0521 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 2, hücre 3
-0,984
-
-@@ R0522 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 2, hücre 4
-1,000
-
-@@ R0523 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 2, hücre 5
-0,982
-
-@@ R0524 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 2, hücre 6
-0,984
-
-@@ R0525 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 3, hücre 1
-WALKING_DOWNSTAIRS
-
-@@ R0526 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 3, hücre 2
-0,958
-
-@@ R0527 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 3, hücre 3
-0,963
-
-@@ R0528 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 3, hücre 4
-0,974
-
-@@ R0529 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 3, hücre 5
-0,999
-
-@@ R0530 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 3, hücre 6
-0,990
-
-@@ R0531 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 4, hücre 1
-SITTING
-
-@@ R0532 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 4, hücre 2
-0,920
-
-@@ R0533 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 4, hücre 3
-0,799
-
-@@ R0534 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 4, hücre 4
-0,957
-
-@@ R0535 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 4, hücre 5
-0,961
-
-@@ R0536 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 4, hücre 6
-0,968
-
-@@ R0537 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 5, hücre 1
-STANDING
-
-@@ R0538 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 5, hücre 2
-0,931
-
-@@ R0539 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 5, hücre 3
-0,835
-
-@@ R0540 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 5, hücre 4
-0,968
-
-@@ R0541 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 5, hücre 5
-0,971
-
-@@ R0542 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 5, hücre 6
-0,974
-
-@@ R0543 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 6, hücre 1
-LAYING
-
-@@ R0544 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 6, hücre 2
-0,993
-
-@@ R0545 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 6, hücre 3
-0,995
-
-@@ R0546 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 6, hücre 4
-0,997
-
-@@ R0547 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 6, hücre 5
-1,000
-
-@@ R0548 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 6, hücre 6
-0,998
-
-@@ R0549 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 7, hücre 1
-STAND_TO_SIT
-
-@@ R0550 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 7, hücre 2
-0,800
-
-@@ R0551 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 7, hücre 3
-0,826
-
-@@ R0552 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 7, hücre 4
-0,909
-
-@@ R0553 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 7, hücre 5
-0,875
-
-@@ R0554 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 7, hücre 6
-0,870
-
-@@ R0555 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 8, hücre 1
-SIT_TO_STAND
-
-@@ R0556 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 8, hücre 2
-0,909
-
-@@ R0557 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 8, hücre 3
-0,947
-
-@@ R0558 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 8, hücre 4
-1,000
-
-@@ R0559 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 8, hücre 5
-1,000
-
-@@ R0560 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 8, hücre 6
-1,000
-
-@@ R0561 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 9, hücre 1
-SIT_TO_LIE
-
-@@ R0562 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 9, hücre 2
-0,688
-
-@@ R0563 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 9, hücre 3
-0,725
-
-@@ R0564 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 9, hücre 4
-0,794
-
-@@ R0565 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 9, hücre 5
-0,750
-
-@@ R0566 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 9, hücre 6
-0,767
-
-@@ R0567 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 10, hücre 1
-LIE_TO_SIT
-
-@@ R0568 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 10, hücre 2
-0,808
-
-@@ R0569 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 10, hücre 3
-0,800
-
-@@ R0570 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 10, hücre 4
-0,826
-
-@@ R0571 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 10, hücre 5
-0,950
-
-@@ R0572 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 10, hücre 6
-0,878
-
-@@ R0573 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 11, hücre 1
-STAND_TO_LIE
-
-@@ R0574 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 11, hücre 2
-0,720
-
-@@ R0575 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 11, hücre 3
-0,698
-
-@@ R0576 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 11, hücre 4
-0,787
-
-@@ R0577 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 11, hücre 5
-0,742
-
-@@ R0578 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 11, hücre 6
-0,787
-
-@@ R0579 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 12, hücre 1
-LIE_TO_STAND
-
-@@ R0580 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 12, hücre 2
-0,735
-
-@@ R0581 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 12, hücre 3
-0,808
-
-@@ R0582 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 12, hücre 4
-0,863
-
-@@ R0583 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 12, hücre 5
-0,926
-
-@@ R0584 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 12, hücre 6
-0,846
-
-@@ R0585 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 13, hücre 1
-Temel aktivite ortalaması
-
-@@ R0586 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 13, hücre 2
-0,952
-
-@@ R0587 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 13, hücre 3
-0,924
-
-@@ R0588 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 13, hücre 4
-0,979
-
-@@ R0589 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 13, hücre 5
-0,982
-
-@@ R0590 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 13, hücre 6
-0,984
-
-@@ R0591 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 14, hücre 1
-Transition ortalaması
-
-@@ R0592 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 14, hücre 2
-0,776
-
-@@ R0593 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 14, hücre 3
-0,801
-
-@@ R0594 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 14, hücre 4
-0,863
-
-@@ R0595 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 14, hücre 5
-0,874
-
-@@ R0596 | 6 Eğitim ve Test Sonuçları > Tablo 9 > satır 14, hücre 6
-0,858
-
-@@ R0597 | 6 Eğitim ve Test Sonuçları > Tablo 9 > altyazı
-Tablo 9: Final düzen, sınıf bazlı test F1 (ensemble).
-
-@@ R0598 | 6 Eğitim ve Test Sonuçları > sol şekil altyazısı
-Şekil 3: MLP
-
-@@ R0599 | 6 Eğitim ve Test Sonuçları > sağ şekil altyazısı
-Şekil 4: MLP-raw
-
-@@ R0600 | 6 Eğitim ve Test Sonuçları > sol şekil altyazısı
-Şekil 5: 1D CNN
-
-@@ R0601 | 6 Eğitim ve Test Sonuçları > sağ şekil altyazısı
-Şekil 6: LSTM
-
-@@ R0602 | 6 Eğitim ve Test Sonuçları > sol şekil altyazısı
-Şekil 7: GRU. Şekil 3-7 final düzen, test kümesi, ensemble, satır normalize.
-
-@@ R0603 | Bölüm 7 > numara
-7
-
-@@ R0604 | Bölüm 7 > başlık
-Modellerin Karşılaştırılması
-
-@@ R0605 | Bölüm 7.1 > numara
-7.1
-
-@@ R0606 | Bölüm 7.1 > başlık
-Ham sinyal modelleri ve MLP
-
-@@ R0607 | 7.1 Ham sinyal modelleri ve MLP > Paragraf
-Önceden koyduğum iddia eşiğinin iki koşulu var. Test kümesinde kişi bazlı farkın %95 GA'sı sıfırı dışlamalı ve CV'de fark aynı yönde olmalı (Bölüm 5.14). 1D CNN ve LSTM ikisini de sağladı. Test farkları +0,056 [+0,026; +0,093] ve +0,063 [+0,029; +0,097], CV farkları +0,010 ve +0,012 (Tablo 8). Bu yüzden bu veri setinde ve bu eğitim düzeninde 1D CNN ve LSTM'nin test macro F1'de MLP'den yüksek olduğunu yazabiliyorum. CV farkları 0,01 civarında ve tek başına gürültü bandında. Test farkı (yaklaşık 0,06) CV farkından büyük ve 9 kişilik test yüzünden GA geniş.
-
-@@ R0608 | 7.1 Ham sinyal modelleri ve MLP > Paragraf
-GRU testte MLP'den yüksek, +0,055 [+0,024; +0,086], ama CV'de iki model ayırt edilemiyor, ikisi de 0,845 (Tablo 8). Eşik karşılanmadığı için GRU hakkında söyleyebileceğim şu: testte MLP'den yüksek, CV'de ayırt edilemez. GRU'nun MLP'den üstün olduğunu iddia etmiyorum.
-
-@@ R0609 | 7.1 Ham sinyal modelleri ve MLP > Paragraf
-Ham modellerde ensemble tekil seed ortalamasının üstüne çıktı: CNN 0,894'ten 0,921'e, LSTM 0,898'den 0,928'e, GRU 0,888'den 0,921'e. MLP'de artış küçük, 0,860'tan 0,864'e (Tablo 7). Tekil ortalamalarda da üç ham model MLP'nin üstünde (0,888-0,898 ve 0,860) ama seed std'si kişi belirsizliğini içermediği için bu fark için GA hesaplamadım.
-
-@@ R0610 | Bölüm 7.2 > numara
-7.2
-
-@@ R0611 | Bölüm 7.2 > başlık
-Feature mı, mimari mi?
-
-@@ R0612 | 7.2 Feature mı, mimari mi? > Paragraf
-MLP-raw kontrolünün sonucu eğitim düzenine bağlı. Augmentasyon olmadan aynı MLP ham girdiyle 6 kanalda 0,803, 9 kanalda 0,808, 561 feature ile 0,845 aldı (Tablo 6). Yani bu düzende MLP'nin üstünlüğü büyük ölçüde hazır feature'lardan geliyordu. Gravity, yoğun window ve augmentasyonla MLP-raw 0,840'a çıktı ve fark 0,005'e indi. Testte de MLP-raw ile MLP ayırt edilemiyor, fark -0,005 [-0,055; +0,043] (Tablo 8). Bu yüzden "MLP'nin üstünlüğü hazır feature'lardan geliyor" demek sadece augmentasyonsuz karşılaştırma için doğru.
-
-@@ R0613 | 7.2 Feature mı, mimari mi? > Paragraf
-Macro F1'deki bu eşitlik iki modelin aynı hataları yaptığı anlamına gelmiyor. MLP-raw'ın accuracy'si daha düşük, 0,914 ve 0,940 (Tablo 7). SITTING ve STANDING'de de zayıf, F1 0,799 ve 0,835, MLP'de bu değerler 0,920 ve 0,931 (Tablo 9). Eşitlik MLP-raw'ın transition sınıflarındaki daha yüksek ortalamasından geliyor, 0,801 ve 0,776. Aynı ham girdiyi kullanan 1D CNN, LSTM ve GRU'nun testte MLP-raw'dan yüksek olması (Tablo 7) ham girdide mimarinin de etkisi olduğuyla uyumlu. Ama bu fark için eşleştirilmiş test yapmadım.
-
-@@ R0614 | Bölüm 7.3 > numara
-7.3
-
-@@ R0615 | Bölüm 7.3 > başlık
-Sınıflar: temel aktiviteler ve transition'lar
-
-@@ R0616 | 7.3 Sınıflar: temel aktiviteler ve transition'lar > Paragraf
-Ham sinyal modelleri hem temel aktivitelerde hem transition sınıflarında MLP'den yüksek (Tablo 9). Temel aktivitelerde ortalama F1 0,979-0,984, MLP'de 0,952. Transition sınıflarında 0,858-0,874, MLP'de 0,776. En zayıf sınıflar yine SIT_TO_LIE ve STAND_TO_LIE. Confusion matrix'lerde bu iki sınıfın birbirine karıştığı görülüyor. MLP'de SIT_TO_LIE örneklerinin 0,28'i STAND_TO_LIE, LSTM'de STAND_TO_LIE örneklerinin 0,22'si SIT_TO_LIE olarak tahmin edildi (Şekil 3 ve 6). İki hareket de uzanarak bitiyor, bu benzerlik karışmayla uyumlu. MLP'de SITTING örneklerinin 0,11'i STANDING'e kaydı, LSTM'de bu oran 0,06.
-
-@@ R0617 | 7.3 Sınıflar: temel aktiviteler ve transition'lar > Paragraf
-Transition sınıfları test kümesinde az örneğe dayanıyor, ham modellerde toplam 157 window (Tablo 1). Bu yüzden sınıf bazlı farkları kesin yorumlamamak gerekiyor. Mesela LIE_TO_SIT'te LSTM 0,950, CNN 0,826 aldı (Tablo 9), ama bu sınıfın resmi test kümesinde sadece 25 örneği var (Şekil 1).
-
-@@ R0618 | Bölüm 7.4 > numara
-7.4
-
-@@ R0619 | Bölüm 7.4 > başlık
-İlk sonuçlarla ilişki
-
-@@ R0620 | 7.4 İlk sonuçlarla ilişki > Paragraf
-İlk baseline'da sıralama MLP, 1D CNN, GRU, LSTM idi (Tablo 4). Final düzende ise ham sinyal modelleri MLP'nin üstünde (Tablo 7). İki tablo doğrudan karşılaştırılamaz çünkü protokoller farklı. Baseline 16 kişiyle ve validation'a göre seçilen epoch'la eğitildi, final 21 kişiyle ve sabit epoch'la, ayarlar da farklı. Aynı CV protokolünde LSTM A0'da 0,768'den D2'de 0,857'ye çıktı (Tablo 6). Sıralamadaki değişim eğitim düzenindeki değişikliklerle uyumlu.
-
-@@ R0621 | Bölüm 7.5 > numara
-7.5
-
-@@ R0622 | Bölüm 7.5 > başlık
-Literatürle karşılaştırma
-
-@@ R0623 | 7.5 Literatürle karşılaştırma > Paragraf
-Sonuçlarımı literatürdeki çalışmalarla kıyasladım (Tablo 10). Çalışmaların çoğu farklı veri seti, farklı sınıf sayısı ve farklı bölme yöntemi kullandığı için sayılar doğrudan karşılaştırılamaz. Bu yüzden tabloda bu farkları da gösterdim.
-
-@@ R0624 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 1
-Çalışma
-
-@@ R0625 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 2
+@@ R0096 | Bölüm 3.1 > başlık
 Veri seti
 
-@@ R0626 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 3
+@@ R0097 | 3.1 Veri seti > Paragraf
+Veri seti yaşları 19 ile 48 arasında olan 30 gönüllüden toplandı. Gönüllüler belde bir Samsung telefon taşıdı. 3 eksenli ivme ve 3 eksenli açısal hız 50 Hz'de kaydedildi. Etiketler video kaydıyla elle verildi. Kişiler resmi olarak %70 eğitim, %30 test diye ayrılı verdi, özetle 21 ve 9 kişi olarak ayrıldı (Tablo 1). Bu sürüm UCI HAR veri setinin ham sinyaller ve geçiş haraketleri eklenmiş geniş hâli.
+
+@@ R0098 | Bölüm 3.2 > numara
+3.2
+
+@@ R0099 | Bölüm 3.2 > başlık
+İki girdi temsili ve window kuralı
+
+@@ R0100 | 3.2 İki girdi temsili ve window kuralı > Paragraf
+Resmi dosyalarda her örnek 561 featurelık birer vektörlerdir. Bu vektör 2,56 saniyelik, yani 128 ölçümlük ve %50 overlap'li bir window üzerinden hesaplanıyor. MLP'yi bu vektörlerle eğitmiştim ama resmi dosyalarda hangi satırın hangi ham window'a denk geldiği yoktur. Bu yüzden 1D CNN, GRU ve LSTM için window'ları ham sinyallerden ve etiket segmentlerinden aynı boy ve adımla yeniden ürettim, 128 ölçüm ve adım 64.
+
+@@ R0101 | 3.2 İki girdi temsili ve window kuralı > Paragraf
+Kural basit: window'un 128 ölçümünün en az %90'ı aynı etiketli segmente düşüyorsa window alınıyor ve o etiketi taşıyor, düşmüyorsa atılıyor. Bu kuralla totalde 10.776 window çıktı. Resmi dosyalardaki 10.929 örneğe göre fark %1,4'tür ve en çok transition sınıflarında görülüyor, 471, 518 window (Tablo 1). Yani MLP ile ham sinyal modellerinin test kümeleri aynı kişilerden geliyor ama birebir aynı değil, 3.162'e 3.124 örnek.
+
+@@ R0102 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > sütun 1
+Küme
+
+@@ R0103 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > sütun 2
+MLP'yle Resmi 561 feature
+
+@@ R0104 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > sütun 3
+Üretilen ham window (ham modeller)
+
+@@ R0105 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 1, hücre 1
+Toplam
+
+@@ R0106 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 1, hücre 2
+10.929
+
+@@ R0107 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 1, hücre 3
+10.776
+
+@@ R0108 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 2, hücre 1
+Eğitim (21 kişi)
+
+@@ R0109 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 2, hücre 2
+7.767
+
+@@ R0110 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 2, hücre 3
+7.652
+
+@@ R0111 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 3, hücre 1
+Test (9 kişi)
+
+@@ R0112 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 3, hücre 2
+3.162
+
+@@ R0113 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 3, hücre 3
+3.124
+
+@@ R0114 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 4, hücre 1
+Transition sınıfları, toplam
+
+@@ R0115 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 4, hücre 2
+518
+
+@@ R0116 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 4, hücre 3
+471
+
+@@ R0117 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 5, hücre 1
+Transition sınıfları, test
+
+@@ R0118 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 5, hücre 2
+166
+
+@@ R0119 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > satır 5, hücre 3
+157
+
+@@ R0120 | 3.2 İki girdi temsili ve window kuralı > Tablo 1 > altyazı
+Tablo 1: Örnek sayıları. Ham window'lar %90 tek etiket kuralı ve adım 64 ile üretildi.
+
+@@ R0121 | Bölüm 3.3 > numara
+3.3
+
+@@ R0122 | Bölüm 3.3 > başlık
+Kişi bazlı ayrım
+
+@@ R0123 | 3.3 Kişi bazlı ayrım > Paragraf
+Hiçbir eğitim veya model seçimi adımında test kişileri kullanılmadı. Baselineda 21 eğitim kişisinden beşte birini validasyon'a ayırdım, kalan 16 kişiylede eğittim. Ondan sonraki kararları 21 kişi üzerinde 5-fold kişi bazlı CV'yle verdim (Bölüm 3.9.5). En sonda 21 kişinin hepsiyle eğittim.
+
+@@ R0124 | Bölüm 3.4 > numara
+3.4
+
+@@ R0125 | Bölüm 3.4 > başlık
+Gravity/body ayrımı
+
+@@ R0126 | 3.4 Gravity/body ayrımı > Paragraf
+Ham ivme yerçekimiyle vücut hareketini birlikte taşımaktadır. Yer çekimini 0,3 Hz kesimli Butterworth low-pass filtersiyle ayırdım. Açıkken input 9 kanal oluyor (body acc, gravity, gyro), kapalıyken 6 kanal.
+
+@@ R0127 | Bölüm 3.5 > numara
+3.5
+
+@@ R0128 | Bölüm 3.5 > başlık
+Augmentasyon ve yoğun window
+
+@@ R0129 | 3.5 Augmentasyon ve yoğun window > Paragraf
+Augmentasyon sadece ham sinyal modellerinde ve eğitim batch'lerinde var. Window'u rastgele bir eksende en fazla ±12° döndürdüm, genliği de 0,9 ile 1,1 arasında ölçekledim. Yoğun window'da adım 16 kullandım, bu %87,5 overlap demek. Değerlendirmede adım hep 64, yani CV ve test sayıları seçeneklerden etkilenmedi.
+
+@@ R0130 | Bölüm 3.6 > numara
+3.6
+
+@@ R0131 | Bölüm 3.6 > başlık
+Normalizasyon ve class-weighted loss
+
+@@ R0132 | 3.6 Normalizasyon ve class-weighted loss > Paragraf
+Ortalama ve standart sapmayı sadece eğitim kişilerinden hesapladım, CV'de de her fold'un eğitim kısmından. Resmi 561 feature zaten [-1, 1] aralığında geliyor ve bunun test kişilerini içerip içermediğini bilmiyorum. Sınıf dengesizliği için class-weighted loss kullandım, az örnekli sınıf daha büyük ağırlık alıyor.
+
+@@ R0133 | Bölüm 3.7 > numara
+3.7
+
+@@ R0134 | Bölüm 3.7 > başlık
+Veri Analizi
+
+@@ R0135 | 3.7 Veri Analizi > Paragraf
+Şekil 1'de sınıf başına örnek sayıları var. Eğitimde temel aktiviteler 987 ile 1.423 örnek, transition sınıfları ise 23 ile 90 örnek. En büyük sınıf STANDING, en küçük sınıf SIT_TO_STAND'in yaklaşık 62 katı. Testte transition sınıfları 10 ile 49 örnekten oluşuyor.
+
+@@ R0136 | 3.7 Veri Analizi > Paragraf
+Bu yüzden accuracy yanıltıcı, büyük sınıflar transition hatalarını gizliyor. Birincil metrik macro F1 oldu. Transition sınıflarının test F1'i 10 ile 49 örneğe dayandığı için sınıf bazlı farkları kesin yorumlamak mümkün değil (Bölüm 5).
+
+@@ R0137 | 3.7 Veri Analizi > Şekil 1 > altyazı
+Şekil 1: Resmi eğitim ve test kümelerinde sınıf başına örnek sayısı. Kesikli çizgi temel aktiviteleri transition sınıflarından ayırır.
+
+@@ R0138 | Bölüm 3.8 > numara
+3.8
+
+@@ R0139 | Bölüm 3.8 > başlık
+Model Mimarileri
+
+@@ R0140 | 3.8 Model Mimarileri > Paragraf
+Her modelin iki sürümü var, ilk baseline ve CV ile seçilip dondurulan final. Katmanlar ve parametre sayıları Tablo 2'de, eğitim düzenleri Tablo 3'te. Hepsinde dropout 0,3 ve çıkışta 12 sınıflı bir linear katman var.
+
+@@ R0141 | Bölüm 3.8.1 > numara
+3.8.1
+
+@@ R0142 | Bölüm 3.8.1 > başlık
+MLP
+
+@@ R0143 | 3.8.1 MLP > Paragraf
+MLP 561 feature'ı 256 ve 128 nöronlu iki gizli katmandan geçiriyor, 178.316 parametre. Baseline ve final aynı mimari, sadece eğitim düzeni farklı. MLP-raw aynı mimariyi 1.152 boyutlu düzleştirilmiş ham window ile kullanıyor, 329.612 parametre.
+
+@@ R0144 | Bölüm 3.8.2 > numara
+3.8.2
+
+@@ R0145 | Bölüm 3.8.2 > başlık
+1D CNN
+
+@@ R0146 | 3.8.2 1D CNN > Paragraf
+Her convolutional blok Conv1d, batch normalization, ReLU ve max pooling. Baseline'da 32, 64, 128 kanallı üç blok ve global average pooling var, 54.380 parametre. Final derin CNN'de 32, 64, 128, 128 kanallı dört blok var, son üçünde dilation 2. Zaman ekseninde ortalama ve maksimum birleştirilip 256 boyutlu representation çıkıyor. Final 9 kanal girdiyle 138.700 parametre.
+
+@@ R0147 | Bölüm 3.8.3 > numara
+3.8.3
+
+@@ R0148 | Bölüm 3.8.3 > başlık
+LSTM
+
+@@ R0149 | 3.8.3 LSTM > Paragraf
+Baseline LSTM iki katmanlı, hidden size 64, son zaman adımını sınıflandırıyor, 52.492 parametre. Final bidirectional ve tüm zaman adımlarının ortalaması ile maksimumunu birleştiriyor, buna mean/max pooling diyorum. Forget gate bias'ı 1 ile başlıyor, girdi 9 kanal, 140.812 parametre.
+
+@@ R0150 | Bölüm 3.8.4 > numara
+3.8.4
+
+@@ R0151 | Bölüm 3.8.4 > başlık
+GRU
+
+@@ R0152 | 3.8.4 GRU > Paragraf
+Baseline GRU, LSTM ile aynı yapıda, iki katman, hidden size 64, 39.564 parametre. Final bidirectional ve mean/max pooling. Gravity/body ayrımı GRU'da CV'de işe yaramadığı için girdi 6 kanal kaldı (Tablo 6), 105.228 parametre.
+
+@@ R0153 | 3 Yöntem > Tablo 2 > sütun 1
+Model
+
+@@ R0154 | 3 Yöntem > Tablo 2 > sütun 2
+Baseline sürümü
+
+@@ R0155 | 3 Yöntem > Tablo 2 > sütun 3
+Final (dondurulmuş) sürüm
+
+@@ R0156 | 3 Yöntem > Tablo 2 > sütun 4
+Parametre (baseline / final)
+
+@@ R0157 | 3 Yöntem > Tablo 2 > satır 1, hücre 1
+MLP
+
+@@ R0158 | 3 Yöntem > Tablo 2 > satır 1, hücre 2
+561-256-128-12
+
+@@ R0159 | 3 Yöntem > Tablo 2 > satır 1, hücre 3
+aynı
+
+@@ R0160 | 3 Yöntem > Tablo 2 > satır 1, hücre 4
+178.316 / 178.316
+
+@@ R0161 | 3 Yöntem > Tablo 2 > satır 2, hücre 1
+MLP-raw
+
+@@ R0162 | 3 Yöntem > Tablo 2 > satır 2, hücre 2
+yok
+
+@@ R0163 | 3 Yöntem > Tablo 2 > satır 2, hücre 3
+1.152-256-128-12, 9 kanal düzleştirilmiş
+
+@@ R0164 | 3 Yöntem > Tablo 2 > satır 2, hücre 4
+- / 329.612
+
+@@ R0165 | 3 Yöntem > Tablo 2 > satır 3, hücre 1
+1D CNN
+
+@@ R0166 | 3 Yöntem > Tablo 2 > satır 3, hücre 2
+3 blok (32-64-128), GAP
+
+@@ R0167 | 3 Yöntem > Tablo 2 > satır 3, hücre 3
+4 blok (32-64-128-128), dilation 2, mean+max pooling, 9 kanal
+
+@@ R0168 | 3 Yöntem > Tablo 2 > satır 3, hücre 4
+54.380 / 138.700
+
+@@ R0169 | 3 Yöntem > Tablo 2 > satır 4, hücre 1
+LSTM
+
+@@ R0170 | 3 Yöntem > Tablo 2 > satır 4, hücre 2
+2 katman, 64, son adım
+
+@@ R0171 | 3 Yöntem > Tablo 2 > satır 4, hücre 3
+2 katman, 64, bidirectional, mean/max pooling, 9 kanal
+
+@@ R0172 | 3 Yöntem > Tablo 2 > satır 4, hücre 4
+52.492 / 140.812
+
+@@ R0173 | 3 Yöntem > Tablo 2 > satır 5, hücre 1
+GRU
+
+@@ R0174 | 3 Yöntem > Tablo 2 > satır 5, hücre 2
+2 katman, 64, son adım
+
+@@ R0175 | 3 Yöntem > Tablo 2 > satır 5, hücre 3
+2 katman, 64, bidirectional, mean/max pooling, 6 kanal
+
+@@ R0176 | 3 Yöntem > Tablo 2 > satır 5, hücre 4
+39.564 / 105.228
+
+@@ R0177 | 3 Yöntem > Tablo 2 > altyazı
+Tablo 2: Mimariler ve parametre sayıları.
+
+@@ R0178 | 3 Yöntem > Tablo 3 > sütun 1
+Ayar
+
+@@ R0179 | 3 Yöntem > Tablo 3 > sütun 2
+Baseline (tüm modeller)
+
+@@ R0180 | 3 Yöntem > Tablo 3 > sütun 3
+Final: MLP
+
+@@ R0181 | 3 Yöntem > Tablo 3 > sütun 4
+Final: ham modeller ve MLP-raw
+
+@@ R0182 | 3 Yöntem > Tablo 3 > satır 1, hücre 1
+Eğitim kişileri
+
+@@ R0183 | 3 Yöntem > Tablo 3 > satır 1, hücre 2
+16 (5 kişi validation)
+
+@@ R0184 | 3 Yöntem > Tablo 3 > satır 1, hücre 3
+21
+
+@@ R0185 | 3 Yöntem > Tablo 3 > satır 1, hücre 4
+21
+
+@@ R0186 | 3 Yöntem > Tablo 3 > satır 2, hücre 1
+Epoch
+
+@@ R0187 | 3 Yöntem > Tablo 3 > satır 2, hücre 2
+40
+
+@@ R0188 | 3 Yöntem > Tablo 3 > satır 2, hücre 3
+100
+
+@@ R0189 | 3 Yöntem > Tablo 3 > satır 2, hücre 4
+40
+
+@@ R0190 | 3 Yöntem > Tablo 3 > satır 3, hücre 1
+Öğrenme hızı
+
+@@ R0191 | 3 Yöntem > Tablo 3 > satır 3, hücre 2
+2e-3
+
+@@ R0192 | 3 Yöntem > Tablo 3 > satır 3, hücre 3
+1e-3
+
+@@ R0193 | 3 Yöntem > Tablo 3 > satır 3, hücre 4
+2e-3
+
+@@ R0194 | 3 Yöntem > Tablo 3 > satır 4, hücre 1
+Warmup / gradient clipping
+
+@@ R0195 | 3 Yöntem > Tablo 3 > satır 4, hücre 2
+yok / yok
+
+@@ R0196 | 3 Yöntem > Tablo 3 > satır 4, hücre 3
+3 epoch / 1
+
+@@ R0197 | 3 Yöntem > Tablo 3 > satır 4, hücre 4
+2 epoch / 1
+
+@@ R0198 | 3 Yöntem > Tablo 3 > satır 5, hücre 1
+Model seçimi
+
+@@ R0199 | 3 Yöntem > Tablo 3 > satır 5, hücre 2
+en iyi validation macro F1 epoch'u
+
+@@ R0200 | 3 Yöntem > Tablo 3 > satır 5, hücre 3
+son epoch
+
+@@ R0201 | 3 Yöntem > Tablo 3 > satır 5, hücre 4
+son epoch
+
+@@ R0202 | 3 Yöntem > Tablo 3 > satır 6, hücre 1
+Window adımı (eğitim)
+
+@@ R0203 | 3 Yöntem > Tablo 3 > satır 6, hücre 2
+64
+
+@@ R0204 | 3 Yöntem > Tablo 3 > satır 6, hücre 3
+-
+
+@@ R0205 | 3 Yöntem > Tablo 3 > satır 6, hücre 4
+16
+
+@@ R0206 | 3 Yöntem > Tablo 3 > satır 7, hücre 1
+Augmentasyon
+
+@@ R0207 | 3 Yöntem > Tablo 3 > satır 7, hücre 2
+yok
+
+@@ R0208 | 3 Yöntem > Tablo 3 > satır 7, hücre 3
+yok
+
+@@ R0209 | 3 Yöntem > Tablo 3 > satır 7, hücre 4
+var (rotation, scaling)
+
+@@ R0210 | 3 Yöntem > Tablo 3 > satır 8, hücre 1
+Gravity/body
+
+@@ R0211 | 3 Yöntem > Tablo 3 > satır 8, hücre 2
+yok
+
+@@ R0212 | 3 Yöntem > Tablo 3 > satır 8, hücre 3
+-
+
+@@ R0213 | 3 Yöntem > Tablo 3 > satır 8, hücre 4
+CNN, LSTM, MLP-raw: var; GRU: yok
+
+@@ R0214 | 3 Yöntem > Tablo 3 > satır 9, hücre 1
+Seed sayısı
+
+@@ R0215 | 3 Yöntem > Tablo 3 > satır 9, hücre 2
+5
+
+@@ R0216 | 3 Yöntem > Tablo 3 > satır 9, hücre 3
+10
+
+@@ R0217 | 3 Yöntem > Tablo 3 > satır 9, hücre 4
+10
+
+@@ R0218 | 3 Yöntem > Tablo 3 > altyazı
+Tablo 3: Eğitim düzenleri. Ortak ayarlarda AdamW, batch miktarı 128, cosine schedule, class-weighted loss ve dropout ise 0,3.
+
+@@ R0219 | Bölüm 3.9 > numara
+3.9
+
+@@ R0220 | Bölüm 3.9 > başlık
+Deneyler ve İzlenen Yol
+
+@@ R0221 | 3.9 Deneyler ve İzlenen Yol > Paragraf
+Burada her adımda ne yaptım, ne çıktı ve ne karar verdim. Sayıların hepsi Bölüm 4'teki tablolarda.
+
+@@ R0222 | Bölüm 3.9.1 > numara
+3.9.1
+
+@@ R0223 | Bölüm 3.9.1 > başlık
+Veri setinin seçimi ve doğrulanması
+
+@@ R0224 | 3.9.1 Veri setinin seçimi ve doğrulanması > Yapılan
+UCI #341 veri seti indirildi ve resmi dosyalar sayıldı.
+
+@@ R0225 | 3.9.1 Veri setinin seçimi ve doğrulanması > Sonuç
+10.929 örnek, 30 kişi ve 12 sınıf. Bunların 7.767'si eğitim, 3.162'si test (Tablo 1).
+
+@@ R0226 | 3.9.1 Veri setinin seçimi ve doğrulanması > Karar
+Resmi kişi bazlı ayrımıda, 21 eğitim ve 9 test kişilerini, olduğu gibi kullanıyorum.
+
+@@ R0227 | Bölüm 3.9.2 > numara
+3.9.2
+
+@@ R0228 | Bölüm 3.9.2 > başlık
+Ham window kuralı
+
+@@ R0229 | 3.9.2 Ham window kuralı > Yapılan
+Resmi dosyalarda, satırlarla ham window'lar eşlenmediği için ham sinyal modellerinin window'larını yeniden ürettim. Window'un en az %90'ının tek etiketli segmente düşmesi durumunu denedim.
+
+@@ R0230 | 3.9.2 Ham window kuralı > Sonuç
+10.776 window çıktı, resmi sayıya göre fark %1,4. Transition sınıflarında 471 window var, resmide 518 (Tablo 1).
+
+@@ R0231 | 3.9.2 Ham window kuralı > Karar
+%90 kuralını kullanıyorum. MLP ile ham modellerin test kümeleri farklı, 3.162 ve 3.124 örnek.
+
+@@ R0232 | Bölüm 3.9.3 > numara
+3.9.3
+
+@@ R0233 | Bölüm 3.9.3 > başlık
+Çalışma ortamı
+
+@@ R0234 | 3.9.3 Çalışma ortamı > Yapılan
+Eğitimler Google Colab'da GPU ile ve PyTorch ile yapıldı.
+
+@@ R0235 | 3.9.3 Çalışma ortamı > Sonuç
+Aynı yapılandırmayla iki kez koştuğumda, A1a ve K5 ile, fark 0,002 oldu (Tablo 6).
+
+@@ R0236 | 3.9.3 Çalışma ortamı > Karar
+Tüm koşular bu ortamda yapılıyor.
+
+@@ R0237 | Bölüm 3.9.4 > numara
+3.9.4
+
+@@ R0238 | Bölüm 3.9.4 > başlık
+İlk baseline
+
+@@ R0239 | 3.9.4 İlk baseline > Yapılan
+Dört modeli ortak ve ayarsız bir düzenle eğittim. 16 kişiyle 40 epoch eğitim yaptım, 5 kişilik validation sete göre en iyi epoch'u seçtim ve 5 adet seed koştum (Tablo 3). Sonra modelleri test kümesinde ölçtüm.
+
+@@ R0240 | 3.9.4 İlk baseline > Sonuç
+Macro F1 MLP 0,841, 1D CNN 0,819, GRU 0,786, LSTM 0,666 (Tablo 4). LSTM kararsızdı, std 0,094. En zayıf sınıflar transition sınıflarıydı, SITTING ve STANDING'de de ham modeller MLP'nin gerisindeydi (Tablo 5). Ham modellerin MLP'nin gerisinde kalmasını beklemiyordum.
+
+@@ R0241 | 3.9.4 İlk baseline > Karar
+Ham modelleri iyileştirmek için derinlemesine düşündüm.
+
+@@ R0242 | Bölüm 3.9.5 > numara
+3.9.5
+
+@@ R0243 | Bölüm 3.9.5 > başlık
+Yöntem düzeltmesi
+
+@@ R0244 | 3.9.5 Yöntem düzeltmesi > Yapılan
+Kodda bazı noktalara odaklandım. Bunlar ölçüm değil, hep tahmindi. RNN'ler az eğitilmişti, gradient clipping ve warmup yoktu ve son zaman adımı kullanılıyodu. Model seçiminden sonra 21 kişiyle yeniden eğitim yapılmıyodu. Küçük validation set epoch seçimini gürültülü yapıyordu. Birazda yapay zekaya danıştıktan sonra, Gravity/body ayrımı ve augmentasyon yoktu, class weight de çok agresifti.
+
+@@ R0245 | 3.9.5 Yöntem düzeltmesi > Sonuç
+Bir de yöntemde sorun fark ettim. Baseline teşhisini test kümesinin confusion matrix'ine ve sınıf F1'lerine bakarak koymuştum. Böyle devam etseydim test sonucu olduğundan iyi görünebilirdi, bu doğru değil.
+
+@@ R0246 | 3.9.5 Yöntem düzeltmesi > Karar
+Bundan sonra her kararı sadece 21 eğitim kişisinde 5-fold kişi bazlı CV ile verdim, ölçüt out-of-fold macro F1. Test en sonda, dondurulmuş düzenle bir kez koşuldu. MLP'ye de aynı arama bütçesini verdim. Baseline kodunu değiştirmedim, yeni deneyleri ayrı yaptım.
+
+@@ R0247 | Bölüm 3.9.6 > numara
+3.9.6
+
+@@ R0248 | Bölüm 3.9.6 > başlık
+Baseline düzeninin CV ile ölçmek (A0)
+
+@@ R0249 | 3.9.6 Baseline düzeninin CV ile ölçmek (A0) > Yapılan
+Baseline'ın düzenini CV'de yeniden ölçtüm. İki fark var, model seçimi son epoch'la yapıldı ve LSTM'de forget gate bias'ı 1 ile başlatıldı.
+
+@@ R0250 | 3.9.6 Baseline düzeninin CV ile ölçmek (A0) > Sonuç
+MLP 0,824, 1D CNN 0,807, GRU 0,776, LSTM 0,768 (Tablo 6). Testte gördüğüm LSTM çöküşü, 0,666, CV'de görülmedi.
+
+@@ R0251 | 3.9.6 Baseline düzeninin CV ile ölçmek (A0) > Karar
+Testteki LSTM sonucunun bir kısmı epoch seçimindeki şansa bağlı görünüyordu, bu yüzden bundan sonra CV değerlerini esas alıyorum.
+
+@@ R0252 | Bölüm 3.9.7 > numara
+3.9.7
+
+@@ R0253 | Bölüm 3.9.7 > başlık
+Optimizasyon (A1)
+
+@@ R0254 | 3.9.7 Optimizasyon (A1) > Yapılan
+Epoch sayısınıysa 100'e çıkardım, warmup ve gradient clipping ekledim. Öğrenme hızı olarak 1e-3 (A1a) ve 2e-3 (A1b) denedim. MLP'de ayrıca 5e-4, 200 epoch ve sqrt class weight de denendi.
+
+@@ R0255 | 3.9.7 Optimizasyon (A1) > Sonuç
+MLP 0,824'ten 0,845'e çıktı, diğer MLP denemeleri 0,838 ile 0,845 arasında. Ham modellerde lr 2e-3, 1e-3'ten iyiydi: CNN 0,822, LSTM 0,797, GRU 0,779 (Tablo 6). Yani baseline sadece ham modeller için değil MLP için de eksik ayarlıydı.
+
+@@ R0256 | 3.9.7 Optimizasyon (A1) > Karar
+Ham modeller için lr 2e-3, warmup ve clipping'e ortak taban oldu. MLP için A1a seçildi, 100 epoch ve lr 1e-3.
+
+@@ R0257 | Bölüm 3.9.8 > numara
+3.9.8
+
+@@ R0258 | Bölüm 3.9.8 > başlık
+RNN yapısı, pooling ve bidirectional
+
+@@ R0259 | 3.9.8 RNN yapısı, pooling ve bidirectional > Yapılan
+A1a düzeni üzerindeki son zaman adımı yerine mean/max pooling denedim, sonra buna çift yönlü (bi directional) katmanlar ekledim.
+
+@@ R0260 | 3.9.8 RNN yapısı, pooling ve bidirectional > Sonuç
+Tek başına mean/max pooling işe yaramadı, LSTM 0,763, GRU 0,767. Bidirectional ile LSTM 0,787, GRU 0,789 oldu, A1a'ya göre 0,016 ve 0,022 artış (Tablo 6).
+
+@@ R0261 | 3.9.8 RNN yapısı, pooling ve bidirectional > Karar
+RNN'lerde bidirectional ve mean/max pooling kullanılıyor.
+
+@@ R0262 | Bölüm 3.9.9 > numara
+3.9.9
+
+@@ R0263 | Bölüm 3.9.9 > başlık
+Gravity/body ayrımı (9 kanal)
+
+@@ R0264 | 3.9.9 Gravity/body ayrımı (9 kanal) > Yapılan
+A1a düzeni üzerinde ivmeyi gravity ve body bileşenlerine ayırdıktan sonra 9 kanallı input denedim.
+
+@@ R0265 | 3.9.9 Gravity/body ayrımı (9 kanal) > Sonuç
+CNN 0,809'dan 0,827'ye çıktı, yani +0,018. LSTM +0,010, GRU -0,003 değişti (Tablo 6).
+
+@@ R0266 | 3.9.9 Gravity/body ayrımı (9 kanal) > Karar
+CNN ve LSTM'de 9 kanal kullanıyorum. GRU'da fayda görmediğim için onu ayrı değerlendiriyorum.
+
+@@ R0267 | Bölüm 3.9.10 > numara
+3.9.10
+
+@@ R0268 | Bölüm 3.9.10 > başlık
+Derin CNN
+
+@@ R0269 | 3.9.10 Derin CNN > Yapılan
+Dört bloklu, dilation'lı ve mean/max pooling'li bir CNN denedim (Tablo 2).
+
+@@ R0270 | 3.9.10 Derin CNN > Sonuç
+0,809'dan 0,830'a çıktı, yani +0,021 (Tablo 6).
+
+@@ R0271 | 3.9.10 Derin CNN > Karar
+Derin CNN'i kullanıyorum. Gravity ile birleştirince ortak taban C1 0,833 oldu.
+
+@@ R0272 | Bölüm 3.9.11 > numara
+3.9.11
+
+@@ R0273 | Bölüm 3.9.11 > başlık
+Feature mı, mimari mi? (MLP-raw)
+
+@@ R0274 | 3.9.11 Feature mı, mimari mi? (MLP-raw) > Yapılan
+MLP'nin avantajı hazır feature'lardan mı geliyor yoksa mimariden mi, bunu ayırmak için aynı MLP'yi düzleştirilmiş ham window'larla eğittim.
+
+@@ R0275 | 3.9.11 Feature mı, mimari mi? (MLP-raw) > Sonuç
+MLP-raw 6 kanalla 0,803, 9 kanalla 0,808 aldı. Aynı MLP 561 feature ile 0,845 almıştı (Tablo 6).
+
+@@ R0276 | 3.9.11 Feature mı, mimari mi? (MLP-raw) > Karar
+Bu düzende MLP'nin üstünlüğü büyük ölçüde mimariden değil, hazır feature'lardan geliyor. Bu kontrol deneyini finale kadar taşıdım (Bölüm 3.9.13).
+
+@@ R0277 | Bölüm 3.9.12 > numara
+3.9.12
+
+@@ R0278 | Bölüm 3.9.12 > başlık
+Augmentasyon ve yoğun window: 2 × 2 tasarım
+
+@@ R0279 | 3.9.12 Augmentasyon ve yoğun window: 2 × 2 tasarım > Yapılan
+C1 üzerinde iki etkeni ayrı ayrı ve birlikte denedim. K1'de sadece augmentasyon, adım 64. D1'de sadece yoğun window, adım 16. D2'de ikisi birlikte. D1 ve D2'de epoch 40, çünkü adım 16'da bir epoch, adım 64'e göre yaklaşık dört kat window içeriyor.
+
+@@ R0280 | 3.9.12 Augmentasyon ve yoğun window: 2 × 2 tasarım > Sonuç
+CNN'de C1 0,833, sadece augmentasyonla 0,849 (+0,016), sadece yoğun window ile 0,823, ikisi birlikte 0,855. LSTM ve GRU'da D1 0,817 ve 0,811, D2 0,857 ve 0,845 (Tablo 6).
+
+@@ R0281 | 3.9.12 Augmentasyon ve yoğun window: 2 × 2 tasarım > Karar
+CNN'de asıl kazanç augmentasyondan geldi. Yoğun window tek başına karışık etki verdi, augmentasyonla birlikte kattığı 0,006 gürültü bandında. LSTM ve GRU'da adım 64 ile augmentasyon denenmediği için bu iki etkeni ayıramıyorum. Final düzen D2.
+
+@@ R0282 | Bölüm 3.9.13 > numara
+3.9.13
+
+@@ R0283 | Bölüm 3.9.13 > başlık
+Class weight ve MLP'ye eşit arama bütçesi
+
+@@ R0284 | 3.9.13 Class weight ve MLP'ye eşit arama bütçesi > Yapılan
+CNN'de D2 üzerinde daha yumuşak sınıf ağırlığı (sqrt) denedim (E1s). MLP'ye eşit bütçe için feature'lara Gauss gürültüsü ekledim ve A1a'yı tekrar koştum (K5). MLP-raw'ı da D2 düzeniyle eğittim (K2).
+
+@@ R0285 | 3.9.13 Class weight ve MLP'ye eşit arama bütçesi > Sonuç
+E1s 0,858 ± 0,003, D2 0,855 ± 0,010. Gürültü MLP'ye yardım etmedi (0,838 ve 0,843), K5 0,843. MLP-raw D2 düzeniyle 0,840 oldu, 561 feature'lı MLP'ye 0,005 yaklaştı (Tablo 6).
+
+@@ R0286 | 3.9.13 Class weight ve MLP'ye eşit arama bütçesi > Karar
+CNN'de tutarlılık için tam class weight'i korudum, fark zaten gürültü bandında. MLP için A1a donduruldu. Feature bulgusunu sadece augmentasyonsuz karşılaştırma için geçerli sayıyorum.
+
+@@ R0287 | Bölüm 3.9.14 > numara
+3.9.14
+
+@@ R0288 | Bölüm 3.9.14 > başlık
+Ara değerlendirme ve dondurma
+
+@@ R0289 | 3.9.14 Ara değerlendirme ve dondurma > Yapılan
+Fable tüm CV tablosunu ve kodu okuyup ikinci bir değerlendirme yaptı. Girdi temsilinin etkisi, baseline'ın eksik ayarlı olması ve augmentasyonun CNN'e katkısı gürültünün çok üstündeydi. CNN ile MLP arasındaki CV farkı (0,855 ve 0,845) ise gürültü bandındaydı.
+
+@@ R0290 | 3.9.14 Ara değerlendirme ve dondurma > Sonuç
+Seed standart sapması kişi belirsizliğini içermiyordu. CV 21, test ise 9 kişiye dayanıyordu.
+
+@@ R0291 | 3.9.14 Ara değerlendirme ve dondurma > Karar
+Keşfi kapattım. Final yapılandırmalarını (Tablo 3) ve analiz planını test koşusundan önce yazıp kaydettim. Birincil metrik test macro F1. 10 seed'in ortalaması ± std ve 10 seed'in olasılık ortalamasıyla ensemble raporlanacaktı. Belirsizlik için 9 test kişisi üzerinde kişi bazlı bootstrap ile %95 güven aralığı (GA) hesaplanacak, MLP'ye göre fark aynı örneklemeyle ölçülecekti. İddia eşiği şu: bir ham model için 'MLP'yi geçti' diyebilmem için farkın GA'sı sıfırı dışlamalı ve CV'de fark aynı yönde olmalı. Yoksa 'karşılaştırılabilir düzeyde' diyorum.
+
+@@ R0292 | Bölüm 3.9.15 > numara
+3.9.15
+
+@@ R0293 | Bölüm 3.9.15 > başlık
+Final test koşusu
+
+@@ R0294 | 3.9.15 Final test koşusu > Yapılan
+Dondurulmuş beş yapılandırmayı 21 eğitim kişisiyle 10 seed için eğittim ve test kümesinde bir kez ölçtüm.
+
+@@ R0295 | 3.9.15 Final test koşusu > Sonuç
+Ensemble macro F1 sonuçları LSTM 0,928, 1D CNN 0,921, GRU 0,921, MLP 0,864 ve MLP-raw 0,862 (Tablo 7). MLP'ye göre farklar Tablo 8'de, sınıf bazlı sonuçlar Tablo 9'da.
+
+@@ R0296 | 3.9.15 Final test koşusu > Karar
+Bu sonuçlar ve dondurulmuş düzen artık değişmiyor. Final sonuçlardan sonra modellerde ya da eğitim düzeninde değişiklik yapmadım.
+
+@@ R0297 | Bölüm 4 > numara
+4
+
+@@ R0298 | Bölüm 4 > başlık
+Sonuçlar
+
+@@ R0299 | Bölüm 4.1 > numara
+4.1
+
+@@ R0300 | Bölüm 4.1 > başlık
+İlk sonuçlar: baseline düzeni, test kümesi
+
+@@ R0301 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Paragraf
+Tablo 4 ve Tablo 5 ilk baseline düzeninin test sonuçları. Bu düzen sonraki tablolarla aynı protokolde değil, 16 kişiyle ve ayarsız eğitildi, epoch validation'a göre seçildi. Bu yüzden final sonuçlarla aynı tabloya koymadım.
+
+@@ R0302 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 1
+Model
+
+@@ R0303 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 2
+Parametre
+
+@@ R0304 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 3
+Accuracy
+
+@@ R0305 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 4
+Precision
+
+@@ R0306 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 5
+Recall
+
+@@ R0307 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > sütun 6
+Macro F1
+
+@@ R0308 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 1
+MLP
+
+@@ R0309 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 2
+178.316
+
+@@ R0310 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 3
+0,930 ± 0,004
+
+@@ R0311 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 4
+0,843 ± 0,005
+
+@@ R0312 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 5
+0,847 ± 0,011
+
+@@ R0313 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 1, hücre 6
+0,841 ± 0,006
+
+@@ R0314 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 1
+1D CNN
+
+@@ R0315 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 2
+54.380
+
+@@ R0316 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 3
+0,914 ± 0,007
+
+@@ R0317 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 4
+0,809 ± 0,013
+
+@@ R0318 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 5
+0,845 ± 0,015
+
+@@ R0319 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 2, hücre 6
+0,819 ± 0,014
+
+@@ R0320 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 1
+LSTM
+
+@@ R0321 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 2
+52.492
+
+@@ R0322 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 3
+0,804 ± 0,066
+
+@@ R0323 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 4
+0,654 ± 0,083
+
+@@ R0324 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 5
+0,707 ± 0,087
+
+@@ R0325 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 3, hücre 6
+0,666 ± 0,094
+
+@@ R0326 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 1
+GRU
+
+@@ R0327 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 2
+39.564
+
+@@ R0328 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 3
+0,876 ± 0,012
+
+@@ R0329 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 4
+0,768 ± 0,024
+
+@@ R0330 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 5
+0,820 ± 0,016
+
+@@ R0331 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > satır 4, hücre 6
+0,786 ± 0,016
+
+@@ R0332 | 4.1 İlk sonuçlar: baseline düzeni, test kümesi > Tablo 4 > altyazı
+Tablo 4: İlk sonuçlar, baseline düzeni, test kümesi. 5 seed ortalaması ± std, precision, recall ve F1 macro ortalama.
+
+@@ R0333 | 4 Sonuçlar > Tablo 5 > sütun 1
+Sınıf
+
+@@ R0334 | 4 Sonuçlar > Tablo 5 > sütun 2
+MLP
+
+@@ R0335 | 4 Sonuçlar > Tablo 5 > sütun 3
+1D CNN
+
+@@ R0336 | 4 Sonuçlar > Tablo 5 > sütun 4
+LSTM
+
+@@ R0337 | 4 Sonuçlar > Tablo 5 > sütun 5
+GRU
+
+@@ R0338 | 4 Sonuçlar > Tablo 5 > satır 1, hücre 1
+WALKING
+
+@@ R0339 | 4 Sonuçlar > Tablo 5 > satır 1, hücre 2
+0,963
+
+@@ R0340 | 4 Sonuçlar > Tablo 5 > satır 1, hücre 3
+0,977
+
+@@ R0341 | 4 Sonuçlar > Tablo 5 > satır 1, hücre 4
+0,766
+
+@@ R0342 | 4 Sonuçlar > Tablo 5 > satır 1, hücre 5
+0,918
+
+@@ R0343 | 4 Sonuçlar > Tablo 5 > satır 2, hücre 1
+WALKING_UPSTAIRS
+
+@@ R0344 | 4 Sonuçlar > Tablo 5 > satır 2, hücre 2
+0,939
+
+@@ R0345 | 4 Sonuçlar > Tablo 5 > satır 2, hücre 3
+0,955
+
+@@ R0346 | 4 Sonuçlar > Tablo 5 > satır 2, hücre 4
+0,819
+
+@@ R0347 | 4 Sonuçlar > Tablo 5 > satır 2, hücre 5
+0,930
+
+@@ R0348 | 4 Sonuçlar > Tablo 5 > satır 3, hücre 1
+WALKING_DOWNSTAIRS
+
+@@ R0349 | 4 Sonuçlar > Tablo 5 > satır 3, hücre 2
+0,931
+
+@@ R0350 | 4 Sonuçlar > Tablo 5 > satır 3, hücre 3
+0,983
+
+@@ R0351 | 4 Sonuçlar > Tablo 5 > satır 3, hücre 4
+0,837
+
+@@ R0352 | 4 Sonuçlar > Tablo 5 > satır 3, hücre 5
+0,930
+
+@@ R0353 | 4 Sonuçlar > Tablo 5 > satır 4, hücre 1
+SITTING
+
+@@ R0354 | 4 Sonuçlar > Tablo 5 > satır 4, hücre 2
+0,911
+
+@@ R0355 | 4 Sonuçlar > Tablo 5 > satır 4, hücre 3
+0,825
+
+@@ R0356 | 4 Sonuçlar > Tablo 5 > satır 4, hücre 4
+0,766
+
+@@ R0357 | 4 Sonuçlar > Tablo 5 > satır 4, hücre 5
+0,781
+
+@@ R0358 | 4 Sonuçlar > Tablo 5 > satır 5, hücre 1
+STANDING
+
+@@ R0359 | 4 Sonuçlar > Tablo 5 > satır 5, hücre 2
+0,918
+
+@@ R0360 | 4 Sonuçlar > Tablo 5 > satır 5, hücre 3
+0,858
+
+@@ R0361 | 4 Sonuçlar > Tablo 5 > satır 5, hücre 4
+0,786
+
+@@ R0362 | 4 Sonuçlar > Tablo 5 > satır 5, hücre 5
+0,796
+
+@@ R0363 | 4 Sonuçlar > Tablo 5 > satır 6, hücre 1
+LAYING
+
+@@ R0364 | 4 Sonuçlar > Tablo 5 > satır 6, hücre 2
+0,989
+
+@@ R0365 | 4 Sonuçlar > Tablo 5 > satır 6, hücre 3
+0,989
+
+@@ R0366 | 4 Sonuçlar > Tablo 5 > satır 6, hücre 4
+0,952
+
+@@ R0367 | 4 Sonuçlar > Tablo 5 > satır 6, hücre 5
+0,989
+
+@@ R0368 | 4 Sonuçlar > Tablo 5 > satır 7, hücre 1
+STAND_TO_SIT
+
+@@ R0369 | 4 Sonuçlar > Tablo 5 > satır 7, hücre 2
+0,767
+
+@@ R0370 | 4 Sonuçlar > Tablo 5 > satır 7, hücre 3
+0,787
+
+@@ R0371 | 4 Sonuçlar > Tablo 5 > satır 7, hücre 4
+0,620
+
+@@ R0372 | 4 Sonuçlar > Tablo 5 > satır 7, hücre 5
+0,703
+
+@@ R0373 | 4 Sonuçlar > Tablo 5 > satır 8, hücre 1
+SIT_TO_STAND
+
+@@ R0374 | 4 Sonuçlar > Tablo 5 > satır 8, hücre 2
+0,922
+
+@@ R0375 | 4 Sonuçlar > Tablo 5 > satır 8, hücre 3
+0,882
+
+@@ R0376 | 4 Sonuçlar > Tablo 5 > satır 8, hücre 4
+0,567
+
+@@ R0377 | 4 Sonuçlar > Tablo 5 > satır 8, hücre 5
+0,787
+
+@@ R0378 | 4 Sonuçlar > Tablo 5 > satır 9, hücre 1
+SIT_TO_LIE
+
+@@ R0379 | 4 Sonuçlar > Tablo 5 > satır 9, hücre 2
+0,641
+
+@@ R0380 | 4 Sonuçlar > Tablo 5 > satır 9, hücre 3
+0,659
+
+@@ R0381 | 4 Sonuçlar > Tablo 5 > satır 9, hücre 4
+0,485
+
+@@ R0382 | 4 Sonuçlar > Tablo 5 > satır 9, hücre 5
+0,705
+
+@@ R0383 | 4 Sonuçlar > Tablo 5 > satır 10, hücre 1
+LIE_TO_SIT
+
+@@ R0384 | 4 Sonuçlar > Tablo 5 > satır 10, hücre 2
+0,733
+
+@@ R0385 | 4 Sonuçlar > Tablo 5 > satır 10, hücre 3
+0,627
+
+@@ R0386 | 4 Sonuçlar > Tablo 5 > satır 10, hücre 4
+0,509
+
+@@ R0387 | 4 Sonuçlar > Tablo 5 > satır 10, hücre 5
+0,720
+
+@@ R0388 | 4 Sonuçlar > Tablo 5 > satır 11, hücre 1
+STAND_TO_LIE
+
+@@ R0389 | 4 Sonuçlar > Tablo 5 > satır 11, hücre 2
+0,673
+
+@@ R0390 | 4 Sonuçlar > Tablo 5 > satır 11, hücre 3
+0,541
+
+@@ R0391 | 4 Sonuçlar > Tablo 5 > satır 11, hücre 4
+0,454
+
+@@ R0392 | 4 Sonuçlar > Tablo 5 > satır 11, hücre 5
+0,571
+
+@@ R0393 | 4 Sonuçlar > Tablo 5 > satır 12, hücre 1
+LIE_TO_STAND
+
+@@ R0394 | 4 Sonuçlar > Tablo 5 > satır 12, hücre 2
+0,707
+
+@@ R0395 | 4 Sonuçlar > Tablo 5 > satır 12, hücre 3
+0,742
+
+@@ R0396 | 4 Sonuçlar > Tablo 5 > satır 12, hücre 4
+0,425
+
+@@ R0397 | 4 Sonuçlar > Tablo 5 > satır 12, hücre 5
+0,602
+
+@@ R0398 | 4 Sonuçlar > Tablo 5 > altyazı
+Tablo 5: İlk sonuçlar, sınıf bazlı test F1. Baseline düzeni, 5 seed ortalaması.
+
+@@ R0399 | Bölüm 4.2 > numara
+4.2
+
+@@ R0400 | Bölüm 4.2 > başlık
+CV ablation
+
+@@ R0401 | 4.2 CV ablation > Paragraf
+Tablo 6, Bölüm 3.9'daki kararların dayandığı CV sonuçları. Her hücre 21 eğitim kişisinde 5-fold kişi bazlı CV ile hesaplanan out-of-fold macro F1'in 3 seed ortalaması ± std'si. Seed std'si 0,002 ile 0,020 arasında, bu yüzden 0,01'in altındaki farkları gürültü saydım.
+
+@@ R0402 | 4 Sonuçlar > Tablo 6 > sütun 1
+Basamak (koşu)
+
+@@ R0403 | 4 Sonuçlar > Tablo 6 > sütun 2
+MLP
+
+@@ R0404 | 4 Sonuçlar > Tablo 6 > sütun 3
+MLP-raw
+
+@@ R0405 | 4 Sonuçlar > Tablo 6 > sütun 4
+1D CNN
+
+@@ R0406 | 4 Sonuçlar > Tablo 6 > sütun 5
+LSTM
+
+@@ R0407 | 4 Sonuçlar > Tablo 6 > sütun 6
+GRU
+
+@@ R0408 | 4 Sonuçlar > Tablo 6 > satır 1, hücre 1
+A0: baseline düzeni (40 ep, lr 2e-3)
+
+@@ R0409 | 4 Sonuçlar > Tablo 6 > satır 1, hücre 2
+0,824 ± 0,004
+
+@@ R0410 | 4 Sonuçlar > Tablo 6 > satır 1, hücre 3
+-
+
+@@ R0411 | 4 Sonuçlar > Tablo 6 > satır 1, hücre 4
+0,807 ± 0,006
+
+@@ R0412 | 4 Sonuçlar > Tablo 6 > satır 1, hücre 5
+0,768 ± 0,006
+
+@@ R0413 | 4 Sonuçlar > Tablo 6 > satır 1, hücre 6
+0,776 ± 0,017
+
+@@ R0414 | 4 Sonuçlar > Tablo 6 > satır 2, hücre 1
+A1a: 100 ep, lr 1e-3, warmup, clip
+
+@@ R0415 | 4 Sonuçlar > Tablo 6 > satır 2, hücre 2
+0,845 ± 0,004
+
+@@ R0416 | 4 Sonuçlar > Tablo 6 > satır 2, hücre 3
+0,803 ± 0,004
+
+@@ R0417 | 4 Sonuçlar > Tablo 6 > satır 2, hücre 4
+0,809 ± 0,003
+
+@@ R0418 | 4 Sonuçlar > Tablo 6 > satır 2, hücre 5
+0,771 ± 0,009
+
+@@ R0419 | 4 Sonuçlar > Tablo 6 > satır 2, hücre 6
+0,767 ± 0,020
+
+@@ R0420 | 4 Sonuçlar > Tablo 6 > satır 3, hücre 1
+A1b: A1a, lr 2e-3
+
+@@ R0421 | 4 Sonuçlar > Tablo 6 > satır 3, hücre 2
+0,844 ± 0,003
+
+@@ R0422 | 4 Sonuçlar > Tablo 6 > satır 3, hücre 3
+-
+
+@@ R0423 | 4 Sonuçlar > Tablo 6 > satır 3, hücre 4
+0,822 ± 0,007
+
+@@ R0424 | 4 Sonuçlar > Tablo 6 > satır 3, hücre 5
+0,797 ± 0,004
+
+@@ R0425 | 4 Sonuçlar > Tablo 6 > satır 3, hücre 6
+0,779 ± 0,015
+
+@@ R0426 | 4 Sonuçlar > Tablo 6 > satır 4, hücre 1
+A1c: A1a, lr 5e-4
+
+@@ R0427 | 4 Sonuçlar > Tablo 6 > satır 4, hücre 2
+0,838 ± 0,002
+
+@@ R0428 | 4 Sonuçlar > Tablo 6 > satır 4, hücre 3
+-
+
+@@ R0429 | 4 Sonuçlar > Tablo 6 > satır 4, hücre 4
+-
+
+@@ R0430 | 4 Sonuçlar > Tablo 6 > satır 4, hücre 5
+-
+
+@@ R0431 | 4 Sonuçlar > Tablo 6 > satır 4, hücre 6
+-
+
+@@ R0432 | 4 Sonuçlar > Tablo 6 > satır 5, hücre 1
+A1d: A1a, 200 ep
+
+@@ R0433 | 4 Sonuçlar > Tablo 6 > satır 5, hücre 2
+0,844 ± 0,005
+
+@@ R0434 | 4 Sonuçlar > Tablo 6 > satır 5, hücre 3
+-
+
+@@ R0435 | 4 Sonuçlar > Tablo 6 > satır 5, hücre 4
+-
+
+@@ R0436 | 4 Sonuçlar > Tablo 6 > satır 5, hücre 5
+-
+
+@@ R0437 | 4 Sonuçlar > Tablo 6 > satır 5, hücre 6
+-
+
+@@ R0438 | 4 Sonuçlar > Tablo 6 > satır 6, hücre 1
+A1e: A1a, sqrt class weight
+
+@@ R0439 | 4 Sonuçlar > Tablo 6 > satır 6, hücre 2
+0,845 ± 0,004
+
+@@ R0440 | 4 Sonuçlar > Tablo 6 > satır 6, hücre 3
+-
+
+@@ R0441 | 4 Sonuçlar > Tablo 6 > satır 6, hücre 4
+-
+
+@@ R0442 | 4 Sonuçlar > Tablo 6 > satır 6, hücre 5
+-
+
+@@ R0443 | 4 Sonuçlar > Tablo 6 > satır 6, hücre 6
+-
+
+@@ R0444 | 4 Sonuçlar > Tablo 6 > satır 7, hücre 1
+A1a + mean/max pooling
+
+@@ R0445 | 4 Sonuçlar > Tablo 6 > satır 7, hücre 2
+-
+
+@@ R0446 | 4 Sonuçlar > Tablo 6 > satır 7, hücre 3
+-
+
+@@ R0447 | 4 Sonuçlar > Tablo 6 > satır 7, hücre 4
+-
+
+@@ R0448 | 4 Sonuçlar > Tablo 6 > satır 7, hücre 5
+0,763 ± 0,004
+
+@@ R0449 | 4 Sonuçlar > Tablo 6 > satır 7, hücre 6
+0,767 ± 0,011
+
+@@ R0450 | 4 Sonuçlar > Tablo 6 > satır 8, hücre 1
+A1a + bidirectional + mean/max
+
+@@ R0451 | 4 Sonuçlar > Tablo 6 > satır 8, hücre 2
+-
+
+@@ R0452 | 4 Sonuçlar > Tablo 6 > satır 8, hücre 3
+-
+
+@@ R0453 | 4 Sonuçlar > Tablo 6 > satır 8, hücre 4
+-
+
+@@ R0454 | 4 Sonuçlar > Tablo 6 > satır 8, hücre 5
+0,787 ± 0,015
+
+@@ R0455 | 4 Sonuçlar > Tablo 6 > satır 8, hücre 6
+0,789 ± 0,020
+
+@@ R0456 | 4 Sonuçlar > Tablo 6 > satır 9, hücre 1
+A1a + gravity (9 kanal)
+
+@@ R0457 | 4 Sonuçlar > Tablo 6 > satır 9, hücre 2
+-
+
+@@ R0458 | 4 Sonuçlar > Tablo 6 > satır 9, hücre 3
+0,808 ± 0,003
+
+@@ R0459 | 4 Sonuçlar > Tablo 6 > satır 9, hücre 4
+0,827 ± 0,013
+
+@@ R0460 | 4 Sonuçlar > Tablo 6 > satır 9, hücre 5
+0,781 ± 0,019
+
+@@ R0461 | 4 Sonuçlar > Tablo 6 > satır 9, hücre 6
+0,764 ± 0,009
+
+@@ R0462 | 4 Sonuçlar > Tablo 6 > satır 10, hücre 1
+A1a + derin CNN
+
+@@ R0463 | 4 Sonuçlar > Tablo 6 > satır 10, hücre 2
+-
+
+@@ R0464 | 4 Sonuçlar > Tablo 6 > satır 10, hücre 3
+-
+
+@@ R0465 | 4 Sonuçlar > Tablo 6 > satır 10, hücre 4
+0,830 ± 0,017
+
+@@ R0466 | 4 Sonuçlar > Tablo 6 > satır 10, hücre 5
+-
+
+@@ R0467 | 4 Sonuçlar > Tablo 6 > satır 10, hücre 6
+-
+
+@@ R0468 | 4 Sonuçlar > Tablo 6 > satır 11, hücre 1
+C1: lr 2e-3, 100 ep, model başına en iyi yapı
+
+@@ R0469 | 4 Sonuçlar > Tablo 6 > satır 11, hücre 2
+-
+
+@@ R0470 | 4 Sonuçlar > Tablo 6 > satır 11, hücre 3
+-
+
+@@ R0471 | 4 Sonuçlar > Tablo 6 > satır 11, hücre 4
+0,833 ± 0,015
+
+@@ R0472 | 4 Sonuçlar > Tablo 6 > satır 11, hücre 5
+-
+
+@@ R0473 | 4 Sonuçlar > Tablo 6 > satır 11, hücre 6
+0,786 ± 0,005
+
+@@ R0474 | 4 Sonuçlar > Tablo 6 > satır 12, hücre 1
+K1: C1 + augmentasyon (adım 64)
+
+@@ R0475 | 4 Sonuçlar > Tablo 6 > satır 12, hücre 2
+-
+
+@@ R0476 | 4 Sonuçlar > Tablo 6 > satır 12, hücre 3
+-
+
+@@ R0477 | 4 Sonuçlar > Tablo 6 > satır 12, hücre 4
+0,849 ± 0,002
+
+@@ R0478 | 4 Sonuçlar > Tablo 6 > satır 12, hücre 5
+-
+
+@@ R0479 | 4 Sonuçlar > Tablo 6 > satır 12, hücre 6
+-
+
+@@ R0480 | 4 Sonuçlar > Tablo 6 > satır 13, hücre 1
+D1: C1 yapısı, yoğun window (adım 16, 40 ep)
+
+@@ R0481 | 4 Sonuçlar > Tablo 6 > satır 13, hücre 2
+-
+
+@@ R0482 | 4 Sonuçlar > Tablo 6 > satır 13, hücre 3
+-
+
+@@ R0483 | 4 Sonuçlar > Tablo 6 > satır 13, hücre 4
+0,823 ± 0,009
+
+@@ R0484 | 4 Sonuçlar > Tablo 6 > satır 13, hücre 5
+0,817 ± 0,007
+
+@@ R0485 | 4 Sonuçlar > Tablo 6 > satır 13, hücre 6
+0,811 ± 0,014
+
+@@ R0486 | 4 Sonuçlar > Tablo 6 > satır 14, hücre 1
+D2: D1 + augmentasyon
+
+@@ R0487 | 4 Sonuçlar > Tablo 6 > satır 14, hücre 2
+-
+
+@@ R0488 | 4 Sonuçlar > Tablo 6 > satır 14, hücre 3
+0,840 ± 0,004
+
+@@ R0489 | 4 Sonuçlar > Tablo 6 > satır 14, hücre 4
+0,855 ± 0,010
+
+@@ R0490 | 4 Sonuçlar > Tablo 6 > satır 14, hücre 5
+0,857 ± 0,005
+
+@@ R0491 | 4 Sonuçlar > Tablo 6 > satır 14, hücre 6
+0,845 ± 0,007
+
+@@ R0492 | 4 Sonuçlar > Tablo 6 > satır 15, hücre 1
+E1s: D2, sqrt class weight
+
+@@ R0493 | 4 Sonuçlar > Tablo 6 > satır 15, hücre 2
+-
+
+@@ R0494 | 4 Sonuçlar > Tablo 6 > satır 15, hücre 3
+-
+
+@@ R0495 | 4 Sonuçlar > Tablo 6 > satır 15, hücre 4
+0,858 ± 0,003
+
+@@ R0496 | 4 Sonuçlar > Tablo 6 > satır 15, hücre 5
+-
+
+@@ R0497 | 4 Sonuçlar > Tablo 6 > satır 15, hücre 6
+-
+
+@@ R0498 | 4 Sonuçlar > Tablo 6 > satır 16, hücre 1
+K3 / K4: A1a + feature gürültüsü 0,1 / 0,3
+
+@@ R0499 | 4 Sonuçlar > Tablo 6 > satır 16, hücre 2
+0,838 / 0,843
+
+@@ R0500 | 4 Sonuçlar > Tablo 6 > satır 16, hücre 3
+-
+
+@@ R0501 | 4 Sonuçlar > Tablo 6 > satır 16, hücre 4
+-
+
+@@ R0502 | 4 Sonuçlar > Tablo 6 > satır 16, hücre 5
+-
+
+@@ R0503 | 4 Sonuçlar > Tablo 6 > satır 16, hücre 6
+-
+
+@@ R0504 | 4 Sonuçlar > Tablo 6 > satır 17, hücre 1
+K5: A1a tekrarı
+
+@@ R0505 | 4 Sonuçlar > Tablo 6 > satır 17, hücre 2
+0,843 ± 0,002
+
+@@ R0506 | 4 Sonuçlar > Tablo 6 > satır 17, hücre 3
+-
+
+@@ R0507 | 4 Sonuçlar > Tablo 6 > satır 17, hücre 4
+-
+
+@@ R0508 | 4 Sonuçlar > Tablo 6 > satır 17, hücre 5
+-
+
+@@ R0509 | 4 Sonuçlar > Tablo 6 > satır 17, hücre 6
+-
+
+@@ R0510 | 4 Sonuçlar > Tablo 6 > altyazı
+Tablo 6: CV ablation, OOF macro F1, 3 seed. Final için dondurulan satırlar MLP'de A1a, diğerlerinde D2. LSTM'de D1 ve D2 gravity içeriyor, GRU'da içermiyor. MLP-raw'ın A1a satırı 6 kanal, diğer satırları 9 kanal.
+
+@@ R0511 | Bölüm 4.3 > numara
+4.3
+
+@@ R0512 | Bölüm 4.3 > başlık
+Final test sonuçları (dondurulmuş düzen)
+
+@@ R0513 | 4.3 Final test sonuçları (dondurulmuş düzen) > Paragraf
+Tablo 7 final koşunun sonuçları. Tekil model 10 seed'in ortalaması ± std, ensemble 10 seed'in olasılık ortalaması. GA'yı sadece ensemble için hesapladım, kişi örneklemesinden gelen belirsizliği içeriyor, seed std'si içermiyor. CV sütunu karşılaştırma için var ama protokoller farklı: CV'de fold başına 16 ya da 17 kişi, finalde 21 kişi var.
+
+@@ R0514 | 4 Sonuçlar > Tablo 7 > sütun 1
+Model (test n)
+
+@@ R0515 | 4 Sonuçlar > Tablo 7 > sütun 2
+Macro F1, 10 seed
+
+@@ R0516 | 4 Sonuçlar > Tablo 7 > sütun 3
+Ensemble macro F1
+
+@@ R0517 | 4 Sonuçlar > Tablo 7 > sütun 4
+Ensemble %95 GA
+
+@@ R0518 | 4 Sonuçlar > Tablo 7 > sütun 5
+Accuracy, 10 seed
+
+@@ R0519 | 4 Sonuçlar > Tablo 7 > sütun 6
+Ensemble accuracy
+
+@@ R0520 | 4 Sonuçlar > Tablo 7 > sütun 7
+CV macro F1
+
+@@ R0521 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 1
+MLP (3.162)
+
+@@ R0522 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 2
+0,860 ± 0,004
+
+@@ R0523 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 3
+0,864
+
+@@ R0524 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 4
+[0,823; 0,899]
+
+@@ R0525 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 5
+0,940
+
+@@ R0526 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 6
+0,941
+
+@@ R0527 | 4 Sonuçlar > Tablo 7 > satır 1, hücre 7
+0,845 ± 0,004
+
+@@ R0528 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 1
+MLP-raw (3.124)
+
+@@ R0529 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 2
+0,862 ± 0,006
+
+@@ R0530 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 3
+0,862
+
+@@ R0531 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 4
+[0,793; 0,907]
+
+@@ R0532 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 5
+0,914
+
+@@ R0533 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 6
+0,914
+
+@@ R0534 | 4 Sonuçlar > Tablo 7 > satır 2, hücre 7
+0,840 ± 0,004
+
+@@ R0535 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 1
+1D CNN (3.124)
+
+@@ R0536 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 2
+0,894 ± 0,011
+
+@@ R0537 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 3
+0,921
+
+@@ R0538 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 4
+[0,888; 0,947]
+
+@@ R0539 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 5
+0,966
+
+@@ R0540 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 6
+0,972
+
+@@ R0541 | 4 Sonuçlar > Tablo 7 > satır 3, hücre 7
+0,855 ± 0,010
+
+@@ R0542 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 1
+LSTM (3.124)
+
+@@ R0543 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 2
+0,898 ± 0,010
+
+@@ R0544 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 3
+0,928
+
+@@ R0545 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 4
+[0,888; 0,955]
+
+@@ R0546 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 5
+0,964
+
+@@ R0547 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 6
+0,975
+
+@@ R0548 | 4 Sonuçlar > Tablo 7 > satır 4, hücre 7
+0,857 ± 0,005
+
+@@ R0549 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 1
+GRU (3.124)
+
+@@ R0550 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 2
+0,888 ± 0,008
+
+@@ R0551 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 3
+0,921
+
+@@ R0552 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 4
+[0,874; 0,951]
+
+@@ R0553 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 5
+0,958
+
+@@ R0554 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 6
+0,976
+
+@@ R0555 | 4 Sonuçlar > Tablo 7 > satır 5, hücre 7
+0,845 ± 0,007
+
+@@ R0556 | 4 Sonuçlar > Tablo 7 > altyazı
+Tablo 7: Final test sonuçları. GA 9 test kişisi üzerinde 2.000 tekrarlı kişi bazlı bootstrap ile hesaplandı. CV değeri Tablo 6'daki dondurulmuş satır.
+
+@@ R0557 | 4 Sonuçlar > Tablo 8 > sütun 1
+Model
+
+@@ R0558 | 4 Sonuçlar > Tablo 8 > sütun 2
+Test farkı (ensemble macro F1)
+
+@@ R0559 | 4 Sonuçlar > Tablo 8 > sütun 3
+%95 GA
+
+@@ R0560 | 4 Sonuçlar > Tablo 8 > sütun 4
+GA sıfırı dışlıyor mu
+
+@@ R0561 | 4 Sonuçlar > Tablo 8 > sütun 5
+CV farkı (model - MLP)
+
+@@ R0562 | 4 Sonuçlar > Tablo 8 > satır 1, hücre 1
+MLP-raw
+
+@@ R0563 | 4 Sonuçlar > Tablo 8 > satır 1, hücre 2
+-0,005
+
+@@ R0564 | 4 Sonuçlar > Tablo 8 > satır 1, hücre 3
+[-0,055; +0,043]
+
+@@ R0565 | 4 Sonuçlar > Tablo 8 > satır 1, hücre 4
+hayır
+
+@@ R0566 | 4 Sonuçlar > Tablo 8 > satır 1, hücre 5
+-0,005
+
+@@ R0567 | 4 Sonuçlar > Tablo 8 > satır 2, hücre 1
+1D CNN
+
+@@ R0568 | 4 Sonuçlar > Tablo 8 > satır 2, hücre 2
++0,056
+
+@@ R0569 | 4 Sonuçlar > Tablo 8 > satır 2, hücre 3
+[+0,026; +0,093]
+
+@@ R0570 | 4 Sonuçlar > Tablo 8 > satır 2, hücre 4
+evet
+
+@@ R0571 | 4 Sonuçlar > Tablo 8 > satır 2, hücre 5
++0,010
+
+@@ R0572 | 4 Sonuçlar > Tablo 8 > satır 3, hücre 1
+LSTM
+
+@@ R0573 | 4 Sonuçlar > Tablo 8 > satır 3, hücre 2
++0,063
+
+@@ R0574 | 4 Sonuçlar > Tablo 8 > satır 3, hücre 3
+[+0,029; +0,097]
+
+@@ R0575 | 4 Sonuçlar > Tablo 8 > satır 3, hücre 4
+evet
+
+@@ R0576 | 4 Sonuçlar > Tablo 8 > satır 3, hücre 5
++0,012
+
+@@ R0577 | 4 Sonuçlar > Tablo 8 > satır 4, hücre 1
+GRU
+
+@@ R0578 | 4 Sonuçlar > Tablo 8 > satır 4, hücre 2
++0,055
+
+@@ R0579 | 4 Sonuçlar > Tablo 8 > satır 4, hücre 3
+[+0,024; +0,086]
+
+@@ R0580 | 4 Sonuçlar > Tablo 8 > satır 4, hücre 4
+evet
+
+@@ R0581 | 4 Sonuçlar > Tablo 8 > satır 4, hücre 5
+0,000
+
+@@ R0582 | 4 Sonuçlar > Tablo 8 > altyazı
+Tablo 8: MLP'ye göre eşleştirilmiş test farkı ve CV farkı. Test farkı aynı kişi çekilişlerinde model eksi MLP, CV farkı Tablo 6'daki değerlerden.
+
+@@ R0583 | 4 Sonuçlar > Şekil 2 > altyazı
+Şekil 2: MLP'ye göre eşleştirilmiş macro F1 farkı ve %95 GA, ensemble, kişi bazlı bootstrap.
+
+@@ R0584 | Bölüm 4.4 > numara
+4.4
+
+@@ R0585 | Bölüm 4.4 > başlık
+Sınıf bazlı sonuçlar ve confusion matrix'ler
+
+@@ R0586 | 4.4 Sınıf bazlı sonuçlar ve confusion matrix'ler > Paragraf
+Tablo 9 ensemble modellerin sınıf bazlı test F1 değerlerini veriyor. Şekil 3-7 aynı modellerin satır normalize confusion matrix'leri.
+
+@@ R0587 | 4 Sonuçlar > Tablo 9 > sütun 1
+Sınıf
+
+@@ R0588 | 4 Sonuçlar > Tablo 9 > sütun 2
+MLP
+
+@@ R0589 | 4 Sonuçlar > Tablo 9 > sütun 3
+MLP-raw
+
+@@ R0590 | 4 Sonuçlar > Tablo 9 > sütun 4
+1D CNN
+
+@@ R0591 | 4 Sonuçlar > Tablo 9 > sütun 5
+LSTM
+
+@@ R0592 | 4 Sonuçlar > Tablo 9 > sütun 6
+GRU
+
+@@ R0593 | 4 Sonuçlar > Tablo 9 > satır 1, hücre 1
+WALKING
+
+@@ R0594 | 4 Sonuçlar > Tablo 9 > satır 1, hücre 2
+0,962
+
+@@ R0595 | 4 Sonuçlar > Tablo 9 > satır 1, hücre 3
+0,967
+
+@@ R0596 | 4 Sonuçlar > Tablo 9 > satır 1, hücre 4
+0,977
+
+@@ R0597 | 4 Sonuçlar > Tablo 9 > satır 1, hücre 5
+0,981
+
+@@ R0598 | 4 Sonuçlar > Tablo 9 > satır 1, hücre 6
+0,988
+
+@@ R0599 | 4 Sonuçlar > Tablo 9 > satır 2, hücre 1
+WALKING_UPSTAIRS
+
+@@ R0600 | 4 Sonuçlar > Tablo 9 > satır 2, hücre 2
+0,945
+
+@@ R0601 | 4 Sonuçlar > Tablo 9 > satır 2, hücre 3
+0,984
+
+@@ R0602 | 4 Sonuçlar > Tablo 9 > satır 2, hücre 4
+1,000
+
+@@ R0603 | 4 Sonuçlar > Tablo 9 > satır 2, hücre 5
+0,982
+
+@@ R0604 | 4 Sonuçlar > Tablo 9 > satır 2, hücre 6
+0,984
+
+@@ R0605 | 4 Sonuçlar > Tablo 9 > satır 3, hücre 1
+WALKING_DOWNSTAIRS
+
+@@ R0606 | 4 Sonuçlar > Tablo 9 > satır 3, hücre 2
+0,958
+
+@@ R0607 | 4 Sonuçlar > Tablo 9 > satır 3, hücre 3
+0,963
+
+@@ R0608 | 4 Sonuçlar > Tablo 9 > satır 3, hücre 4
+0,974
+
+@@ R0609 | 4 Sonuçlar > Tablo 9 > satır 3, hücre 5
+0,999
+
+@@ R0610 | 4 Sonuçlar > Tablo 9 > satır 3, hücre 6
+0,990
+
+@@ R0611 | 4 Sonuçlar > Tablo 9 > satır 4, hücre 1
+SITTING
+
+@@ R0612 | 4 Sonuçlar > Tablo 9 > satır 4, hücre 2
+0,920
+
+@@ R0613 | 4 Sonuçlar > Tablo 9 > satır 4, hücre 3
+0,799
+
+@@ R0614 | 4 Sonuçlar > Tablo 9 > satır 4, hücre 4
+0,957
+
+@@ R0615 | 4 Sonuçlar > Tablo 9 > satır 4, hücre 5
+0,961
+
+@@ R0616 | 4 Sonuçlar > Tablo 9 > satır 4, hücre 6
+0,968
+
+@@ R0617 | 4 Sonuçlar > Tablo 9 > satır 5, hücre 1
+STANDING
+
+@@ R0618 | 4 Sonuçlar > Tablo 9 > satır 5, hücre 2
+0,931
+
+@@ R0619 | 4 Sonuçlar > Tablo 9 > satır 5, hücre 3
+0,835
+
+@@ R0620 | 4 Sonuçlar > Tablo 9 > satır 5, hücre 4
+0,968
+
+@@ R0621 | 4 Sonuçlar > Tablo 9 > satır 5, hücre 5
+0,971
+
+@@ R0622 | 4 Sonuçlar > Tablo 9 > satır 5, hücre 6
+0,974
+
+@@ R0623 | 4 Sonuçlar > Tablo 9 > satır 6, hücre 1
+LAYING
+
+@@ R0624 | 4 Sonuçlar > Tablo 9 > satır 6, hücre 2
+0,993
+
+@@ R0625 | 4 Sonuçlar > Tablo 9 > satır 6, hücre 3
+0,995
+
+@@ R0626 | 4 Sonuçlar > Tablo 9 > satır 6, hücre 4
+0,997
+
+@@ R0627 | 4 Sonuçlar > Tablo 9 > satır 6, hücre 5
+1,000
+
+@@ R0628 | 4 Sonuçlar > Tablo 9 > satır 6, hücre 6
+0,998
+
+@@ R0629 | 4 Sonuçlar > Tablo 9 > satır 7, hücre 1
+STAND_TO_SIT
+
+@@ R0630 | 4 Sonuçlar > Tablo 9 > satır 7, hücre 2
+0,800
+
+@@ R0631 | 4 Sonuçlar > Tablo 9 > satır 7, hücre 3
+0,826
+
+@@ R0632 | 4 Sonuçlar > Tablo 9 > satır 7, hücre 4
+0,909
+
+@@ R0633 | 4 Sonuçlar > Tablo 9 > satır 7, hücre 5
+0,875
+
+@@ R0634 | 4 Sonuçlar > Tablo 9 > satır 7, hücre 6
+0,870
+
+@@ R0635 | 4 Sonuçlar > Tablo 9 > satır 8, hücre 1
+SIT_TO_STAND
+
+@@ R0636 | 4 Sonuçlar > Tablo 9 > satır 8, hücre 2
+0,909
+
+@@ R0637 | 4 Sonuçlar > Tablo 9 > satır 8, hücre 3
+0,947
+
+@@ R0638 | 4 Sonuçlar > Tablo 9 > satır 8, hücre 4
+1,000
+
+@@ R0639 | 4 Sonuçlar > Tablo 9 > satır 8, hücre 5
+1,000
+
+@@ R0640 | 4 Sonuçlar > Tablo 9 > satır 8, hücre 6
+1,000
+
+@@ R0641 | 4 Sonuçlar > Tablo 9 > satır 9, hücre 1
+SIT_TO_LIE
+
+@@ R0642 | 4 Sonuçlar > Tablo 9 > satır 9, hücre 2
+0,688
+
+@@ R0643 | 4 Sonuçlar > Tablo 9 > satır 9, hücre 3
+0,725
+
+@@ R0644 | 4 Sonuçlar > Tablo 9 > satır 9, hücre 4
+0,794
+
+@@ R0645 | 4 Sonuçlar > Tablo 9 > satır 9, hücre 5
+0,750
+
+@@ R0646 | 4 Sonuçlar > Tablo 9 > satır 9, hücre 6
+0,767
+
+@@ R0647 | 4 Sonuçlar > Tablo 9 > satır 10, hücre 1
+LIE_TO_SIT
+
+@@ R0648 | 4 Sonuçlar > Tablo 9 > satır 10, hücre 2
+0,808
+
+@@ R0649 | 4 Sonuçlar > Tablo 9 > satır 10, hücre 3
+0,800
+
+@@ R0650 | 4 Sonuçlar > Tablo 9 > satır 10, hücre 4
+0,826
+
+@@ R0651 | 4 Sonuçlar > Tablo 9 > satır 10, hücre 5
+0,950
+
+@@ R0652 | 4 Sonuçlar > Tablo 9 > satır 10, hücre 6
+0,878
+
+@@ R0653 | 4 Sonuçlar > Tablo 9 > satır 11, hücre 1
+STAND_TO_LIE
+
+@@ R0654 | 4 Sonuçlar > Tablo 9 > satır 11, hücre 2
+0,720
+
+@@ R0655 | 4 Sonuçlar > Tablo 9 > satır 11, hücre 3
+0,698
+
+@@ R0656 | 4 Sonuçlar > Tablo 9 > satır 11, hücre 4
+0,787
+
+@@ R0657 | 4 Sonuçlar > Tablo 9 > satır 11, hücre 5
+0,742
+
+@@ R0658 | 4 Sonuçlar > Tablo 9 > satır 11, hücre 6
+0,787
+
+@@ R0659 | 4 Sonuçlar > Tablo 9 > satır 12, hücre 1
+LIE_TO_STAND
+
+@@ R0660 | 4 Sonuçlar > Tablo 9 > satır 12, hücre 2
+0,735
+
+@@ R0661 | 4 Sonuçlar > Tablo 9 > satır 12, hücre 3
+0,808
+
+@@ R0662 | 4 Sonuçlar > Tablo 9 > satır 12, hücre 4
+0,863
+
+@@ R0663 | 4 Sonuçlar > Tablo 9 > satır 12, hücre 5
+0,926
+
+@@ R0664 | 4 Sonuçlar > Tablo 9 > satır 12, hücre 6
+0,846
+
+@@ R0665 | 4 Sonuçlar > Tablo 9 > satır 13, hücre 1
+Temel aktivite ortalaması
+
+@@ R0666 | 4 Sonuçlar > Tablo 9 > satır 13, hücre 2
+0,952
+
+@@ R0667 | 4 Sonuçlar > Tablo 9 > satır 13, hücre 3
+0,924
+
+@@ R0668 | 4 Sonuçlar > Tablo 9 > satır 13, hücre 4
+0,979
+
+@@ R0669 | 4 Sonuçlar > Tablo 9 > satır 13, hücre 5
+0,982
+
+@@ R0670 | 4 Sonuçlar > Tablo 9 > satır 13, hücre 6
+0,984
+
+@@ R0671 | 4 Sonuçlar > Tablo 9 > satır 14, hücre 1
+Transition ortalaması
+
+@@ R0672 | 4 Sonuçlar > Tablo 9 > satır 14, hücre 2
+0,776
+
+@@ R0673 | 4 Sonuçlar > Tablo 9 > satır 14, hücre 3
+0,801
+
+@@ R0674 | 4 Sonuçlar > Tablo 9 > satır 14, hücre 4
+0,863
+
+@@ R0675 | 4 Sonuçlar > Tablo 9 > satır 14, hücre 5
+0,874
+
+@@ R0676 | 4 Sonuçlar > Tablo 9 > satır 14, hücre 6
+0,858
+
+@@ R0677 | 4 Sonuçlar > Tablo 9 > altyazı
+Tablo 9: Final düzen, sınıf bazlı test F1 (ensemble).
+
+@@ R0678 | 4 Sonuçlar > sol şekil altyazısı
+Şekil 3: MLP
+
+@@ R0679 | 4 Sonuçlar > sağ şekil altyazısı
+Şekil 4: MLP-raw
+
+@@ R0680 | 4 Sonuçlar > sol şekil altyazısı
+Şekil 5: 1D CNN
+
+@@ R0681 | 4 Sonuçlar > sağ şekil altyazısı
+Şekil 6: LSTM
+
+@@ R0682 | 4 Sonuçlar > sol şekil altyazısı
+Şekil 7: GRU. Şekil 3-7 final düzen, test kümesi, ensemble, satır normalize.
+
+@@ R0683 | Bölüm 5 > numara
+5
+
+@@ R0684 | Bölüm 5 > başlık
+Tartışma
+
+@@ R0685 | Bölüm 5.1 > numara
+5.1
+
+@@ R0686 | Bölüm 5.1 > başlık
+Ham sinyal modelleri ve MLP
+
+@@ R0687 | 5.1 Ham sinyal modelleri ve MLP > Paragraf
+Önceden koyduğum iddia eşiğinin iki koşulu var. Test kümesinde kişi bazlı farkın %95 GA'sı sıfırı dışlamalı ve CV'de fark aynı yönde olmalı (Bölüm 3.9.14). 1D CNN ve LSTM ikisini de sağladı. Test farkları +0,056 [+0,026; +0,093] ve +0,063 [+0,029; +0,097], CV farkları +0,010 ve +0,012 (Tablo 8). Bu yüzden bu veri setinde ve bu eğitim düzeninde 1D CNN ve LSTM'nin test macro F1'de MLP'den yüksek olduğunu yazabiliyorum. CV farkları 0,01 civarında ve tek başına gürültü bandında. Test farkı (yaklaşık 0,06) CV farkından büyük ve 9 kişilik test yüzünden GA geniş.
+
+@@ R0688 | 5.1 Ham sinyal modelleri ve MLP > Paragraf
+GRU testte MLP'den yüksek, +0,055 [+0,024; +0,086], ama CV'de iki model ayırt edilemiyor, ikisi de 0,845 (Tablo 8). Eşik karşılanmadığı için GRU hakkında söyleyebileceğim şu: testte MLP'den yüksek, CV'de ayırt edilemez. GRU'nun MLP'den üstün olduğunu iddia etmiyorum.
+
+@@ R0689 | 5.1 Ham sinyal modelleri ve MLP > Paragraf
+Ham modellerde ensemble tekil seed ortalamasının üstüne çıktı: CNN 0,894'ten 0,921'e, LSTM 0,898'den 0,928'e, GRU 0,888'den 0,921'e. MLP'de artış küçük, 0,860'tan 0,864'e (Tablo 7). Tekil ortalamalarda da üç ham model MLP'nin üstünde (0,888-0,898 ve 0,860) ama seed std'si kişi belirsizliğini içermediği için bu fark için GA hesaplamadım.
+
+@@ R0690 | Bölüm 5.2 > numara
+5.2
+
+@@ R0691 | Bölüm 5.2 > başlık
+Feature mı, mimari mi?
+
+@@ R0692 | 5.2 Feature mı, mimari mi? > Paragraf
+MLP-raw kontrolünün sonucu eğitim düzenine bağlı. Augmentasyon olmadan aynı MLP ham girdiyle 6 kanalda 0,803, 9 kanalda 0,808, 561 feature ile 0,845 aldı (Tablo 6). Yani bu düzende MLP'nin üstünlüğü büyük ölçüde hazır feature'lardan geliyordu. Gravity, yoğun window ve augmentasyonla MLP-raw 0,840'a çıktı ve fark 0,005'e indi. Testte de MLP-raw ile MLP ayırt edilemiyor, fark -0,005 [-0,055; +0,043] (Tablo 8). Bu yüzden "MLP'nin üstünlüğü hazır feature'lardan geliyor" demek sadece augmentasyonsuz karşılaştırma için doğru.
+
+@@ R0693 | 5.2 Feature mı, mimari mi? > Paragraf
+Macro F1'deki bu eşitlik iki modelin aynı hataları yaptığı anlamına gelmiyor. MLP-raw'ın accuracy'si daha düşük, 0,914 ve 0,940 (Tablo 7). SITTING ve STANDING'de de zayıf, F1 0,799 ve 0,835, MLP'de bu değerler 0,920 ve 0,931 (Tablo 9). Eşitlik MLP-raw'ın transition sınıflarındaki daha yüksek ortalamasından geliyor, 0,801 ve 0,776. Aynı ham girdiyi kullanan 1D CNN, LSTM ve GRU'nun testte MLP-raw'dan yüksek olması (Tablo 7) ham girdide mimarinin de etkisi olduğuyla uyumlu. Ama bu fark için eşleştirilmiş test yapmadım.
+
+@@ R0694 | Bölüm 5.3 > numara
+5.3
+
+@@ R0695 | Bölüm 5.3 > başlık
+Sınıflar: temel aktiviteler ve transition'lar
+
+@@ R0696 | 5.3 Sınıflar: temel aktiviteler ve transition'lar > Paragraf
+Ham sinyal modelleri hem temel aktivitelerde hem transition sınıflarında MLP'den yüksek (Tablo 9). Temel aktivitelerde ortalama F1 0,979-0,984, MLP'de 0,952. Transition sınıflarında 0,858-0,874, MLP'de 0,776. En zayıf sınıflar yine SIT_TO_LIE ve STAND_TO_LIE. Confusion matrix'lerde bu iki sınıfın birbirine karıştığı görülüyor. MLP'de SIT_TO_LIE örneklerinin 0,28'i STAND_TO_LIE, LSTM'de STAND_TO_LIE örneklerinin 0,22'si SIT_TO_LIE olarak tahmin edildi (Şekil 3 ve 6). İki hareket de uzanarak bitiyor, bu benzerlik karışmayla uyumlu. MLP'de SITTING örneklerinin 0,11'i STANDING'e kaydı, LSTM'de bu oran 0,06.
+
+@@ R0697 | 5.3 Sınıflar: temel aktiviteler ve transition'lar > Paragraf
+Transition sınıfları test kümesinde az örneğe dayanıyor, ham modellerde toplam 157 window (Tablo 1). Bu yüzden sınıf bazlı farkları kesin yorumlamamak gerekiyor. Mesela LIE_TO_SIT'te LSTM 0,950, CNN 0,826 aldı (Tablo 9), ama bu sınıfın resmi test kümesinde sadece 25 örneği var (Şekil 1).
+
+@@ R0698 | Bölüm 5.4 > numara
+5.4
+
+@@ R0699 | Bölüm 5.4 > başlık
+İlk sonuçlarla ilişki
+
+@@ R0700 | 5.4 İlk sonuçlarla ilişki > Paragraf
+İlk baseline'da sıralama MLP, 1D CNN, GRU, LSTM idi (Tablo 4). Final düzende ise ham sinyal modelleri MLP'nin üstünde (Tablo 7). İki tablo doğrudan karşılaştırılamaz çünkü protokoller farklı. Baseline 16 kişiyle ve validation'a göre seçilen epoch'la eğitildi, final 21 kişiyle ve sabit epoch'la, ayarlar da farklı. Aynı CV protokolünde LSTM A0'da 0,768'den D2'de 0,857'ye çıktı (Tablo 6). Sıralamadaki değişim eğitim düzenindeki değişikliklerle uyumlu.
+
+@@ R0701 | Bölüm 5.5 > numara
+5.5
+
+@@ R0702 | Bölüm 5.5 > başlık
+Literatürle karşılaştırma
+
+@@ R0703 | 5.5 Literatürle karşılaştırma > Paragraf
+Sonuçlarımı literatürdeki çalışmalarla kıyasladım (Tablo 10). Çalışmaların çoğu farklı veri seti, farklı sınıf sayısı ve farklı bölme yöntemi kullandığı için sayılar doğrudan karşılaştırılamaz. Bu yüzden tabloda bu farkları da gösterdim.
+
+@@ R0704 | 5.5 Literatürle karşılaştırma > Tablo 10 > sütun 1
+Çalışma
+
+@@ R0705 | 5.5 Literatürle karşılaştırma > Tablo 10 > sütun 2
+Veri seti
+
+@@ R0706 | 5.5 Literatürle karşılaştırma > Tablo 10 > sütun 3
 Model ve değerlendirme
 
-@@ R0627 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 4
+@@ R0707 | 5.5 Literatürle karşılaştırma > Tablo 10 > sütun 4
 Sonuç
 
-@@ R0628 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 1
+@@ R0708 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 1
 Anguita vd. [1]
 
-@@ R0629 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 2
+@@ R0709 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 2
 UCI HAR, 30 kişi, 6 aktivite
 
-@@ R0630 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 3
+@@ R0710 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 3
 SVM, 561 feature, rastgele %70 / %30 bölme
 
-@@ R0631 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 4
+@@ R0711 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 4
 Accuracy %96
 
-@@ R0632 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 1
+@@ R0712 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 1
 Kwapisz vd. [2]
 
-@@ R0633 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 2
+@@ R0713 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 2
 WISDM, 29 kişi, 6 aktivite, telefon accelerometer
 
-@@ R0634 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 3
+@@ R0714 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 3
 MLP, 10 katlı CV
 
-@@ R0635 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 4
+@@ R0715 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 4
 Accuracy %91,7
 
-@@ R0636 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 1
+@@ R0716 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 1
 Xia vd. [3]
 
-@@ R0637 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 2
+@@ R0717 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 2
 UCI-HAR ve WISDM
 
-@@ R0638 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 3
+@@ R0718 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 3
 LSTM-CNN
 
-@@ R0639 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 4
+@@ R0719 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 4
 %95,78 ve %95,85 (makale özeti)
 
-@@ R0640 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 1
+@@ R0720 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 1
 Hammerla vd. [4]
 
-@@ R0641 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 2
+@@ R0721 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 2
 Opportunity, PAMAP2, Daphnet (vücuda takılı sensörler)
 
-@@ R0642 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 3
+@@ R0722 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 3
 DNN, CNN, LSTM varyantları
 
-@@ R0643 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 4
+@@ R0723 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 4
 En iyi macro F1: 0,745 (b-LSTM), 0,937 (CNN), 0,760 (LSTM)
 
-@@ R0644 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 1
+@@ R0724 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 1
 Bu çalışma
 
-@@ R0645 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 2
+@@ R0725 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 2
 UCI HAPT, 30 kişi, 12 sınıf (6 transition)
 
-@@ R0646 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 3
+@@ R0726 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 3
 Kişi bazlı ayrım, 21 eğitim / 9 test kişisi
 
-@@ R0647 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 4
+@@ R0727 | 5.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 4
 Macro F1: LSTM 0,928, 1D CNN 0,921, GRU 0,921, MLP 0,864
 
-@@ R0648 | 7.5 Literatürle karşılaştırma > Tablo 10 > altyazı
+@@ R0728 | 5.5 Literatürle karşılaştırma > Tablo 10 > altyazı
 Tablo 10: Literatürdeki sonuçlar ve bu çalışma. Veri seti, sınıf sayısı ve bölme yöntemi farklı olduğu için sayılar doğrudan karşılaştırılamaz.
 
-@@ R0649 | 7.5 Literatürle karşılaştırma > Paragraf
+@@ R0729 | 5.5 Literatürle karşılaştırma > Paragraf
 Aynı veri ailesinde Anguita vd. [1] 6 temel aktiviteyle ve rastgele %70 / %30 bölmeyle SVM'den %96 accuracy aldı. Benim ham sinyal modellerim 12 sınıfla ve kişi bazlı ayrımla 0,972-0,976 accuracy'ye ulaştı, MLP 0,941'de kaldı (Tablo 7). Bu sayıları birbirinin üstünde göstermiyorum. Benim ayrımım daha zor, çünkü test kişileri eğitimde yok ve transition sınıfları var. Rastgele bölmede ise aynı kişinin komşu window'ları hem eğitime hem teste düşebiliyor [6]. Aynı sebeple MLP'min SVM'in %96'sının gerisinde kalmasını bir kayıp olarak yorumlamıyorum.
 
-@@ R0650 | 7.5 Literatürle karşılaştırma > Paragraf
+@@ R0730 | 5.5 Literatürle karşılaştırma > Paragraf
 Xia vd. [3] UCI-HAR'da LSTM-CNN ile %95,78, WISDM'de %95,85 bildirdi. Bu iki değer makalenin özetinden alındı ve metrik orada bazen accuracy, bazen F1 diye geçiyor. Kwapisz vd. [2] telefon accelerometer'ıyla 6 aktivitede MLP ile %91,7 accuracy aldı. Bu çalışmalarda transition sınıfı yok, ben ise transition sınıflarında ham sinyal modellerinin ortalama F1'ini 0,858-0,874, MLP'nin 0,776 buldum (Tablo 9).
 
-@@ R0651 | 7.5 Literatürle karşılaştırma > Paragraf
+@@ R0731 | 5.5 Literatürle karşılaştırma > Paragraf
 Hammerla vd. [4] vücuda takılı sensör veri setlerinde en iyi modelin veri setine göre değiştiğini gördü: Opportunity'de çift yönlü LSTM, PAMAP2'de CNN. Benim sonuçlarımda da tek bir model öne çıkmadı. LSTM, CNN ve GRU'nun güven aralıkları örtüşüyor ve aralarında sıralama yapamıyorum (Tablo 7). Bu, tek bir mimarinin her yerde en iyi olmadığı bulgusuyla uyumlu.
 
-@@ R0652 | 7.5 Literatürle karşılaştırma > Paragraf
+@@ R0732 | 5.5 Literatürle karşılaştırma > Paragraf
 Ordóñez ve Roggen [5] elle feature kullanmadan ham sinyalle çalışan convolutional ve LSTM katmanlı bir model kurdu ve Opportunity'de recurrent olmayan bir baseline'dan ortalama %4 daha iyi buldu. Benim bulgum yön olarak benzer: ham sinyal modelleri testte hazır feature'lı MLP'den yüksek çıktı. Yalnız bu üstünlük eğitim düzenine bağlı. Augmentasyon yokken MLP'nin avantajı büyük ölçüde hazır feature'lardan geliyordu (Bölüm 7.2).
 
-@@ R0653 | 7.5 Literatürle karşılaştırma > Paragraf
-Dehghani vd. [6] kişi bazlı değerlendirmede window overlap'in etkisinin küçük olduğunu gösterdi. Benim CV'mde yoğun window tek başına CNN'de 0,833'ten 0,823'e indi, augmentasyonla birlikte kattığı 0,006 ise gürültü bandında kaldı (Bölüm 5.12). Bu da kişi bazlı değerlendirmede overlap'in belirgin bir kazanç getirmediği bulgusuyla uyumlu.
+@@ R0733 | 5.5 Literatürle karşılaştırma > Paragraf
+Dehghani vd. [6] kişi bazlı değerlendirmede window overlap'in etkisinin küçük olduğunu gösterdi. Benim CV'mde yoğun window tek başına CNN'de 0,833'ten 0,823'e indi, augmentasyonla birlikte kattığı 0,006 ise gürültü bandında kaldı (Bölüm 3.9.12). Bu da kişi bazlı değerlendirmede overlap'in belirgin bir kazanç getirmediği bulgusuyla uyumlu.
 
-@@ R0654 | 7.5 Literatürle karşılaştırma > Paragraf
+@@ R0734 | 5.5 Literatürle karşılaştırma > Paragraf
 Bu karşılaştırmalar kaba. Hiçbir çalışmanın protokolünü birebir tekrarlamadım. HAPT veri setini tanıtan Reyes-Ortiz vd. [7] makalesinin tam metnine ulaşamadığım için onların yöntemi ve sonuçlarıyla karşılaştırma yapmadım.
 
-@@ R0655 | Bölüm 8 > numara
-8
+@@ R0735 | Bölüm 6 > numara
+6
 
-@@ R0656 | Bölüm 8 > başlık
-Android Canlı Demo
+@@ R0736 | Bölüm 6 > başlık
+Sonuç
 
-@@ R0657 | 8 Android Canlı Demo > Paragraf
-Final modellerden GRU'yu bir Android uygulamasına koydum ve sunumda telefondan canlı göstereceğim. Bu bölümde sayısal bir sonuç yok, demo sadece gösterim amaçlı.
+@@ R0737 | Bölüm 6.1 > numara
+6.1
 
-@@ R0658 | 8 Android Canlı Demo > Paragraf
-Uygulama Kotlin ile yazıldı, GRU çıkarımını dışarıdan kütüphane kullanmadan kendisi yapıyor. Telefonun accelerometer ve gyroscope sinyallerini her 1,28 saniyede bir 2,56 saniyelik window olarak modele veriyor ve 12 sınıf için tahmin gösteriyor. Telefon belde dik durmalı. Uygulamada kısa bir kalibrasyon adımı var: ayakta, otururken ve yatarken birkaç saniye kayıt alınıyor ve telefonun duruşuna göre ayar yapılıyor.
-
-@@ R0659 | 8 Android Canlı Demo > Paragraf
-Telefondan alınan verilerle sayısal bir ölçüm yapmadım, o yüzden demo için bir doğruluk iddiam yok. Telefon, takılma biçimi ve kişi farklı olduğu için sonuçların test kümesindekinden düşük çıkması beklenebilir.
-
-@@ R0660 | Bölüm 9 > numara
-9
-
-@@ R0661 | Bölüm 9 > başlık
-Sonuçlar ve Değerlendirme
-
-@@ R0662 | Bölüm 9.1 > numara
-9.1
-
-@@ R0663 | Bölüm 9.1 > başlık
+@@ R0738 | Bölüm 6.1 > başlık
 Yazılabilir iddialar
 
-@@ R0664 | 9.1 Yazılabilir iddialar > BulletList > madde 1
+@@ R0739 | 6.1 Yazılabilir iddialar > BulletList > madde 1
 UCI #341 veri setinde, kişi bazlı CV ile seçilip dondurulan düzende 1D CNN ve LSTM test macro F1'de 561 feature'lı MLP'den yüksek sonuç verdi. Ensemble değerleri 0,921 ve 0,928, MLP 0,864. Kişi bazlı farkın GA'sı sıfırı dışlıyor ve CV aynı yönde (Tablo 7 ve 8).
 
-@@ R0665 | 9.1 Yazılabilir iddialar > BulletList > madde 2
+@@ R0740 | 6.1 Yazılabilir iddialar > BulletList > madde 2
 GRU testte MLP'den yüksek, CV'de ayırt edilemez (Tablo 8).
 
-@@ R0666 | 9.1 Yazılabilir iddialar > BulletList > madde 3
+@@ R0741 | 6.1 Yazılabilir iddialar > BulletList > madde 3
 Augmentasyonsuz düzende MLP'nin avantajı büyük ölçüde hazır feature'lardan geliyordu. Augmentasyon ve yoğun window ile ham girdili aynı MLP bu farkı CV'de 0,005'e indirdi, testte de ayırt edilemez hâle getirdi (Tablo 6 ve 8).
 
-@@ R0667 | 9.1 Yazılabilir iddialar > BulletList > madde 4
+@@ R0742 | 6.1 Yazılabilir iddialar > BulletList > madde 4
 1D CNN'de en büyük CV kazancı augmentasyondan geldi, +0,016 (Tablo 6). İlk baseline bütün modeller için eksik ayarlıydı, MLP bile 0,824'ten 0,845'e çıktı (Tablo 6).
 
-@@ R0668 | Bölüm 9.2 > numara
-9.2
+@@ R0743 | Bölüm 6.2 > numara
+6.2
 
-@@ R0669 | Bölüm 9.2 > başlık
+@@ R0744 | Bölüm 6.2 > başlık
 Yazılamaz iddialar
 
-@@ R0670 | 9.2 Yazılamaz iddialar > BulletList > madde 1
+@@ R0745 | 6.2 Yazılamaz iddialar > BulletList > madde 1
 Ham sinyal modellerinin genel olarak feature tabanlı modellerden üstün olduğunu söyleyemem. Sonuç tek veri setine, tek bir MLP'ye ve sınırlı bir aramaya dayanıyor.
 
-@@ R0671 | 9.2 Yazılamaz iddialar > BulletList > madde 2
+@@ R0746 | 6.2 Yazılamaz iddialar > BulletList > madde 2
 GRU'nun MLP'den üstün olduğunu söyleyemem, eşik karşılanmadı. LSTM, CNN ve GRU arasında bir sıralama da yapamam, GA'lar örtüşüyor (Tablo 7).
 
-@@ R0672 | 9.2 Yazılamaz iddialar > BulletList > madde 3
-Gerçek telefon verisinde ya da canlı kullanımda performans hakkında bir şey söyleyemem, bu test yapılmadı (Bölüm 8).
+@@ R0747 | 6.2 Yazılamaz iddialar > BulletList > madde 3
+Gerçek telefon verisinde ya da canlı kullanımda performans hakkında bir şey söyleyemem, bu test yapılmadı (Bölüm Ek A).
 
-@@ R0673 | Bölüm 9.3 > numara
-9.3
+@@ R0748 | Bölüm 6.3 > numara
+6.3
 
-@@ R0674 | Bölüm 9.3 > başlık
+@@ R0749 | Bölüm 6.3 > başlık
 Sınırlılıklar
 
-@@ R0675 | 9.3 Sınırlılıklar > BulletList > madde 1
+@@ R0750 | 6.3 Sınırlılıklar > BulletList > madde 1
 Test kümesi 9 kişi. Kişi bazlı bootstrap GA'ları geniş, az sayıda kişiden yeniden örneklendiği için biraz iyimser de olabilir (Tablo 7).
 
-@@ R0676 | 9.3 Sınırlılıklar > BulletList > madde 2
+@@ R0751 | 6.3 Sınırlılıklar > BulletList > madde 2
 MLP ile ham modellerin test kümeleri birebir aynı değil, 3.162 ve 3.124 örnek (Tablo 1). Bootstrap aynı kişileri çekiyor ama aynı window'ları değil.
 
-@@ R0677 | 9.3 Sınırlılıklar > BulletList > madde 3
+@@ R0752 | 6.3 Sınırlılıklar > BulletList > madde 3
 Test değerleri CV'den yüksek, MLP'de +0,015, ham modellerde yaklaşık +0,04 (Tablo 7). Bunun sebebi finalde 21 kişiyle eğitim olabilir, ham modellerin ek kişiden daha çok yararlanması olabilir, test kişilerinin daha kolay olması da olabilir. Bu deneylerle bunları ayıramadım.
 
-@@ R0678 | 9.3 Sınırlılıklar > BulletList > madde 4
+@@ R0753 | 6.3 Sınırlılıklar > BulletList > madde 4
 Hiperparametre araması sınırlıydı. Her seçenek 3 seed'le ve tek tek denendi, tam ızgara aranmadı (Tablo 6).
 
-@@ R0679 | 9.3 Sınırlılıklar > BulletList > madde 5
-İlk baseline'ın sorunlarını test sonuçlarına bakarak teşhis ettim (Bölüm 5.5). Sonraki kararları sadece CV ile verdim ama araştırmanın yönü bu ilk bakıştan etkilenmiş olabilir.
+@@ R0754 | 6.3 Sınırlılıklar > BulletList > madde 5
+İlk baseline'ın sorunlarını test sonuçlarına bakarak teşhis ettim (Bölüm 3.9.5). Sonraki kararları sadece CV ile verdim ama araştırmanın yönü bu ilk bakıştan etkilenmiş olabilir.
 
-@@ R0680 | 9.3 Sınırlılıklar > BulletList > madde 6
-Resmi 561 feature'ın [-1, 1] normalizasyonunun test kişilerini içerip içermediğini doğrulayamadım (Bölüm 2.6).
+@@ R0755 | 6.3 Sınırlılıklar > BulletList > madde 6
+Resmi 561 feature'ın [-1, 1] normalizasyonunun test kişilerini içerip içermediğini doğrulayamadım (Bölüm 3.6).
 
-@@ R0681 | Numarasız bölüm > başlık
+@@ R0756 | Numarasız bölüm > başlık
 Kaynakça
 
-@@ R0682 | Kaynakça > kaynak 1
+@@ R0757 | Kaynakça > kaynak 1
 [1] D. Anguita, A. Ghio, L. Oneto, X. Parra, and J. L. Reyes-Ortiz, "A public domain dataset for human activity recognition using smartphones," in Proc. ESANN, Bruges, Belgium, Apr. 2013, pp. 437-442.
 
-@@ R0683 | Kaynakça > kaynak 2
+@@ R0758 | Kaynakça > kaynak 2
 [2] J. R. Kwapisz, G. M. Weiss, and S. A. Moore, "Activity recognition using cell phone accelerometers," ACM SIGKDD Explorations Newsletter, vol. 12, no. 2, pp. 74-82, 2011.
 
-@@ R0684 | Kaynakça > kaynak 3
+@@ R0759 | Kaynakça > kaynak 3
 [3] K. Xia, J. Huang, and H. Wang, "LSTM-CNN architecture for human activity recognition," IEEE Access, vol. 8, pp. 56855-56866, 2020.
 
-@@ R0685 | Kaynakça > kaynak 4
+@@ R0760 | Kaynakça > kaynak 4
 [4] N. Y. Hammerla, S. Halloran, and T. Plötz, "Deep, convolutional, and recurrent models for human activity recognition using wearables," in Proc. IJCAI, 2016, pp. 1533-1540.
 
-@@ R0686 | Kaynakça > kaynak 5
+@@ R0761 | Kaynakça > kaynak 5
 [5] F. J. Ordóñez and D. Roggen, "Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition," Sensors, vol. 16, no. 1, p. 115, 2016.
 
-@@ R0687 | Kaynakça > kaynak 6
+@@ R0762 | Kaynakça > kaynak 6
 [6] A. Dehghani, O. Sarbishei, T. Glatard, and E. Shihab, "A quantitative comparison of overlapping and non-overlapping sliding windows for human activity recognition using inertial sensors," Sensors, vol. 19, no. 22, p. 5026, 2019.
 
-@@ R0688 | Kaynakça > kaynak 7
+@@ R0763 | Kaynakça > kaynak 7
 [7] J.-L. Reyes-Ortiz, L. Oneto, A. Samà, X. Parra, and D. Anguita, "Transition-aware human activity recognition using smartphones," Neurocomputing, vol. 171, pp. 754-767, 2016.
+
+@@ R0764 | Kaynakça > kaynak 8
+[8] O. Banos, J.-M. Galvez, M. Damas, H. Pomares, and I. Rojas, "Window size impact in human activity recognition," Sensors, vol. 14, no. 4, pp. 6474-6499, 2014.
+
+@@ R0765 | Numarasız bölüm > başlık
+Ekler
+
+@@ R0766 | Bölüm Ek A > numara
+Ek A
+
+@@ R0767 | Bölüm Ek A > başlık
+Android Canlı Demo
+
+@@ R0768 | Ek A Android Canlı Demo > Paragraf
+Final modellerden GRU'yu bir Android uygulamasına koydum ve sunumda telefondan canlı göstereceğim. Bu bölümde sayısal bir sonuç yok, demo sadece gösterim amaçlı.
+
+@@ R0769 | Ek A Android Canlı Demo > Paragraf
+Uygulama Kotlin ile yazıldı, GRU çıkarımını dışarıdan kütüphane kullanmadan kendisi yapıyor. Telefonun accelerometer ve gyroscope sinyallerini her 1,28 saniyede bir 2,56 saniyelik window olarak modele veriyor ve 12 sınıf için tahmin gösteriyor. Telefon belde dik durmalı. Uygulamada kısa bir kalibrasyon adımı var: ayakta, otururken ve yatarken birkaç saniye kayıt alınıyor ve telefonun duruşuna göre ayar yapılıyor.
+
+@@ R0770 | Ek A Android Canlı Demo > Paragraf
+Telefondan alınan verilerle sayısal bir ölçüm yapmadım, o yüzden demo için bir doğruluk iddiam yok. Telefon, takılma biçimi ve kişi farklı olduğu için sonuçların test kümesindekinden düşük çıkması beklenebilir.

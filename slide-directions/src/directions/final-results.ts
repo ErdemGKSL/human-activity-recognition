@@ -3,7 +3,7 @@ import { defineDirections } from "../types";
 /**
  * Anlatıcı rehberi: 3. Sunum: Final Results (hedef ~25 dk, demo dahil).
  * Her sayı `report/src/documents/final-results.tsx` ile aynıdır; tablo numaraları
- * o rapora işaret eder. Telefonda ölçülmüş bir sonuç yoktur (rapor Bölüm 8):
+ * o rapora işaret eder. Telefonda ölçülmüş bir sonuç yoktur (rapor Ek A):
  * demo nitel bir gösterimdir, sonuç gibi anlatılmaz.
  */
 export const finalResults = defineDirections({
@@ -141,7 +141,7 @@ export const finalResults = defineDirections({
     {
       question: "İlk baseline'da test kümesine baktınız. Bu final sonuçlarını geçersiz kılmaz mı?",
       answer:
-        "Baktık ve raporda açıkça yazdık (Bölüm 5.5). İlk baseline'ın sorunlarını test kümesinin confusion matrix'ine ve sınıf bazlı F1 değerlerine bakarak teşhis ettik. Bunu fark ettikten sonra kuralı değiştirdik: sonraki her karar yalnızca 21 eğitim kişisi üzerinde CV ile verildi, final düzen ve analiz planı test koşusundan önce commit edildi ve test bir kez koşuldu. Sayısal kararlar test sonucuna dayanmadı. Yine de araştırma yönü, örneğin ham modelleri iyileştirmeye odaklanmak, o ilk bakıştan etkilenmiş olabilir; bunu sınırlılıklarda belirttik.",
+        "Baktık ve raporda açıkça yazdık (Bölüm 3.9.5). İlk baseline'ın sorunlarını test kümesinin confusion matrix'ine ve sınıf bazlı F1 değerlerine bakarak teşhis ettik. Bunu fark ettikten sonra kuralı değiştirdik: sonraki her karar yalnızca 21 eğitim kişisi üzerinde CV ile verildi, final düzen ve analiz planı test koşusundan önce commit edildi ve test bir kez koşuldu. Sayısal kararlar test sonucuna dayanmadı. Yine de araştırma yönü, örneğin ham modelleri iyileştirmeye odaklanmak, o ilk bakıştan etkilenmiş olabilir; bunu sınırlılıklarda belirttik.",
     },
     {
       question: "Neden validation set yerine CV kullandınız?",
@@ -280,7 +280,7 @@ export const finalResults = defineDirections({
         {
           label: "1.423 ve 23",
           meaning:
-            "Eğitim kümesinde en büyük ve en küçük sınıfın örnek sayısı (rapor Bölüm 3, Şekil 1).",
+            "Eğitim kümesinde en büyük ve en küçük sınıfın örnek sayısı (rapor Bölüm 3.7, Şekil 1).",
         },
         { label: "~62×", meaning: "1.423 / 23; rapordaki “yaklaşık 62 katı”." },
         {

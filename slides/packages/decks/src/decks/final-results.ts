@@ -6,7 +6,7 @@ import { defineDeck } from "@pptx/core";
  * anlatım, iddia eşikleri ve olası sorular
  * `slide-directions/src/directions/final-results.ts` içindedir.
  * Her sayı `report/src/documents/final-results.tsx` (Tablo 1–9) ile aynıdır.
- * Telefonda doğruluk ölçülmedi (rapor Bölüm 8): demo slaytı ölçülmüş sonuç
+ * Telefonda doğruluk ölçülmedi (rapor Ek A): demo slaytı ölçülmüş sonuç
  * iddia etmez.
  */
 export const finalResults = defineDeck({

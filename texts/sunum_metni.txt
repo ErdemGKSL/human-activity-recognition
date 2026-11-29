@@ -1,6 +1,6 @@
 # Final Results sunumu metni
 # kaynak: slides/packages/decks/src/decks/final-results.ts
-# sha256: 42f34999b2d374fad49bf65723b20b7948215c346620b3eabe27740c40eed549
+# sha256: b1b0a2438cdda9503ec20ca4fa305048b0f30548c306c873e24ae05f4a24f591
 # yuva sayısı: 298
 #
 # Kullanım notu:
