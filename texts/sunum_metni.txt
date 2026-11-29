@@ -1,6 +1,6 @@
 # Final Results sunumu metni
 # kaynak: slides/packages/decks/src/decks/final-results.ts
-# sha256: ee2cfb2a13f2b96b54f80e6bdf1a2a15482a8d5a954496552bbcf8f729bc7078
+# sha256: 635f003e7a7bf6909ec401883771330b55e72f79d92bd31e452bbafd440b6b6b
 # yuva sayısı: 273
 #
 # Kullanım notu:
@@ -251,7 +251,7 @@ BiGRU, mean/max
 Yöntem Düzeltmesi
 
 @@ S0080 | Slayt 7 (method) > lead
-İlk başta baseline'ın test sonuçlarına bakıldı; sonraki kararlar yalnızca CV'yle yapılacaktır.
+İlk başta baseline'ın test sonuçlarına bakıldı; sonraki kararlar yalnızca CV'yle verildi.
 
 @@ S0081 | Slayt 7 (method) > adım 1 > label
 Baseline

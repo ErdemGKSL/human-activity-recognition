@@ -453,7 +453,7 @@ export const finalResults: ReportDefinition = {
           <Step
             done="Dondurulmuş beş yapılandırmayı 21 eğitim kişisiyle 10 seed için eğittim ve test kümesinde bir kez ölçtüm."
             result="Ensemble macro F1 sonuçları LSTM 0,928, 1D CNN 0,921, GRU 0,921, MLP 0,864 ve MLP-raw 0,862 (Tablo 7). MLP'ye göre farklar Tablo 8'de, sınıf bazlı sonuçlar Tablo 9'da."
-            decision="Bu sonuçlar ve dondurulmuş düzen artık değişmiyor. Bundan sonra yapılacak her deneyi ayrıca 'keşif amaçlı' diye raporlayacağım."
+            decision="Bu sonuçlar ve dondurulmuş düzen artık değişmiyor. Final sonuçlardan sonra modellerde ya da eğitim düzeninde değişiklik yapmadım."
           />
         </SubSection>
       </Section>
@@ -829,24 +829,22 @@ export const finalResults: ReportDefinition = {
         </SubSection>
       </Section>
 
-      <Section number="8" title="Gerçek Telefon Sensör Verileriyle Ek Testler">
+      <Section number="8" title="Android Canlı Demo">
         <Paragraph>
-          Bu test yapılmadı. Bu bölüm planlanan çalışmayı ve bir sınırlılığı anlatıyor. Raporda
-          gerçek telefon verisiyle alınmış bir sonuç yok, canlı demo da yapılmadı.
+          Final modellerden GRU'yu bir Android uygulamasına koydum ve sunumda telefondan canlı
+          göstereceğim. Bu bölümde sayısal bir sonuç yok, demo sadece gösterim amaçlı.
         </Paragraph>
         <Paragraph>
-          Plan şu. Hazır bir sensör kayıt uygulamasıyla telefon beldeyken accelerometer ve gyroscope
-          50 Hz'de kaydedilecek. Etiketler önceden belirlenmiş bir aktivite sırasına ve
-          zamanlamasına göre verilecek. Kayıt eğitim verisine uydurulacak, birimler veri
-          setindekiyle aynı hâle getirilecek ve telefonun eksenleri veri setinin eksen yönleriyle
-          eşleştirilecek. Sonra aynı window kuralı, gravity/body ayrımı ve eğitim kümesi
-          istatistikleriyle standardizasyon uygulanacak.
+          Uygulama Kotlin ile yazıldı, GRU çıkarımını dışarıdan kütüphane kullanmadan kendisi
+          yapıyor. Telefonun accelerometer ve gyroscope sinyallerini her 1,28 saniyede bir 2,56
+          saniyelik window olarak modele veriyor ve 12 sınıf için tahmin gösteriyor. Telefon belde
+          dik durmalı. Uygulamada kısa bir kalibrasyon adımı var: ayakta, otururken ve yatarken
+          birkaç saniye kayıt alınıyor ve telefonun duruşuna göre ayar yapılıyor.
         </Paragraph>
         <Paragraph>
-          Değerlendirme çevrimdışı ve sadece ham sinyal modelleri olan 1D CNN, LSTM ve GRU ile
-          yapılacak. MLP plana dahil değil, çünkü resmi 561 feature hattını yeniden kurmak
-          gerekiyor. Telefon, takılma biçimi ve kişi farklı olacağı için performansın test
-          kümesindekinden düşük olması beklenebilir. Ne kadar düşeceğini ölçmeden bilemem.
+          Telefondan alınan verilerle sayısal bir ölçüm yapmadım, o yüzden demo için bir doğruluk
+          iddiam yok. Telefon, takılma biçimi ve kişi farklı olduğu için sonuçların test
+          kümesindekinden düşük çıkması beklenebilir.
         </Paragraph>
       </Section>
 

@@ -99,7 +99,7 @@ export const finalResults = defineDeck({
       id: "method",
       layout: "flow",
       title: "Yöntem Düzeltmesi",
-      lead: "İlk başta baseline'ın test sonuçlarına bakıldı; sonraki kararlar yalnızca CV'yle yapılacaktır.",
+      lead: "İlk başta baseline'ın test sonuçlarına bakıldı; sonraki kararlar yalnızca CV'yle verildi.",
       steps: [
         { label: "Baseline", items: ["Test'e bakıldı"], tone: "accent" },
         { label: "5-fold CV", items: ["21 eğitim kişisi", "3 seed"] },
