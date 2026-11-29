@@ -530,6 +530,31 @@ export const finalResults = defineDirections({
       ],
       transition: "Şimdi modeli telefonda görelim.",
     },
+    literature: {
+      time: "2 dk",
+      goal: "Sonuçlar literatürdeki çalışmalarla aynı yönde, ama protokoller farklı olduğu için sayılar yan yana konmaz.",
+      script: [
+        "Literatürdeki çalışmalarla kıyasladım, ama sayılar doğrudan karşılaştırılamaz. Anguita ve arkadaşları 6 aktiviteyle ve rastgele %70 / %30 bölmeyle SVM'den %96 accuracy almış. Benim ham modellerim 12 sınıfla ve kişi bazlı ayrımla 0,972-0,976 accuracy aldı. Benim ayrımım daha zor, çünkü test kişileri eğitimde yok ve transition sınıfları var.",
+        "Xia ve arkadaşları UCI-HAR'da LSTM-CNN ile %95,78 bildirmiş, Kwapisz ve arkadaşları telefon accelerometer'ıyla 6 aktivitede MLP ile %91,7. Bu çalışmalarda transition sınıfı yok.",
+        "Hammerla ve arkadaşları vücuda takılı sensör veri setlerinde en iyi modelin veri setine göre değiştiğini bulmuş. Benim sonuçlarımda da LSTM, CNN ve GRU arasında sıralama yapamıyorum, güven aralıkları örtüşüyor.",
+        "HAPT makalesinin tam metnine ulaşamadığım için onların yöntemiyle karşılaştırma yapmadım.",
+      ],
+      data: [
+        {
+          label: "Accuracy %96",
+          meaning: "Anguita vd., 6 aktivite, rastgele bölme, SVM ile. Aynı protokol değil.",
+        },
+        {
+          label: "Macro F1 0,864-0,928",
+          meaning: "Bu çalışma, 12 sınıf, kişi bazlı ayrım, ensemble (Tablo 7).",
+        },
+      ],
+      tips: [
+        "Sayıları yan yana koyup “biz daha iyiyiz” demeyin. Protokoller farklı.",
+        "Xia'nın değerleri makale özetinden alındı, metrik bazen accuracy bazen F1 geçiyor.",
+      ],
+      transition: "Şimdi telefonda canlı demoya geçelim.",
+    },
     demo: {
       time: "3 dk (demo çalışmazsa 1 dk)",
       goal: "Uygulama çalışıyor ve canlı tahmin yapıyor; bu bir ölçüm değil, nitel bir gösterim.",

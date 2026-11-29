@@ -46,6 +46,23 @@ function aspect(src: FigureKey, fallback: number): number {
 const sm = (text: ReactNode) => <span style={{ fontSize: 9.5 }}>{text}</span>;
 const smRow = (row: ReactNode[]) => row.map(sm);
 
+/** IEEE-style reference list: "[n]" label in its own column, text hanging beside it. */
+function References({ items }: { items: string[] }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      {items.map((item) => {
+        const [, label = "", text = item] = /^(\[\d+\])\s*(.*)$/s.exec(item) ?? [];
+        return (
+          <div key={label} style={{ display: "flex", flexDirection: "row", gap: 8 }}>
+            <div style={{ display: "flex", width: 24, flexShrink: 0 }}>{label}</div>
+            <div style={{ display: "flex", flex: 1 }}>{text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** One step of the experiment log: what was done, what came out, what was decided. */
 function Step({
   done,
@@ -827,6 +844,92 @@ export const finalResults: ReportDefinition = {
             değişikliklerle uyumlu.
           </Paragraph>
         </SubSection>
+        <SubSection number="7.5" title="Literatürle karşılaştırma">
+          <Paragraph>
+            Sonuçlarımı literatürdeki çalışmalarla kıyasladım (Tablo 10). Çalışmaların çoğu farklı
+            veri seti, farklı sınıf sayısı ve farklı bölme yöntemi kullandığı için sayılar doğrudan
+            karşılaştırılamaz. Bu yüzden tabloda bu farkları da gösterdim.
+          </Paragraph>
+          <Table
+            columns={["Çalışma", "Veri seti", "Model ve değerlendirme", "Sonuç"]}
+            widths={[1.4, 2.2, 2.2, 2]}
+            rows={[
+              smRow([
+                "Anguita vd. [1]",
+                "UCI HAR, 30 kişi, 6 aktivite",
+                "SVM, 561 feature, rastgele %70 / %30 bölme",
+                "Accuracy %96",
+              ]),
+              smRow([
+                "Kwapisz vd. [2]",
+                "WISDM, 29 kişi, 6 aktivite, telefon accelerometer",
+                "MLP, 10 katlı CV",
+                "Accuracy %91,7",
+              ]),
+              smRow([
+                "Xia vd. [3]",
+                "UCI-HAR ve WISDM",
+                "LSTM-CNN",
+                "%95,78 ve %95,85 (makale özeti)",
+              ]),
+              smRow([
+                "Hammerla vd. [4]",
+                "Opportunity, PAMAP2, Daphnet (vücuda takılı sensörler)",
+                "DNN, CNN, LSTM varyantları",
+                "En iyi macro F1: 0,745 (b-LSTM), 0,937 (CNN), 0,760 (LSTM)",
+              ]),
+              smRow([
+                "Bu çalışma",
+                "UCI HAPT, 30 kişi, 12 sınıf (6 transition)",
+                "Kişi bazlı ayrım, 21 eğitim / 9 test kişisi",
+                "Macro F1: LSTM 0,928, 1D CNN 0,921, GRU 0,921, MLP 0,864",
+              ]),
+            ]}
+            caption="Tablo 10: Literatürdeki sonuçlar ve bu çalışma. Veri seti, sınıf sayısı ve bölme yöntemi farklı olduğu için sayılar doğrudan karşılaştırılamaz."
+          />
+          <Paragraph>
+            Aynı veri ailesinde Anguita vd. [1] 6 temel aktiviteyle ve rastgele %70 / %30 bölmeyle
+            SVM'den %96 accuracy aldı. Benim ham sinyal modellerim 12 sınıfla ve kişi bazlı ayrımla
+            0,972-0,976 accuracy'ye ulaştı, MLP 0,941'de kaldı (Tablo 7). Bu sayıları birbirinin
+            üstünde göstermiyorum. Benim ayrımım daha zor, çünkü test kişileri eğitimde yok ve
+            transition sınıfları var. Rastgele bölmede ise aynı kişinin komşu window'ları hem
+            eğitime hem teste düşebiliyor [6]. Aynı sebeple MLP'min SVM'in %96'sının gerisinde
+            kalmasını bir kayıp olarak yorumlamıyorum.
+          </Paragraph>
+          <Paragraph>
+            Xia vd. [3] UCI-HAR'da LSTM-CNN ile %95,78, WISDM'de %95,85 bildirdi. Bu iki değer
+            makalenin özetinden alındı ve metrik orada bazen accuracy, bazen F1 diye geçiyor.
+            Kwapisz vd. [2] telefon accelerometer'ıyla 6 aktivitede MLP ile %91,7 accuracy aldı. Bu
+            çalışmalarda transition sınıfı yok, ben ise transition sınıflarında ham sinyal
+            modellerinin ortalama F1'ini 0,858-0,874, MLP'nin 0,776 buldum (Tablo 9).
+          </Paragraph>
+          <Paragraph>
+            Hammerla vd. [4] vücuda takılı sensör veri setlerinde en iyi modelin veri setine göre
+            değiştiğini gördü: Opportunity'de çift yönlü LSTM, PAMAP2'de CNN. Benim sonuçlarımda da
+            tek bir model öne çıkmadı. LSTM, CNN ve GRU'nun güven aralıkları örtüşüyor ve aralarında
+            sıralama yapamıyorum (Tablo 7). Bu, tek bir mimarinin her yerde en iyi olmadığı
+            bulgusuyla uyumlu.
+          </Paragraph>
+          <Paragraph>
+            Ordóñez ve Roggen [5] elle feature kullanmadan ham sinyalle çalışan convolutional ve
+            LSTM katmanlı bir model kurdu ve Opportunity'de recurrent olmayan bir baseline'dan
+            ortalama %4 daha iyi buldu. Benim bulgum yön olarak benzer: ham sinyal modelleri testte
+            hazır feature'lı MLP'den yüksek çıktı. Yalnız bu üstünlük eğitim düzenine bağlı.
+            Augmentasyon yokken MLP'nin avantajı büyük ölçüde hazır feature'lardan geliyordu (Bölüm
+            7.2).
+          </Paragraph>
+          <Paragraph>
+            Dehghani vd. [6] kişi bazlı değerlendirmede window overlap'in etkisinin küçük olduğunu
+            gösterdi. Benim CV'mde yoğun window tek başına CNN'de 0,833'ten 0,823'e indi,
+            augmentasyonla birlikte kattığı 0,006 ise gürültü bandında kaldı (Bölüm 5.12). Bu da
+            kişi bazlı değerlendirmede overlap'in belirgin bir kazanç getirmediği bulgusuyla uyumlu.
+          </Paragraph>
+          <Paragraph>
+            Bu karşılaştırmalar kaba. Hiçbir çalışmanın protokolünü birebir tekrarlamadım. HAPT veri
+            setini tanıtan Reyes-Ortiz vd. [7] makalesinin tam metnine ulaşamadığım için onların
+            yöntemi ve sonuçlarıyla karşılaştırma yapmadım.
+          </Paragraph>
+        </SubSection>
       </Section>
 
       <Section number="8" title="Android Canlı Demo">
@@ -848,7 +951,7 @@ export const finalResults: ReportDefinition = {
         </Paragraph>
       </Section>
 
-      <Section number="9" title="Sonuçlar ve Değerlendirme">
+      <Section number="9" title="Sonuçlar ve Değerlendirme" newPage>
         <SubSection number="9.1" title="Yazılabilir iddialar">
           <BulletList
             items={[
@@ -880,6 +983,20 @@ export const finalResults: ReportDefinition = {
             ]}
           />
         </SubSection>
+      </Section>
+
+      <Section title="Kaynakça" newPage>
+        <References
+          items={[
+            '[1] D. Anguita, A. Ghio, L. Oneto, X. Parra, and J. L. Reyes-Ortiz, "A public domain dataset for human activity recognition using smartphones," in Proc. ESANN, Bruges, Belgium, Apr. 2013, pp. 437-442.',
+            '[2] J. R. Kwapisz, G. M. Weiss, and S. A. Moore, "Activity recognition using cell phone accelerometers," ACM SIGKDD Explorations Newsletter, vol. 12, no. 2, pp. 74-82, 2011.',
+            '[3] K. Xia, J. Huang, and H. Wang, "LSTM-CNN architecture for human activity recognition," IEEE Access, vol. 8, pp. 56855-56866, 2020.',
+            '[4] N. Y. Hammerla, S. Halloran, and T. Plötz, "Deep, convolutional, and recurrent models for human activity recognition using wearables," in Proc. IJCAI, 2016, pp. 1533-1540.',
+            '[5] F. J. Ordóñez and D. Roggen, "Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition," Sensors, vol. 16, no. 1, p. 115, 2016.',
+            '[6] A. Dehghani, O. Sarbishei, T. Glatard, and E. Shihab, "A quantitative comparison of overlapping and non-overlapping sliding windows for human activity recognition using inertial sensors," Sensors, vol. 19, no. 22, p. 5026, 2019.',
+            '[7] J.-L. Reyes-Ortiz, L. Oneto, A. Samà, X. Parra, and D. Anguita, "Transition-aware human activity recognition using smartphones," Neurocomputing, vol. 171, pp. 754-767, 2016.',
+          ]}
+        />
       </Section>
     </Document>
   ),

@@ -1,7 +1,7 @@
 # Final Results sunumu metni
 # kaynak: slides/packages/decks/src/decks/final-results.ts
-# sha256: 635f003e7a7bf6909ec401883771330b55e72f79d92bd31e452bbafd440b6b6b
-# yuva sayısı: 273
+# sha256: d78512bc088c931a60fedb34ee37a2de0d0dd6dfad5536c998396154d06648e2
+# yuva sayısı: 298
 #
 # Kullanım notu:
 # - Yalnızca '@@' ile başlayan satırların altındaki metni değiştirin.
@@ -44,7 +44,7 @@ Yöntem: CV, dondurma, bootstrap
 İlk sonuçlar ve final test sonuçları
 
 @@ S0011 | Slayt 2 (agenda) > madde 5
-Modellerin kıyas edilmesi
+Modellerin ve literatürle kıyas
 
 @@ S0012 | Slayt 2 (agenda) > madde 6
 Canlı demo (apk)
@@ -754,80 +754,155 @@ SIT_TO_LIE
 @@ S0247 | Slayt 14 (per-class) > satır 4, hücre 6
 0,767
 
-@@ S0248 | Slayt 15 (demo) > title
+@@ S0248 | Slayt 15 (literature) > title
+Literatürle Karşılaştırma
+
+@@ S0249 | Slayt 15 (literature) > sütun 1
+Çalışma
+
+@@ S0250 | Slayt 15 (literature) > sütun 2
+Veri seti
+
+@@ S0251 | Slayt 15 (literature) > sütun 3
+Model
+
+@@ S0252 | Slayt 15 (literature) > sütun 4
+Sonuç
+
+@@ S0253 | Slayt 15 (literature) > satır 1, hücre 1
+Anguita vd. (2013)
+
+@@ S0254 | Slayt 15 (literature) > satır 1, hücre 2
+UCI HAR, 6 aktivite
+
+@@ S0255 | Slayt 15 (literature) > satır 1, hücre 3
+SVM, rastgele %70/%30 bölme
+
+@@ S0256 | Slayt 15 (literature) > satır 1, hücre 4
+Accuracy %96
+
+@@ S0257 | Slayt 15 (literature) > satır 2, hücre 1
+Kwapisz vd. (2011)
+
+@@ S0258 | Slayt 15 (literature) > satır 2, hücre 2
+WISDM, 6 aktivite
+
+@@ S0259 | Slayt 15 (literature) > satır 2, hücre 3
+MLP, 10 katlı CV
+
+@@ S0260 | Slayt 15 (literature) > satır 2, hücre 4
+Accuracy %91,7
+
+@@ S0261 | Slayt 15 (literature) > satır 3, hücre 1
+Xia vd. (2020)
+
+@@ S0262 | Slayt 15 (literature) > satır 3, hücre 2
+UCI-HAR, WISDM
+
+@@ S0263 | Slayt 15 (literature) > satır 3, hücre 3
+LSTM-CNN
+
+@@ S0264 | Slayt 15 (literature) > satır 3, hücre 4
+%95,78 ve %95,85
+
+@@ S0265 | Slayt 15 (literature) > satır 4, hücre 1
+Hammerla vd. (2016)
+
+@@ S0266 | Slayt 15 (literature) > satır 4, hücre 2
+Opportunity, PAMAP2, Daphnet
+
+@@ S0267 | Slayt 15 (literature) > satır 4, hücre 3
+DNN, CNN, LSTM
+
+@@ S0268 | Slayt 15 (literature) > satır 4, hücre 4
+Macro F1 0,745 / 0,937 / 0,760
+
+@@ S0269 | Slayt 15 (literature) > satır 5, hücre 1
+Bu çalışma
+
+@@ S0270 | Slayt 15 (literature) > satır 5, hücre 2
+UCI HAPT, 12 sınıf
+
+@@ S0271 | Slayt 15 (literature) > satır 5, hücre 3
+Kişi bazlı ayrım, 21/9 kişi
+
+@@ S0272 | Slayt 15 (literature) > satır 5, hücre 4
+Macro F1 0,864-0,928
+
+@@ S0273 | Slayt 16 (demo) > title
 Canlı Demo: Android
 
-@@ S0249 | Slayt 15 (demo) > lead
+@@ S0274 | Slayt 16 (demo) > lead
 Telefonda deneyebilirsiniz.
 
-@@ S0250 | Slayt 15 (demo) > madde 1
+@@ S0275 | Slayt 16 (demo) > madde 1
 Kotlin, bağımlılıksız GRU çıkarımı
 
-@@ S0251 | Slayt 15 (demo) > madde 2
+@@ S0276 | Slayt 16 (demo) > madde 2
 Her 1,28 sn'de 2,56 sn'lik window, 12 sınıf
 
-@@ S0252 | Slayt 15 (demo) > madde 3
+@@ S0277 | Slayt 16 (demo) > madde 3
 Kalibrasyon: ayakta, oturma, yatma
 
-@@ S0253 | Slayt 15 (demo) > madde 4
+@@ S0278 | Slayt 16 (demo) > madde 4
 Telefon belinizde dik bir pozisyonda durmalıdır
 
-@@ S0254 | Slayt 15 (demo) > highlightsLabel
+@@ S0279 | Slayt 16 (demo) > highlightsLabel
 Akış
 
-@@ S0255 | Slayt 15 (demo) > kutu 1 > label
+@@ S0280 | Slayt 16 (demo) > kutu 1 > label
 1
 
-@@ S0256 | Slayt 15 (demo) > kutu 1 > value
+@@ S0281 | Slayt 16 (demo) > kutu 1 > value
 Kalibre et
 
-@@ S0257 | Slayt 15 (demo) > kutu 2 > label
+@@ S0282 | Slayt 16 (demo) > kutu 2 > label
 2
 
-@@ S0258 | Slayt 15 (demo) > kutu 2 > value
+@@ S0283 | Slayt 16 (demo) > kutu 2 > value
 Yürü, otur, kalk
 
-@@ S0259 | Slayt 15 (demo) > kutu 3 > label
+@@ S0284 | Slayt 16 (demo) > kutu 3 > label
 3
 
-@@ S0260 | Slayt 15 (demo) > kutu 3 > value
+@@ S0285 | Slayt 16 (demo) > kutu 3 > value
 Tahmini izle
 
-@@ S0261 | Slayt 16 (conclusion) > title
+@@ S0286 | Slayt 17 (conclusion) > title
 Sonuçlar
 
-@@ S0262 | Slayt 16 (conclusion) > madde 1
+@@ S0287 | Slayt 17 (conclusion) > madde 1
 LSTM ve 1D CNN'de test macrosu F1'de MLPden daha yüksek geldi (0,921 ve 0,928; MLP 0,864)
 
-@@ S0263 | Slayt 16 (conclusion) > madde 2
+@@ S0288 | Slayt 17 (conclusion) > madde 2
 GRU, test içinde daha yüksek aldı, Cross validitionda ayırt edilemeyecek kadar küçük fark
 
-@@ S0264 | Slayt 16 (conclusion) > madde 3
+@@ S0289 | Slayt 17 (conclusion) > madde 3
 Augmentasyon yokken MLP daha büyük ölçüde avantajı hazır feature'lardan kazandı
 
-@@ S0265 | Slayt 16 (conclusion) > madde 4
+@@ S0290 | Slayt 17 (conclusion) > madde 4
 1D CNN'de en büyük CV kazancı augmentasyondan (+0,016)
 
-@@ S0266 | Slayt 17 (limitations) > title
+@@ S0291 | Slayt 18 (limitations) > title
 Sınırlılıklar
 
-@@ S0267 | Slayt 17 (limitations) > madde 1
+@@ S0292 | Slayt 18 (limitations) > madde 1
 9 test kişisi: güven aralıkları geniş
 
-@@ S0268 | Slayt 17 (limitations) > madde 2
+@@ S0293 | Slayt 18 (limitations) > madde 2
 Test kümeleri birebir aynı değil (3.162 ve 3.124)
 
-@@ S0269 | Slayt 17 (limitations) > madde 3
+@@ S0294 | Slayt 18 (limitations) > madde 3
 Test, CV'den yüksek; sebebi ayrılamadı
 
-@@ S0270 | Slayt 17 (limitations) > madde 4
+@@ S0295 | Slayt 18 (limitations) > madde 4
 İlk baseline'da test sonuçlarına bakıldı
 
-@@ S0271 | Slayt 17 (limitations) > madde 5
+@@ S0296 | Slayt 18 (limitations) > madde 5
 Gerçek telefon testi yapılmadı
 
-@@ S0272 | Slayt 18 (closing) > title
+@@ S0297 | Slayt 19 (closing) > title
 Teşekkürler
 
-@@ S0273 | Slayt 18 (closing) > subtitle
+@@ S0298 | Slayt 19 (closing) > subtitle
 Sorularınız

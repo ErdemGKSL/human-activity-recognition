@@ -1,7 +1,7 @@
 # Final Results raporu metni
 # kaynak: report/src/documents/final-results.tsx
-# sha256: 013c2451e941ee124f8625aa5bb6e7e28cafe2aa3c5064d76085efd638b0a567
-# yuva sayısı: 646
+# sha256: 3060ea35229d3b387f1d89a6eb7e309a63ac91c2fd0a53cd3eb5857848e2b682
+# yuva sayısı: 688
 #
 # Kullanım notu:
 # - Yalnızca '@@' ile başlayan satırların altındaki metni değiştirin.
@@ -1873,80 +1873,206 @@ Transition sınıfları test kümesinde az örneğe dayanıyor, ham modellerde t
 @@ R0620 | 7.4 İlk sonuçlarla ilişki > Paragraf
 İlk baseline'da sıralama MLP, 1D CNN, GRU, LSTM idi (Tablo 4). Final düzende ise ham sinyal modelleri MLP'nin üstünde (Tablo 7). İki tablo doğrudan karşılaştırılamaz çünkü protokoller farklı. Baseline 16 kişiyle ve validation'a göre seçilen epoch'la eğitildi, final 21 kişiyle ve sabit epoch'la, ayarlar da farklı. Aynı CV protokolünde LSTM A0'da 0,768'den D2'de 0,857'ye çıktı (Tablo 6). Sıralamadaki değişim eğitim düzenindeki değişikliklerle uyumlu.
 
-@@ R0621 | Bölüm 8 > numara
+@@ R0621 | Bölüm 7.5 > numara
+7.5
+
+@@ R0622 | Bölüm 7.5 > başlık
+Literatürle karşılaştırma
+
+@@ R0623 | 7.5 Literatürle karşılaştırma > Paragraf
+Sonuçlarımı literatürdeki çalışmalarla kıyasladım (Tablo 10). Çalışmaların çoğu farklı veri seti, farklı sınıf sayısı ve farklı bölme yöntemi kullandığı için sayılar doğrudan karşılaştırılamaz. Bu yüzden tabloda bu farkları da gösterdim.
+
+@@ R0624 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 1
+Çalışma
+
+@@ R0625 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 2
+Veri seti
+
+@@ R0626 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 3
+Model ve değerlendirme
+
+@@ R0627 | 7.5 Literatürle karşılaştırma > Tablo 10 > sütun 4
+Sonuç
+
+@@ R0628 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 1
+Anguita vd. [1]
+
+@@ R0629 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 2
+UCI HAR, 30 kişi, 6 aktivite
+
+@@ R0630 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 3
+SVM, 561 feature, rastgele %70 / %30 bölme
+
+@@ R0631 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 1, hücre 4
+Accuracy %96
+
+@@ R0632 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 1
+Kwapisz vd. [2]
+
+@@ R0633 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 2
+WISDM, 29 kişi, 6 aktivite, telefon accelerometer
+
+@@ R0634 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 3
+MLP, 10 katlı CV
+
+@@ R0635 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 2, hücre 4
+Accuracy %91,7
+
+@@ R0636 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 1
+Xia vd. [3]
+
+@@ R0637 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 2
+UCI-HAR ve WISDM
+
+@@ R0638 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 3
+LSTM-CNN
+
+@@ R0639 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 3, hücre 4
+%95,78 ve %95,85 (makale özeti)
+
+@@ R0640 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 1
+Hammerla vd. [4]
+
+@@ R0641 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 2
+Opportunity, PAMAP2, Daphnet (vücuda takılı sensörler)
+
+@@ R0642 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 3
+DNN, CNN, LSTM varyantları
+
+@@ R0643 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 4, hücre 4
+En iyi macro F1: 0,745 (b-LSTM), 0,937 (CNN), 0,760 (LSTM)
+
+@@ R0644 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 1
+Bu çalışma
+
+@@ R0645 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 2
+UCI HAPT, 30 kişi, 12 sınıf (6 transition)
+
+@@ R0646 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 3
+Kişi bazlı ayrım, 21 eğitim / 9 test kişisi
+
+@@ R0647 | 7.5 Literatürle karşılaştırma > Tablo 10 > satır 5, hücre 4
+Macro F1: LSTM 0,928, 1D CNN 0,921, GRU 0,921, MLP 0,864
+
+@@ R0648 | 7.5 Literatürle karşılaştırma > Tablo 10 > altyazı
+Tablo 10: Literatürdeki sonuçlar ve bu çalışma. Veri seti, sınıf sayısı ve bölme yöntemi farklı olduğu için sayılar doğrudan karşılaştırılamaz.
+
+@@ R0649 | 7.5 Literatürle karşılaştırma > Paragraf
+Aynı veri ailesinde Anguita vd. [1] 6 temel aktiviteyle ve rastgele %70 / %30 bölmeyle SVM'den %96 accuracy aldı. Benim ham sinyal modellerim 12 sınıfla ve kişi bazlı ayrımla 0,972-0,976 accuracy'ye ulaştı, MLP 0,941'de kaldı (Tablo 7). Bu sayıları birbirinin üstünde göstermiyorum. Benim ayrımım daha zor, çünkü test kişileri eğitimde yok ve transition sınıfları var. Rastgele bölmede ise aynı kişinin komşu window'ları hem eğitime hem teste düşebiliyor [6]. Aynı sebeple MLP'min SVM'in %96'sının gerisinde kalmasını bir kayıp olarak yorumlamıyorum.
+
+@@ R0650 | 7.5 Literatürle karşılaştırma > Paragraf
+Xia vd. [3] UCI-HAR'da LSTM-CNN ile %95,78, WISDM'de %95,85 bildirdi. Bu iki değer makalenin özetinden alındı ve metrik orada bazen accuracy, bazen F1 diye geçiyor. Kwapisz vd. [2] telefon accelerometer'ıyla 6 aktivitede MLP ile %91,7 accuracy aldı. Bu çalışmalarda transition sınıfı yok, ben ise transition sınıflarında ham sinyal modellerinin ortalama F1'ini 0,858-0,874, MLP'nin 0,776 buldum (Tablo 9).
+
+@@ R0651 | 7.5 Literatürle karşılaştırma > Paragraf
+Hammerla vd. [4] vücuda takılı sensör veri setlerinde en iyi modelin veri setine göre değiştiğini gördü: Opportunity'de çift yönlü LSTM, PAMAP2'de CNN. Benim sonuçlarımda da tek bir model öne çıkmadı. LSTM, CNN ve GRU'nun güven aralıkları örtüşüyor ve aralarında sıralama yapamıyorum (Tablo 7). Bu, tek bir mimarinin her yerde en iyi olmadığı bulgusuyla uyumlu.
+
+@@ R0652 | 7.5 Literatürle karşılaştırma > Paragraf
+Ordóñez ve Roggen [5] elle feature kullanmadan ham sinyalle çalışan convolutional ve LSTM katmanlı bir model kurdu ve Opportunity'de recurrent olmayan bir baseline'dan ortalama %4 daha iyi buldu. Benim bulgum yön olarak benzer: ham sinyal modelleri testte hazır feature'lı MLP'den yüksek çıktı. Yalnız bu üstünlük eğitim düzenine bağlı. Augmentasyon yokken MLP'nin avantajı büyük ölçüde hazır feature'lardan geliyordu (Bölüm 7.2).
+
+@@ R0653 | 7.5 Literatürle karşılaştırma > Paragraf
+Dehghani vd. [6] kişi bazlı değerlendirmede window overlap'in etkisinin küçük olduğunu gösterdi. Benim CV'mde yoğun window tek başına CNN'de 0,833'ten 0,823'e indi, augmentasyonla birlikte kattığı 0,006 ise gürültü bandında kaldı (Bölüm 5.12). Bu da kişi bazlı değerlendirmede overlap'in belirgin bir kazanç getirmediği bulgusuyla uyumlu.
+
+@@ R0654 | 7.5 Literatürle karşılaştırma > Paragraf
+Bu karşılaştırmalar kaba. Hiçbir çalışmanın protokolünü birebir tekrarlamadım. HAPT veri setini tanıtan Reyes-Ortiz vd. [7] makalesinin tam metnine ulaşamadığım için onların yöntemi ve sonuçlarıyla karşılaştırma yapmadım.
+
+@@ R0655 | Bölüm 8 > numara
 8
 
-@@ R0622 | Bölüm 8 > başlık
+@@ R0656 | Bölüm 8 > başlık
 Android Canlı Demo
 
-@@ R0623 | 8 Android Canlı Demo > Paragraf
+@@ R0657 | 8 Android Canlı Demo > Paragraf
 Final modellerden GRU'yu bir Android uygulamasına koydum ve sunumda telefondan canlı göstereceğim. Bu bölümde sayısal bir sonuç yok, demo sadece gösterim amaçlı.
 
-@@ R0624 | 8 Android Canlı Demo > Paragraf
+@@ R0658 | 8 Android Canlı Demo > Paragraf
 Uygulama Kotlin ile yazıldı, GRU çıkarımını dışarıdan kütüphane kullanmadan kendisi yapıyor. Telefonun accelerometer ve gyroscope sinyallerini her 1,28 saniyede bir 2,56 saniyelik window olarak modele veriyor ve 12 sınıf için tahmin gösteriyor. Telefon belde dik durmalı. Uygulamada kısa bir kalibrasyon adımı var: ayakta, otururken ve yatarken birkaç saniye kayıt alınıyor ve telefonun duruşuna göre ayar yapılıyor.
 
-@@ R0625 | 8 Android Canlı Demo > Paragraf
+@@ R0659 | 8 Android Canlı Demo > Paragraf
 Telefondan alınan verilerle sayısal bir ölçüm yapmadım, o yüzden demo için bir doğruluk iddiam yok. Telefon, takılma biçimi ve kişi farklı olduğu için sonuçların test kümesindekinden düşük çıkması beklenebilir.
 
-@@ R0626 | Bölüm 9 > numara
+@@ R0660 | Bölüm 9 > numara
 9
 
-@@ R0627 | Bölüm 9 > başlık
+@@ R0661 | Bölüm 9 > başlık
 Sonuçlar ve Değerlendirme
 
-@@ R0628 | Bölüm 9.1 > numara
+@@ R0662 | Bölüm 9.1 > numara
 9.1
 
-@@ R0629 | Bölüm 9.1 > başlık
+@@ R0663 | Bölüm 9.1 > başlık
 Yazılabilir iddialar
 
-@@ R0630 | 9.1 Yazılabilir iddialar > BulletList > madde 1
+@@ R0664 | 9.1 Yazılabilir iddialar > BulletList > madde 1
 UCI #341 veri setinde, kişi bazlı CV ile seçilip dondurulan düzende 1D CNN ve LSTM test macro F1'de 561 feature'lı MLP'den yüksek sonuç verdi. Ensemble değerleri 0,921 ve 0,928, MLP 0,864. Kişi bazlı farkın GA'sı sıfırı dışlıyor ve CV aynı yönde (Tablo 7 ve 8).
 
-@@ R0631 | 9.1 Yazılabilir iddialar > BulletList > madde 2
+@@ R0665 | 9.1 Yazılabilir iddialar > BulletList > madde 2
 GRU testte MLP'den yüksek, CV'de ayırt edilemez (Tablo 8).
 
-@@ R0632 | 9.1 Yazılabilir iddialar > BulletList > madde 3
+@@ R0666 | 9.1 Yazılabilir iddialar > BulletList > madde 3
 Augmentasyonsuz düzende MLP'nin avantajı büyük ölçüde hazır feature'lardan geliyordu. Augmentasyon ve yoğun window ile ham girdili aynı MLP bu farkı CV'de 0,005'e indirdi, testte de ayırt edilemez hâle getirdi (Tablo 6 ve 8).
 
-@@ R0633 | 9.1 Yazılabilir iddialar > BulletList > madde 4
+@@ R0667 | 9.1 Yazılabilir iddialar > BulletList > madde 4
 1D CNN'de en büyük CV kazancı augmentasyondan geldi, +0,016 (Tablo 6). İlk baseline bütün modeller için eksik ayarlıydı, MLP bile 0,824'ten 0,845'e çıktı (Tablo 6).
 
-@@ R0634 | Bölüm 9.2 > numara
+@@ R0668 | Bölüm 9.2 > numara
 9.2
 
-@@ R0635 | Bölüm 9.2 > başlık
+@@ R0669 | Bölüm 9.2 > başlık
 Yazılamaz iddialar
 
-@@ R0636 | 9.2 Yazılamaz iddialar > BulletList > madde 1
+@@ R0670 | 9.2 Yazılamaz iddialar > BulletList > madde 1
 Ham sinyal modellerinin genel olarak feature tabanlı modellerden üstün olduğunu söyleyemem. Sonuç tek veri setine, tek bir MLP'ye ve sınırlı bir aramaya dayanıyor.
 
-@@ R0637 | 9.2 Yazılamaz iddialar > BulletList > madde 2
+@@ R0671 | 9.2 Yazılamaz iddialar > BulletList > madde 2
 GRU'nun MLP'den üstün olduğunu söyleyemem, eşik karşılanmadı. LSTM, CNN ve GRU arasında bir sıralama da yapamam, GA'lar örtüşüyor (Tablo 7).
 
-@@ R0638 | 9.2 Yazılamaz iddialar > BulletList > madde 3
+@@ R0672 | 9.2 Yazılamaz iddialar > BulletList > madde 3
 Gerçek telefon verisinde ya da canlı kullanımda performans hakkında bir şey söyleyemem, bu test yapılmadı (Bölüm 8).
 
-@@ R0639 | Bölüm 9.3 > numara
+@@ R0673 | Bölüm 9.3 > numara
 9.3
 
-@@ R0640 | Bölüm 9.3 > başlık
+@@ R0674 | Bölüm 9.3 > başlık
 Sınırlılıklar
 
-@@ R0641 | 9.3 Sınırlılıklar > BulletList > madde 1
+@@ R0675 | 9.3 Sınırlılıklar > BulletList > madde 1
 Test kümesi 9 kişi. Kişi bazlı bootstrap GA'ları geniş, az sayıda kişiden yeniden örneklendiği için biraz iyimser de olabilir (Tablo 7).
 
-@@ R0642 | 9.3 Sınırlılıklar > BulletList > madde 2
+@@ R0676 | 9.3 Sınırlılıklar > BulletList > madde 2
 MLP ile ham modellerin test kümeleri birebir aynı değil, 3.162 ve 3.124 örnek (Tablo 1). Bootstrap aynı kişileri çekiyor ama aynı window'ları değil.
 
-@@ R0643 | 9.3 Sınırlılıklar > BulletList > madde 3
+@@ R0677 | 9.3 Sınırlılıklar > BulletList > madde 3
 Test değerleri CV'den yüksek, MLP'de +0,015, ham modellerde yaklaşık +0,04 (Tablo 7). Bunun sebebi finalde 21 kişiyle eğitim olabilir, ham modellerin ek kişiden daha çok yararlanması olabilir, test kişilerinin daha kolay olması da olabilir. Bu deneylerle bunları ayıramadım.
 
-@@ R0644 | 9.3 Sınırlılıklar > BulletList > madde 4
+@@ R0678 | 9.3 Sınırlılıklar > BulletList > madde 4
 Hiperparametre araması sınırlıydı. Her seçenek 3 seed'le ve tek tek denendi, tam ızgara aranmadı (Tablo 6).
 
-@@ R0645 | 9.3 Sınırlılıklar > BulletList > madde 5
+@@ R0679 | 9.3 Sınırlılıklar > BulletList > madde 5
 İlk baseline'ın sorunlarını test sonuçlarına bakarak teşhis ettim (Bölüm 5.5). Sonraki kararları sadece CV ile verdim ama araştırmanın yönü bu ilk bakıştan etkilenmiş olabilir.
 
-@@ R0646 | 9.3 Sınırlılıklar > BulletList > madde 6
+@@ R0680 | 9.3 Sınırlılıklar > BulletList > madde 6
 Resmi 561 feature'ın [-1, 1] normalizasyonunun test kişilerini içerip içermediğini doğrulayamadım (Bölüm 2.6).
+
+@@ R0681 | Numarasız bölüm > başlık
+Kaynakça
+
+@@ R0682 | Kaynakça > kaynak 1
+[1] D. Anguita, A. Ghio, L. Oneto, X. Parra, and J. L. Reyes-Ortiz, "A public domain dataset for human activity recognition using smartphones," in Proc. ESANN, Bruges, Belgium, Apr. 2013, pp. 437-442.
+
+@@ R0683 | Kaynakça > kaynak 2
+[2] J. R. Kwapisz, G. M. Weiss, and S. A. Moore, "Activity recognition using cell phone accelerometers," ACM SIGKDD Explorations Newsletter, vol. 12, no. 2, pp. 74-82, 2011.
+
+@@ R0684 | Kaynakça > kaynak 3
+[3] K. Xia, J. Huang, and H. Wang, "LSTM-CNN architecture for human activity recognition," IEEE Access, vol. 8, pp. 56855-56866, 2020.
+
+@@ R0685 | Kaynakça > kaynak 4
+[4] N. Y. Hammerla, S. Halloran, and T. Plötz, "Deep, convolutional, and recurrent models for human activity recognition using wearables," in Proc. IJCAI, 2016, pp. 1533-1540.
+
+@@ R0686 | Kaynakça > kaynak 5
+[5] F. J. Ordóñez and D. Roggen, "Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition," Sensors, vol. 16, no. 1, p. 115, 2016.
+
+@@ R0687 | Kaynakça > kaynak 6
+[6] A. Dehghani, O. Sarbishei, T. Glatard, and E. Shihab, "A quantitative comparison of overlapping and non-overlapping sliding windows for human activity recognition using inertial sensors," Sensors, vol. 19, no. 22, p. 5026, 2019.
+
+@@ R0688 | Kaynakça > kaynak 7
+[7] J.-L. Reyes-Ortiz, L. Oneto, A. Samà, X. Parra, and D. Anguita, "Transition-aware human activity recognition using smartphones," Neurocomputing, vol. 171, pp. 754-767, 2016.

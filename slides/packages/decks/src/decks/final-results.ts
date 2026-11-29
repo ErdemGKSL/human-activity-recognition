@@ -33,7 +33,7 @@ export const finalResults = defineDeck({
         "Yöntem: CV, dondurma, bootstrap",
         "İzlenen yol",
         "İlk sonuçlar ve final test sonuçları",
-        "Modellerin kıyas edilmesi",
+        "Modellerin ve literatürle kıyas",
         "Canlı demo (apk)",
         "Sonuçlar ve sınırlılıklar",
       ],
@@ -198,6 +198,29 @@ export const finalResults = defineDeck({
         ["Transition ort.", "0,776", "0,801", "0,863", "0,874", "0,858"],
         ["SITTING", "0,920", "0,799", "0,957", "0,961", "0,968"],
         ["SIT_TO_LIE", "0,688", "0,725", "0,794", "0,750", "0,767"],
+      ],
+    },
+    {
+      id: "literature",
+      layout: "table",
+      title: "Literatürle Karşılaştırma",
+      columns: ["Çalışma", "Veri seti", "Model", "Sonuç"],
+      rows: [
+        [
+          "Anguita vd. (2013)",
+          "UCI HAR, 6 aktivite",
+          "SVM, rastgele %70/%30 bölme",
+          "Accuracy %96",
+        ],
+        ["Kwapisz vd. (2011)", "WISDM, 6 aktivite", "MLP, 10 katlı CV", "Accuracy %91,7"],
+        ["Xia vd. (2020)", "UCI-HAR, WISDM", "LSTM-CNN", "%95,78 ve %95,85"],
+        [
+          "Hammerla vd. (2016)",
+          "Opportunity, PAMAP2, Daphnet",
+          "DNN, CNN, LSTM",
+          "Macro F1 0,745 / 0,937 / 0,760",
+        ],
+        ["Bu çalışma", "UCI HAPT, 12 sınıf", "Kişi bazlı ayrım, 21/9 kişi", "Macro F1 0,864-0,928"],
       ],
     },
     {
