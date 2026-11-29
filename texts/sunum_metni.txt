@@ -1,6 +1,6 @@
 # Final Results sunumu metni
 # kaynak: slides/packages/decks/src/decks/final-results.ts
-# sha256: 60cbf5986f390bc3df37ea6f22b49b962aada5e73f0c4452bff245f840e51416
+# sha256: 42f34999b2d374fad49bf65723b20b7948215c346620b3eabe27740c40eed549
 # yuva sayısı: 298
 #
 # Kullanım notu:
@@ -17,7 +17,7 @@
 Nöral Ağlarla İnsan Aktivitesi Tanıma · Final Sonuçları
 
 @@ S0002 | Slayt 1 (cover) > title
-Akıllı Telefon Sensörleri Sayesinde Nöral Ağları Kullanarak İnsan Aktivitesi Tanıma
+Sensörlerle İnsan Aktivitesi Tanıma - Final Sonuçları
 
 @@ S0003 | Slayt 1 (cover) > subtitle
 Final Sonuçlarımız · BİL 512 Yapay Sinir Ağları
@@ -755,7 +755,7 @@ SIT_TO_LIE
 0,767
 
 @@ S0248 | Slayt 15 (literature) > title
-Çalışmaların Karşılaştırması
+Literatürle Karşılaştırma
 
 @@ S0249 | Slayt 15 (literature) > sütun 1
 Çalışma

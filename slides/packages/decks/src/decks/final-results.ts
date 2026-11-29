@@ -18,7 +18,7 @@ export const finalResults = defineDeck({
     {
       id: "cover",
       layout: "cover",
-      title: "Akıllı Telefon Sensörleri Sayesinde Nöral Ağları Kullanarak İnsan Aktivitesi Tanıma",
+      title: "Sensörlerle İnsan Aktivitesi Tanıma - Final Sonuçları",
       subtitle: "Final Sonuçlarımız · BİL 512 Yapay Sinir Ağları",
       presenter: "Erdem Göksel · 261402103",
       instructor: "Öğretim Üyesi: Cem CANTEKİN",
@@ -203,7 +203,7 @@ export const finalResults = defineDeck({
     {
       id: "literature",
       layout: "table",
-      title: "Çalışmaların Karşılaştırması",
+      title: "Literatürle Karşılaştırma",
       columns: ["Çalışma", "Veri seti", "Model", "Sonuç"],
       rows: [
         [
